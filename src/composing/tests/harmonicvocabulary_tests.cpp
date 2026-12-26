@@ -407,3 +407,60 @@ TEST(HarmonicVocabulary, RecogniseRanksTheLongerMatchFirst)
     EXPECT_GE(r[0].entry->skeleton.specificity(), r[1].entry->skeleton.specificity());
     EXPECT_TRUE(hasEntryNamed(r, "Authentic cadence (V–I)"));
 }
+
+// ── every pair of neighboring chords in the catalogue moves by a root motion the grammar allows ─────
+//
+// The check harmonicvocabulary.h promises (its D5 dependency map: catalogue to grammar, one way). It stood in
+// progressionrecognizer_tests.cpp and read the rule from functionprogression, which belongs to the old analysis; the
+// rule is written out here (fix plan run 14, piece M). A failure means the entry is encoded wrongly or the list of
+// allowed motions has a real gap: find out which, and do not exempt the entry.
+
+namespace {
+// The root motions of isLicensedProgression (functionprogression.cpp), in semitones up from one root to the next. Its
+// clause for an applied dominant resolving (5 or 1 up) allows nothing more.
+bool rootMotionAllowed(int fromPc, const ChordDegreeStep& to)
+{
+    switch (((to.degreeOffset - fromPc) % 12 + 12) % 12) {
+    case 5:             // a fifth down
+    case 8: case 9:     // a third down
+    case 1: case 2:     // a second up
+    case 7:             // a fifth up
+    case 10: case 11:   // a second down
+        return true;
+    case 6:             // the diminished fifth between scale degrees: only to a diminished chord (IV to viio)
+        return to.triadQuality == ChordQuality::Diminished;
+    default:            // the same root, or a third up
+        return false;
+    }
+}
+} // namespace
+
+TEST(HarmonicVocabulary, EveryPairOfNeighboringChordsMovesByAnAllowedRootMotion)
+{
+    HarmonicVocabulary vocab;
+    int pairs = 0;
+    for (const Entry& e : vocab.entries()) {
+        if (e.kind != EntryKind::Progression || e.skeleton.kind != SkeletonKind::ChordDegrees) {
+            continue;   // a bass or melody line has no chord roots; a substitution has no chord row
+        }
+        const std::vector<ChordDegreeStep>& steps = e.skeleton.chordSteps;
+        for (size_t i = 0; i + 1 < steps.size(); ++i) {
+            ++pairs;
+            EXPECT_TRUE(rootMotionAllowed(steps[i].degreeOffset, steps[i + 1])) << "\"" << e.name << "\", pair " << i;
+        }
+    }
+    EXPECT_GT(pairs, 0);
+
+    // The rule does refuse something.
+    const auto to = [](int degreeOffset, ChordQuality quality) {
+        ChordDegreeStep step;
+        step.degreeOffset = degreeOffset;
+        step.triadQuality = quality;
+        return step;
+    };
+    EXPECT_FALSE(rootMotionAllowed(C, to(C, ChordQuality::Major)));
+    EXPECT_FALSE(rootMotionAllowed(C, to(Ds, ChordQuality::Major)));
+    EXPECT_FALSE(rootMotionAllowed(C, to(E, ChordQuality::Minor)));
+    EXPECT_FALSE(rootMotionAllowed(F, to(11, ChordQuality::Major)));
+    EXPECT_TRUE(rootMotionAllowed(F, to(11, ChordQuality::Diminished)));
+}

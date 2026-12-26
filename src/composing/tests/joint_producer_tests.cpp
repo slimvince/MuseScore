@@ -201,6 +201,41 @@ TEST(JointProducerTests, CoreMatchesPartsAndReferenceOnCorpusPieces)
     }
 }
 
+// ── (a2) the key menu agrees with the reading ────────────────────────────────────────────────────────
+// Each segment's slice lists the keys it could be read in, with a score each, and points at the one the decoder chose;
+// that key is the segment's. The check stood in tools/test_batch_analyze_B5.py, which read both from batch_analyze's
+// dumps (fix plan run 14, piece M): the menu from the record, the reading from a decode of its own, as here.
+TEST(JointProducerTests, TheKeyMenuAgreesWithTheReading)
+{
+    Fixture f = load();
+    ASSERT_TRUE(f.ok) << "corpus/adapter load failed";
+    MasterScore* sc = ScoreRW::readScore(u"data/pb_chorale.mscx");
+    ASSERT_TRUE(sc) << "failed to read pb_chorale.mscx";
+    const joint::AdapterFacts fx = joint::buildAdapterFacts(sc, "pb_chorale");
+    ASSERT_TRUE(fx.ok) << fx.error;
+    const joint::DecodeResult reading
+        = joint::decodePiece(fx.piece, f.adapter, *f.vocab, f.cache, 4, fx.sigFifths, fx.declaredMode);
+    const joint::NotationRecordResult res
+        = joint::produceNotationRecord(sc, "pb_chorale", joint::AnalysisSpan::wholeScore());
+    ASSERT_TRUE(res.ok) << res.error;
+
+    ASSERT_FALSE(reading.segments.empty());
+    ASSERT_EQ(res.record.segments.size(), reading.segments.size());
+    ASSERT_EQ(res.record.slices.size(), reading.segments.size());
+    for (size_t i = 0; i < reading.segments.size(); ++i) {
+        const joint::SegmentSummary& read = reading.segments[i];
+        EXPECT_EQ(res.record.segments[i].startTick, read.startTick) << "segment " << i;
+        EXPECT_EQ(res.record.segments[i].endTick, read.endTick) << "segment " << i;
+        const joint::PosteriorAxis& menu = res.record.slices[i].keyAxis;
+        ASSERT_FALSE(menu.labels.empty()) << "segment " << i;
+        ASSERT_EQ(menu.labels.size(), menu.scores.size()) << "segment " << i;
+        ASSERT_GE(menu.committed, 0) << "segment " << i;
+        ASSERT_LT(menu.committed, static_cast<int>(menu.labels.size())) << "segment " << i;
+        EXPECT_EQ(menu.labels[static_cast<size_t>(menu.committed)], read.key) << "segment " << i;
+    }
+    delete sc;
+}
+
 // ── (b) the score->record wrapper equals buildAdapterFacts + the core on a real .mscx ─────────────────
 TEST(JointProducerTests, ScoreWrapperEqualsFactsPlusCore)
 {

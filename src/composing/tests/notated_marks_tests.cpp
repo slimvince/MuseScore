@@ -235,6 +235,39 @@ TEST(Composing_NotatedMarksTests, ADeniedSlowingIsNoSlowing)
     }
 }
 
+// The words for slowing that no other test names, each as staff text on bar 2, where the fixture has no text.
+TEST(Composing_NotatedMarksTests, EveryWordForSlowingIsKnown)
+{
+    struct Case { const char16_t* text; GradualTempoChangeType change; };
+    const std::vector<Case> cases {
+        { u"allargando", GradualTempoChangeType::Allargando },
+        { u"allarg.", GradualTempoChangeType::Allargando },
+        { u"calando", GradualTempoChangeType::Calando },
+        { u"lentando", GradualTempoChangeType::Lentando },
+        { u"morendo", GradualTempoChangeType::Morendo },
+        { u"smorzando", GradualTempoChangeType::Smorzando },
+        { u"smorz.", GradualTempoChangeType::Smorzando },
+    };
+    for (const Case& c : cases) {
+        const std::string name = muse::String(c.text).toStdString();
+        const Fixture f;
+        ASSERT_TRUE(f.score);
+        mu::engraving::Segment* segment
+            = f.score->firstMeasure()->nextMeasure()->first(mu::engraving::SegmentType::ChordRest);
+        ASSERT_TRUE(segment);
+        mu::engraving::TextBase* text = mu::engraving::Factory::createStaffText(segment);
+        text->setTrack(0);
+        text->setPlainText(muse::String(c.text));
+        segment->add(text);
+
+        const std::vector<nm::NotatedMark> tempi = ofKind(nm::readNotatedMarks(f.score, kBar, 2 * kBar), Kind::Tempo);
+        ASSERT_EQ(tempi.size(), 1u) << name;
+        EXPECT_EQ(tempi[0].tick, kBar) << name;
+        EXPECT_EQ(tempi[0].tempoChange, c.change) << name;
+        EXPECT_TRUE(tempi[0].recognizedByWords) << name;
+    }
+}
+
 TEST(Composing_NotatedMarksTests, AKeySignatureChangeInMidScoreOnEachStaff)
 {
     const Fixture f;

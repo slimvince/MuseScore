@@ -23,6 +23,7 @@ set(MODULE_TEST notation_tests)
 set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/test_helpers.h
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/notation_human_answers_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationannotate_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationdecodecache_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationimplode_sounding_tests.cpp

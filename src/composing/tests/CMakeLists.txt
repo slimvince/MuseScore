@@ -36,8 +36,10 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/analyzechord_robustness_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/cadencekeyanchor_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chord_branch_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/chord_endings_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordanalyzer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordanalyzer_musicxml_tests.cpp
+    ${CMAKE_CURRENT_LIST_DIR}/chordsymbol_names_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordsymbolformatter_branch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordvoicing_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/comparison_utils_tests.cpp

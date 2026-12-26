@@ -235,6 +235,36 @@ TEST(Composing_ChordVoicingTests, ToneSet_HalfDiminishedWithExplicitMinorSeventh
               (std::vector<int>{ 0, 3, 6, 10 }));
 }
 
+// Moved from chord_branch_tests.cpp (fix plan run 14, piece M): tones a chord already has, or cannot have.
+
+TEST(Composing_ChordVoicingTests, ToneSet_AlteredFifthFlagOnAQualityThatHasItAlready_AddsNothing)
+{
+    EXPECT_EQ(chordTonePitchClasses(chord(0, ChordQuality::Diminished, { Extension::FlatFifth })),
+              (std::vector<int>{ 0, 3, 6 }));
+    EXPECT_EQ(chordTonePitchClasses(chord(0, ChordQuality::Augmented, { Extension::SharpFifth })),
+              (std::vector<int>{ 0, 4, 8 }));
+}
+
+TEST(Composing_ChordVoicingTests, ToneSet_HalfDiminishedWithMajorSeventh_HasNoMinorSeventh)
+{
+    const std::vector<int> pcs = chordTonePitchClasses(chord(0, ChordQuality::HalfDiminished, { Extension::MajorSeventh }));
+    EXPECT_EQ(std::count(pcs.begin(), pcs.end(), 11), 1);
+    EXPECT_EQ(std::count(pcs.begin(), pcs.end(), 10), 0);
+}
+
+TEST(Composing_ChordVoicingTests, ToneSet_AddedSixthBesideASeventh_IsNotAdded)
+{
+    const std::vector<int> major
+        = chordTonePitchClasses(chord(0, ChordQuality::Major, { Extension::AddedSixth, Extension::MajorSeventh }));
+    EXPECT_EQ(std::count(major.begin(), major.end(), 11), 1);
+    EXPECT_EQ(std::count(major.begin(), major.end(), 9), 0);
+
+    // The diminished seventh is the same pitch class as the sixth: once, not twice.
+    const std::vector<int> diminished
+        = chordTonePitchClasses(chord(0, ChordQuality::Major, { Extension::AddedSixth, Extension::DiminishedSeventh }));
+    EXPECT_EQ(std::count(diminished.begin(), diminished.end(), 9), 1);
+}
+
 // ── closePositionVoicing (criterion 2 contract + 3 outcomes) ─────────────────
 
 TEST(Composing_ChordVoicingTests, Voicing_UnknownQuality_IsEmptyWithBassMinusOne)
