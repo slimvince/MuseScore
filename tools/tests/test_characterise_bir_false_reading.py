@@ -6,8 +6,7 @@
   * F-7.7-10 / F-7.S-1 (M-S1): the music21-filtered count is published as a lower bound on
     disagreement with the annotation.
   * H-7.7-38: main refuses a corpus whose recorded inference arm is not the one the measurement
-    declares (--expect-arm; default legacy, the arm of the tool's case-identity sets,
-    BUILD_AND_TEST.md "Corpus Regression Check").
+    declares (--expect-arm; default joint, the analysis batch_analyze runs).
 
 Uses the hand-derived fixture tools/tests/fixtures/bir_corpus (README.md there): one counted case,
 beat 1, ours G/B, music21 C, When in Rome I in C.
@@ -70,8 +69,11 @@ class MainArmDemandTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.dir = Path(self._tmp.name)
+        self._corpus("joint")
+
+    def _corpus(self, analysis_path):
         (self.dir / "s1.ours.json").write_text(
-            '{"source":"s1","analysisPath":"joint","regions":[]}', encoding="utf-8")
+            '{"source":"s1","analysisPath":"%s","regions":[]}' % analysis_path, encoding="utf-8")
         rbp._write_manifest(self.dir, "Baroque", {"s1": "OK"}, expected_count=1,
                             git_hash="t", timestamp="t", exe=None)
 
@@ -81,13 +83,19 @@ class MainArmDemandTests(unittest.TestCase):
             cbf.main(["--corpus-dir", str(self.dir), "--wir-dir", str(self.dir), *extra])
         return out.getvalue(), err.getvalue()
 
-    def test_joint_corpus_refused_by_default(self):
+    def test_joint_corpus_measured_by_default(self):
+        out, _ = self._main()
+        self.assertIn("Corpus OK: preset=Baroque", out)
+
+    def test_old_corpus_refused_by_default(self):
+        self._corpus("batch")
         with self.assertRaises(SystemExit) as ctx:
             self._main()
         self.assertEqual(ctx.exception.code, 2)
 
-    def test_joint_corpus_measured_when_declared(self):
-        out, _ = self._main("--expect-arm", "joint")
+    def test_old_corpus_measured_when_declared(self):
+        self._corpus("batch")
+        out, _ = self._main("--expect-arm", "legacy")
         self.assertIn("Corpus OK: preset=Baroque", out)
 
     def test_any_makes_no_demand(self):

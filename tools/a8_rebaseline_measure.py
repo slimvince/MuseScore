@@ -294,7 +294,7 @@ def batch_gate_cases(ours_regions, m21_regions, wir_regions):
 def merge_runs(cells):
     """cells: list of (stem, celldict). Merge adjacent same-(stem,our_root,dcml_root)
     cells whose spans touch (c.t1 == next.t0) into runs → the re-slice-stable id.
-    The one run merge (finding H-7.7-21): measure_preset and cc_eg2_probe call it."""
+    The one run merge (finding H-7.7-21): measure_preset calls it."""
     runs = []
     cur = None
     for stem, c in sorted(cells, key=lambda x: (x[0], x[1]["t0"])):

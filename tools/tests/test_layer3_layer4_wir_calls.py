@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-test_layer3_layer4_wir_calls.py — pins the three When in Rome calls of the layer 3 and
-layer 4 side reports at the call itself, and the layer 3 report's named skip (fix plan run 5,
+test_layer3_layer4_wir_calls.py — pins the two When in Rome calls of the layer 3
+side report at the call itself, and the layer 3 report's named skip (fix plan run 5,
 piece L; ruling 2026-12-22 13:18; run 4's reviewer 1, B3).
 
 `test_wir_transposed_pc.py` calls the music21 readers directly, so a call site that went back
@@ -9,10 +9,9 @@ to reading the When in Rome file without the OI-142 transposition correction wou
 it. These tests go through the corpus loops that make the calls:
   - `cc_layer3_keymode_baseline.b_score_corpus`: `dcml.load_wir_regions(...)` (the first
     source, transposed) and `m21_local_index(wir_path, stem)` (the second source, moved by the
-    same offset);
-  - `cc_layer4_chord_baseline.score_corpus`: `m21_chordtone_index(wir_path, stem)`.
-A transposed stem is graded against our edition only when every one of these reads the file
-through the correction; the two layer 3 sources must also concur, which they do only when both
+    same offset).
+A transposed stem is graded against our edition only when both of these read the file
+through the correction; the two sources must also concur, which they do only when both
 are moved.
 
 And the layer 3 report's skip (#12): a chorale whose `load_analysis` or `load_wir_regions`
@@ -51,7 +50,6 @@ sys.path.insert(0, str(_TOOLS_DIR))
 
 import dcml_parser as dcml                    # noqa: E402
 import cc_layer3_keymode_baseline as L3        # noqa: E402
-import cc_layer4_chord_baseline as L4          # noqa: E402
 
 TRANSPOSED = "bwv115.6"      # committed offset 4
 PLAIN = "bwv66.6"            # not in the offsets file
@@ -116,7 +114,6 @@ class _Fixture(unittest.TestCase):
 
     def setUp(self):
         L3._M21_CACHE.clear()
-        L4._M21_CT_CACHE.clear()
         patcher = mock.patch("dcml_parser.find_score_file", side_effect=_score_of)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -158,28 +155,6 @@ class Layer3CallsTest(_Fixture):
         t, meta = self._grade(PLAIN)
         self.assertEqual(meta["covered"], 1, meta)
         self.assertEqual((t.scorable, t.concur, t.unamb, t.unamb_full), (1, 1, 1, 1))
-
-
-class Layer4CallTest(_Fixture):
-    """cc_layer4_chord_baseline.score_corpus: its call to m21_chordtone_index."""
-
-    def _grade(self, stem: str):
-        d = self._folder(f"l4_{stem}", stem)
-        root, memb, meta = L4.score_corpus(d, self.wir, 20, ".ours.json", True)
-        return root["all"], memb["all"], meta
-
-    def test_transposed_stem_root_and_chord_tones_are_our_edition(self):
-        rt, mt, meta = self._grade(TRANSPOSED)
-        self.assertEqual((meta["covered"], meta["m21_ok"]), (1, 1), meta)
-        self.assertEqual((rt.gt_present, rt.scorable, rt.root_match), (1, 1, 1))
-        # the three sounding notes (G B D) are the moved chord's tones, all three
-        self.assertEqual((mt.notes, mt.gt_ct, mt.gt_nct), (3, 3, 0))
-
-    def test_untransposed_stem_is_unchanged(self):
-        rt, mt, meta = self._grade(PLAIN)
-        self.assertEqual(meta["covered"], 1, meta)
-        self.assertEqual((rt.scorable, rt.root_match), (1, 1))
-        self.assertEqual((mt.notes, mt.gt_ct), (3, 3))
 
 
 class Layer3SkipIsNamedTest(_Fixture):

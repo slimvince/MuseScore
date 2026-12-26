@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-test_key_change_matcher.py — the one matcher of M-S28 (b) (tools/key_change_matcher.py) and
-compare_l6_oracle's route to it (fix plan run 6, piece K6; F-7.S-50, F-7.S-51, F-7.6-6).
+test_key_change_matcher.py — the one matcher of M-S28 (b) (tools/key_change_matcher.py)
+(fix plan run 6, piece K6; F-7.S-50, F-7.S-51, F-7.6-6).
 
 M-S28 (b), as amended 2026-12-13: of all one-to-one matchings within the tolerance, the one with
 the most matched pairs; among those the most hits; among those the smallest distance sum; a
 remaining equality by an order pinned with the tool. A pair arriving at different keys is right
 place, wrong key. Checked by hand cases and against an exhaustive search on seeded random cases.
 
-No data files: the score_l6 check writes its TSV to a temporary folder.
+No data files.
 
 Run (from the repository root):
     python -m unittest discover -s tools/tests -p "test_key_change_matcher.py" -v
@@ -16,76 +16,50 @@ Run (from the repository root):
 
 from __future__ import annotations
 
-import os
 import random
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
 _TOOLS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_TOOLS))
 
-import compare_l6_oracle as l6  # noqa: E402
+import key_change_matcher  # noqa: E402
 
 
 def _kcm():
-    import key_change_matcher  # the module this piece adds
     return key_change_matcher
 
 
-class OracleRoutedToTheOneMatcher(unittest.TestCase):
-    """compare_l6_oracle.match_points (read also by c1_reliability) gives M-S28 (b)'s matching."""
+def _pairs(analysis, truth, tolerance):
+    """The matched (analysis tick, truth tick) pairs of two lists of ticks."""
+    k = _kcm()
+    m = k.match_changes([k.Change.at(t) for t in analysis], [k.Change.at(t) for t in truth], tolerance)
+    return sorted((analysis[p.analysis], truth[p.truth]) for p in m.pairs)
+
+
+class TheMostPairs(unittest.TestCase):
+    """The cases that tell M-S28 (b)'s matching from a nearest-first one, written by hand."""
 
     def test_most_pairs_not_nearest_first(self):
         # Nearest first takes (500, 400) at distance 100 and leaves 0 and 900 unmatched: one pair.
         # M-S28 (b) takes (0, 400) and (500, 900): two pairs.
-        m = l6.match_points([0, 500], [400, 900], 480)
-        self.assertEqual(m.matched, 2)
-        self.assertEqual(sorted((o, g) for o, g, _ in m.pairs), [(0, 400), (500, 900)])
-        self.assertEqual(m.ours_unmatched, [])
-        self.assertEqual(m.gt_unmatched, [])
-        self.assertEqual(m.precision, 1.0)
+        self.assertEqual(_pairs([0, 500], [400, 900], 480), [(0, 400), (500, 900)])
+        # In the order of the analysis, 450 takes its nearest, 500, and 900 is left: one pair.
+        self.assertEqual(_pairs([450, 900], [0, 500], 480), [(450, 0), (900, 500)])
 
-    def test_pair_tuple_indexes_the_sorted_unique_truth(self):
-        m = l6.match_points([960, 960, 10], [970, 0, 970], 480)
-        self.assertEqual(m.ours_total, 2)
-        self.assertEqual(m.gt_total, 2)
-        for o, g, gi in m.pairs:
-            self.assertEqual(sorted({0, 970})[gi], g)
+    def test_tolerance_and_one_to_one(self):
+        self.assertEqual(len(_pairs([0], [480], 480)), 1)       # at the tolerance
+        self.assertEqual(len(_pairs([0], [481], 480)), 0)       # beyond it
+        self.assertEqual(len(_pairs([0, 10], [5], 480)), 1)     # one truth change, one pair
+        self.assertEqual(len(_pairs([], [5], 480)), 0)
+        self.assertEqual(len(_pairs([100, 100], [100, 100], 480)), 2)   # repeated ticks kept
 
     def test_key_change_at_another_key_is_not_a_hit(self):
-        m = l6.match_points([1920], [1920], 480,
-                            ours_keys={1920: (7, False)}, gt_keys={1920: (2, True)})
-        self.assertEqual(m.matched, 1)
-        self.assertEqual(m.hits, 0)
-        self.assertEqual(m.right_place_wrong_key, 1)
-        self.assertEqual(m.precision, 0.0)
-        self.assertEqual(m.recall, 0.0)
-
-    def test_score_l6_key_areas_graded_by_arrival_key(self):
-        # GT: C major from 0, G major from tick 1920 (quarterbeats 4), back to C at 3840.
-        # L6 key areas: C from 0, G from 1920 (a hit), F from 3840 (right place, wrong key).
-        with tempfile.TemporaryDirectory() as tmp:
-            tsv = os.path.join(tmp, "x.harmonies.tsv")
-            header = ["mn", "mn_onset", "quarterbeats", "globalkey", "localkey", "chord", "numeral",
-                      "relativeroot", "cadence", "phraseend"]
-            rows = [("1", "0", "0", "C", "I", "I", "I"), ("2", "0", "4", "C", "V", "I", "I"),
-                    ("3", "0", "8", "C", "I", "I", "I")]
-            with open(tsv, "w", encoding="utf-8", newline="") as f:
-                f.write("\t".join(header) + "\n")
-                for r in rows:
-                    f.write("\t".join(list(r) + ["", "", ""]) + "\n")
-            fs = {"l6": {"punctuationSpans": [], "cadenceAlignments": [], "keyAreas": [
-                {"startTick": 0, "endTick": 1920, "localTonicPc": 0, "localMinorMode": False},
-                {"startTick": 1920, "endTick": 3840, "localTonicPc": 7, "localMinorMode": False},
-                {"startTick": 3840, "endTick": 5760, "localTonicPc": 5, "localMinorMode": False},
-            ]}}
-            r = l6.score_l6("x", fs, Path(tsv))
-        km = r["keyarea"]
-        self.assertEqual((km.matched, km.hits, km.right_place_wrong_key), (2, 1, 1))
-        self.assertEqual((km.ours_total, km.gt_total), (2, 2))
-        self.assertEqual(km.precision, 0.5)
+        k = _kcm()
+        m = k.match_changes([k.Change.at(1920, (7, False))], [k.Change.at(1920, (2, True))], 480)
+        self.assertEqual((len(m.pairs), m.hits, m.right_place_wrong_key), (1, 0, 1))
+        self.assertEqual((m.precision, m.recall), (0.0, 0.0))
 
 
 class TheMatcherItself(unittest.TestCase):

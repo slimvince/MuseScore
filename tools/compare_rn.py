@@ -497,8 +497,7 @@ def _dcml_key_tonic(k: Optional[str]) -> tuple[Optional[int], Optional[bool]]:
 def _our_key_tonic(k: Optional[str]) -> tuple[Optional[int], Optional[bool]]:
     """Our key string ('Cmin', 'Cmaj', 'C#min', 'Bbmaj', 'Gdor', 'DDor', 'EPhrygDom')
     -> (tonic_pc, is_major).  THE ONE key-string reduction for grading — every graded
-    surface reads it (a8 / the robust unit, c1_reliability and the calibration fit through
-    it, the key-disagreement classifier, oracle_root_metric).
+    surface reads it (a8 / the robust unit, oracle_root_metric).
 
     Three rules, in order:
       1. the five dominant-family modes reduce to their PARENT COLLECTION's minor key

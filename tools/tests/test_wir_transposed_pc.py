@@ -5,10 +5,9 @@ readers of When in Rome files (fix plan run 3, piece D; ruling 2026-12-22 06:29,
 
 `dcml_parser.load_wir_regions` moves the 13 transposed Bach-chorale editions' ground truth
 by each stem's committed offset (`tools/robust_stop/corpus_transposition_offsets.json`).
-Three diagnostic readers parse the same files a second time with music21; they now move
+Two diagnostic readers parse the same files a second time with music21; they now move
 the pitch classes they read through the one helper `dcml_parser.wir_transposed_pc`:
   - `cc_layer3_keymode_baseline.m21_local_index` (the local key's tonic),
-  - `cc_layer4_chord_baseline.m21_chordtone_index` (the root and the chord tones),
   - `compare_when_in_rome.parse_analysis` (the root; given a stem by compare_bach_wir.py).
 
 The fixture is a made-up four-label RomanText file written to a temporary folder (no
@@ -35,7 +34,6 @@ sys.path.insert(0, str(_TOOLS_DIR))
 import dcml_parser as dcml                    # noqa: E402
 import compare_rn as C                         # noqa: E402
 import cc_layer3_keymode_baseline as L3        # noqa: E402
-import cc_layer4_chord_baseline as L4          # noqa: E402
 import compare_when_in_rome as CWR             # noqa: E402
 
 TRANSPOSED = "bwv115.6"      # committed offset 4
@@ -77,7 +75,6 @@ class WirTransposedPcTest(unittest.TestCase):
 
     def setUp(self):
         L3._M21_CACHE.clear()
-        L4._M21_CT_CACHE.clear()
 
     # ── the helper itself ──────────────────────────────────────────────────
     def test_committed_offsets(self):
@@ -123,22 +120,6 @@ class WirTransposedPcTest(unittest.TestCase):
         for r in regions:
             self.assertEqual(idx[(r.measure_number, round(float(r.beat), 3))],
                              C._dcml_key_tonic(r.local_key), r)
-
-    # ── cc_layer4_chord_baseline: the root and the chord tones ────────────
-    def test_layer4_chordtone_index(self):
-        for stem, n in ((TRANSPOSED, 4), (PLAIN, 0)):
-            status, idx = L4.m21_chordtone_index(self.path, stem)
-            self.assertEqual(status, "ok", idx)
-            self.assertEqual(set(idx), set(_AS_WRITTEN))
-            for loc, (_t, _m, root, cts) in _AS_WRITTEN.items():
-                self.assertEqual(idx[loc], (_up(root, n), frozenset(_up(p, n) for p in cts)),
-                                 (stem, loc))
-
-    def test_layer4_cache_is_per_stem(self):
-        _, a = L4.m21_chordtone_index(self.path, PLAIN)
-        _, b = L4.m21_chordtone_index(self.path, TRANSPOSED)
-        self.assertEqual(a[(1, 1.0)][0], 3)
-        self.assertEqual(b[(1, 1.0)][0], 7)
 
     # ── compare_when_in_rome.parse_analysis (compare_bach_wir's reader) ───
     def test_compare_when_in_rome_roots(self):

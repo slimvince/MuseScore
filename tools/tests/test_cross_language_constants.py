@@ -2,25 +2,22 @@
 """
 test_cross_language_constants.py — the guard on every Python constant that VALUE-COPIES a C++ one.
 
-OI-132(b) / DT-3. Two measurement instruments hold a number that is really the production C++
+OI-132(b) / DT-3. One measurement instrument holds a number that is really the production C++
 value, restated in Python as a value copy:
 
-  tools/analyze_inversion_errors.INVERSION_SUSPICION_MARGIN  copies the production default of
-      the preference `inversionSuspicionMargin`  (src/composing/analysis/types/analysistypes.h)
-  tools/music21_batch.TICKS_PER_QUARTER                      copies MuseScore's
-      `Constants::DIVISION`                     (src/engraving/types/constants.h)
+  tools/music21_batch.TICKS_PER_QUARTER  copies MuseScore's `Constants::DIVISION`
+      (src/engraving/types/constants.h)
 
-A C++ constant cannot be imported, but it can be read: this file reads both values from the C++
+A C++ constant cannot be imported, but it can be read: this file reads the value from the C++
 source at run time (below), and tools/producer_key_modes.py reads the producer's key-mode
-vocabulary from C++ source for every consumer. So the two copies COULD be single-sourced the same
-way — by their own modules (tools/analyze_inversion_errors.py, tools/music21_batch.py), not here
-(fix plan run 6, pass 2's H-7.16-1). While they remain copies, this test is what keeps them
-honest: it PARSES the C++ declaration and asserts the Python copy equals it — the same
-producer-parsing pattern the OI-155 mode-vocabulary test and the OI-135 sync test use. A change
-to either C++ value turns this red instead of silently mis-attributing every inversion blocker
-(the margin) or mis-scaling every music21 alignment (the tick grid).
+vocabulary from C++ source for every consumer. So the copy COULD be single-sourced the same
+way — by its own module (tools/music21_batch.py), not here (fix plan run 6, pass 2's H-7.16-1).
+While it remains a copy, this test is what keeps it honest: it PARSES the C++ declaration and
+asserts the Python copy equals it — the same producer-parsing pattern the OI-155 mode-vocabulary
+test and the OI-135 sync test use. A change to the C++ value turns this red instead of silently
+mis-scaling every music21 alignment.
 
-The tests assert AGREEMENT, not a particular number: if the production value legitimately moves,
+The test asserts AGREEMENT, not a particular number: if the production value legitimately moves,
 the fix is to move the Python copy with it in the same commit — which is exactly the sync this
 guard exists to force.
 
@@ -39,23 +36,11 @@ _TOOLS_DIR = _THIS_DIR.parent
 _REPO_ROOT = _TOOLS_DIR.parent
 sys.path.insert(0, str(_TOOLS_DIR))
 
-import analyze_inversion_errors as aie   # noqa: E402
 import compare_analyses as cmp           # noqa: E402
 import music21_batch as m21b             # noqa: E402
 
-_ANALYSIS_TYPES_H = _REPO_ROOT / "src" / "composing" / "analysis" / "types" / "analysistypes.h"
 _ENGRAVING_CONSTANTS_H = _REPO_ROOT / "src" / "engraving" / "types" / "constants.h"
 _BATCH_ANALYZE_CPP = _TOOLS_DIR / "batch_analyze.cpp"
-
-
-def _cpp_pref_default(header: Path, field: str) -> float:
-    """The in-class default initializer of a C++ preference field, e.g.
-    `double inversionSuspicionMargin = 0.70;` -> 0.70."""
-    text = header.read_text(encoding="utf-8")
-    m = re.search(rf"\b(?:double|float)\s+{re.escape(field)}\s*=\s*([0-9.]+)\s*;", text)
-    if not m:
-        raise AssertionError(f"could not find the default of `{field}` in {header}")
-    return float(m.group(1))
 
 
 def _cpp_int_constant(header: Path, name: str) -> int:
@@ -79,18 +64,6 @@ def _emitted_quality_strings() -> set:
 
 
 class TestCrossLanguageConstantCopies(unittest.TestCase):
-
-    def test_inversion_suspicion_margin_matches_the_production_default(self):
-        """analyze_inversion_errors attributes each residual inversion error to a blocker by
-        comparing the recorded score margin against the margin the analyzer ACTUALLY ran with.
-        If the production default moves and this copy does not, every blocker-B/C count is
-        silently attributed to the wrong cause."""
-        produced = _cpp_pref_default(_ANALYSIS_TYPES_H, "inversionSuspicionMargin")
-        self.assertEqual(
-            aie.INVERSION_SUSPICION_MARGIN, produced,
-            f"analyze_inversion_errors.INVERSION_SUSPICION_MARGIN = "
-            f"{aie.INVERSION_SUSPICION_MARGIN} but the production default of "
-            f"inversionSuspicionMargin is {produced}. Sync the copy in the same commit.")
 
     def test_ticks_per_quarter_matches_the_engraving_division(self):
         """music21 reports offsets in quarter notes; this factor puts them on the SAME tick grid

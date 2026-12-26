@@ -320,11 +320,11 @@ class ParserPaths(unittest.TestCase):
         # music21's case rule in c minor: vi = A, vii = B, #viio = C, V/vi = E; VI = Ab, VII = Bb.
         self.assertEqual([r.root_pc for r in regions], [9, 11, 0, 4, 8, 10])
 
-    def test_l6_oracle_key_track_uses_dcml(self):
-        import compare_l6_oracle as l6
-        track = l6.gt_local_key_track(Path(self._write_tsv()))
+    def test_the_local_key_the_grader_reads_uses_dcml(self):
+        import dcml_joint_grade as djg
+        keys = [djg.annotation_local_key(r) for r in dp.parse_abc_harmonies_file(self._write_tsv())]
         expected_local = {"i": (0, True), "vi": (8, True), "vii": (10, True), "#vi": (9, True)}
-        self.assertEqual([(tonic, minor) for _, tonic, minor in track],
+        self.assertEqual([(dp._key_to_tonic_pc(k), k[0].islower()) for k in keys],
                          [expected_local[row[0]] for row in self._TSV_ROWS])
 
 

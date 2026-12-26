@@ -214,7 +214,7 @@ def _rn_base_cased(rn: str) -> str:
 # They are NOT fittable scorer constants (→ NOT param_manifest.json rows); they are grading
 # conventions of the comparator. NOTE: the robust A-8 grid (compare_rn.grid_score_regions) UNIONS
 # boundaries and needs no overlap threshold, so these govern only the batch-stop / secondary-metric /
-# oracle-root alignment and theta_fit's fit objective (tools/theta_fit.py calls align_dcml_regions)
+# oracle-root alignment
 # — EXCEPT the extrapolation constant, which sits in the shared tick resolver _dcml_tick_for and
 # therefore reaches the a8 path too (established separately, below).
 #

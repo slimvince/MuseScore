@@ -338,8 +338,7 @@ def _qt_subprocess_env():
     from the score model. Measured (fix plan run 7, piece L; batch_analyze built at
     002bda6af7): the output bytes are the same (CRLF->LF) with the variable
     set to offscreen and with it removed (the windows platform), on 20 chorales,
-    both arms (legacy on four presets, joint on Baroque), and for the three
-    --dump-regions modes check_parity reads. A caller that has explicitly set
+    the joint arm on Baroque and the old one on four presets. A caller that has explicitly set
     QT_QPA_PLATFORM is respected (no override).
 
     Returns a full env dict (os.environ + the override) for subprocess.run.
@@ -355,7 +354,7 @@ def _run_batch_analyze(exe, xml_path, out_path, preset, diag_fh=None, extra_args
     # "--ignore-declared-mode" for the mode-absent measurement floor). Empty by
     # default → byte-identical to the historical invocation.
     # timeout: seconds one run may take before it is stopped; 120 unless the caller passes its
-    # own allowance (check_parity does, H-7.8-18). Derivation of 120 not recorded.
+    # own allowance (H-7.8-18). Derivation of 120 not recorded.
     extra = f" {extra_args}" if extra_args else ""
     run_env = _qt_subprocess_env()
     try:

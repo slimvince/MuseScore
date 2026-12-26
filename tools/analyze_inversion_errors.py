@@ -36,19 +36,6 @@ _ROOT       = Path(__file__).resolve().parent.parent
 _CORPUS_DIR = _ROOT / "tools" / "corpus" / "baroque"
 _WIR_DIR    = _ROOT / "tools" / "dcml" / "when_in_rome"
 
-# ── A CROSS-LANGUAGE VALUE COPY (OI-132(b), DT-3) ────────────────────────────────────
-# The production default of the C++ preference `inversionSuspicionMargin`
-# (src/composing/analysis/types/analysistypes.h). This grading script must know the value
-# the analyzer actually ran with in order to attribute a residual error to the right
-# blocker; there is no way to single-source a C++ constant into Python, so it is copied.
-# What KEEPS the copy honest is a test, not this comment:
-# tools/tests/test_cross_language_constants.py PARSES the C++ declaration and asserts this
-# value equals it — so a change to the production default turns the guard red instead of
-# silently mis-attributing every blocker here.
-# Hoisted to module scope (OI-145 wave-1 hygiene sweep) from inside main(), where nothing
-# could see it. Same value, same single use below — no measurement changed.
-INVERSION_SUSPICION_MARGIN = 0.70
-
 # ── REPORT BUCKET EDGES (presentation choices; derivation not recorded) ─────────────────
 # The values below only label and bucket the counts this script prints. No figure is graded,
 # gated or recorded through them, so they are not instruments and carry no establishment
@@ -315,8 +302,8 @@ def main(argv=None):
 
     if nm == 0:
         print(f"\n── chordScoreMargin absent on all {n} regions (this corpus's writer emits none): "
-              f"the margin distribution, the margin lines of the summary and the blocker "
-              f"analysis are not computed ──")
+              f"the margin distribution and the margin lines of the summary are not "
+              f"computed ──")
     else:
         print(f"\n── chordScoreMargin distribution (over the {nm} regions that carry it) ──")
         if n_absent:
@@ -426,65 +413,6 @@ def main(argv=None):
         hi_cnt = sum(1 for m in margins if m >= tail)
         if hi_cnt:
             print(f"  [{tail:.2f}, ∞   ): {hi_cnt:4d}")
-
-    if nm == 0:
-        return
-
-    # ── Blocker analysis ──────────────────────────────────────────────────
-    # Post-ranking inversion correction fires only when:
-    #   margin < inversionSuspicionMargin (0.70) AND a clean Major/Minor alt exists.
-    # Three distinct reasons it can still fail:
-    #   Blocker B: margin >= 0.70 (winner wins on merits even without bass bonus)
-    #   Blocker C: margin < 0.70 but no clean alt in results[]
-    #   Blocker A: margin < 0.70, clean alt present, but winner has 7th and alt does not
-    #              (the seventh-exemption guard in chordanalyzer.cpp's post-ranking inversion
-    #              correction — OI-133: the former "~1916-1923" line anchor was stale, the file
-    #              is 1610 lines; cited symbol-led to avoid re-drift)
-    # INVERSION_SUSPICION_MARGIN is the module-level cross-language copy (see its declaration).
-    # Only the regions that carry a margin are attributed (H-7.2-13).
-    SEVENTH_QUALITIES = {"Dominant7", "Major7", "Minor7", "HalfDiminished", "Diminished7"}
-
-    blocker_b = blocker_c = blocker_a = other = 0
-
-    def _has_clean_alt(r) -> tuple[bool, dict | None]:
-        for alt in (r.alternatives or []):
-            q = _infer_quality(alt.get("chordSymbol", ""))
-            if q in CLEAN:
-                return True, alt
-        return False, None
-
-    for r in with_margin:
-        margin = r.chord_score_margin
-        if margin >= INVERSION_SUSPICION_MARGIN:
-            blocker_b += 1
-            continue
-        clean_present, best_clean_alt = _has_clean_alt(r)
-        if not clean_present:
-            blocker_c += 1
-            continue
-        # Should-have-fired — check Blocker A
-        winner_has_7th = r.quality in SEVENTH_QUALITIES
-        alt_has_7th = '7' in (best_clean_alt or {}).get("chordSymbol", "")
-        if winner_has_7th and not alt_has_7th:
-            blocker_a += 1
-        else:
-            other += 1
-
-    should_have_fired = blocker_a + other
-    print(f"\n{'='*70}")
-    print(f"BLOCKER ANALYSIS (over the {nm} regions with a margin)")
-    print(f"{'='*70}")
-    print(f"  Margin >= {INVERSION_SUSPICION_MARGIN} (Blocker B, correct suppression): "
-          f"  {blocker_b:4d}  ({100*blocker_b/nm:.1f}%)")
-    print(f"  No clean alt in results (Blocker C):              "
-          f"  {blocker_c:4d}  ({100*blocker_c/nm:.1f}%)")
-    print(f"  Should-have-fired total:                          "
-          f"  {should_have_fired:4d}  ({100*should_have_fired/nm:.1f}%)")
-    if should_have_fired:
-        print(f"    of which Blocker A (seventh exemption):       "
-              f"  {blocker_a:4d}  ({100*blocker_a/should_have_fired:.1f}%)")
-        print(f"    of which other / unclear:                     "
-              f"  {other:4d}  ({100*other/should_have_fired:.1f}%)")
 
 
 if __name__ == "__main__":

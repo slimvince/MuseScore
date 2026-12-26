@@ -15,17 +15,12 @@ Gates (all scratch; no committed file is written):
                             committed tools/robust_stop reference. PASS iff diff exits 0
                             (class-(b) duration non-increase, all presets) AND every preset's
                             run-level set-diff is (+0 / -0) AND WiR coverage is unchanged.
-  2. calib     [HARD, ~30s] calibration_fit -> scratch; PASS iff all four committed
-                            tools/calibration_maps/*.json reproduce byte-identical.
-  3. validate  [HARD, <1s]  characterise_bir_false.validate_corpus_dir on all three presets.
-  4. fixture   [--fixture]  stage5_fit_driver fixture (full corpus regen x3 + a8); reports the
-                            per-preset variant-(b) root-% and whether it MATCHES the value
-                            recorded at baseline time (--fixture-expect). EXPENSIVE (~minutes).
-  5. regen     [--corpus-regen] run_bach_preset -> scratch for all three presets; PASS iff
+  2. validate  [HARD, <1s]  characterise_bir_false.validate_corpus_dir on all three presets.
+  3. regen     [--corpus-regen] run_bach_preset -> scratch for all three presets; PASS iff
                             every {stem}.ours.json sha256 equals the committed tools/corpus
                             copy. The batch_analyze.cpp byte-identity proof. EXPENSIVE.
 
-Exit code 0 iff every RUN hard gate passes. Gates 4/5 run only when their flag is given.
+Exit code 0 iff every RUN hard gate passes. Gate 3 runs only when its flag is given.
 """
 from __future__ import annotations
 
@@ -52,13 +47,6 @@ PRESETS = ["baroque", "jazz", "default"]
 PY = sys.executable
 REF_DIR = _TOOLS / "robust_stop"
 CORPUS_ROOT = _TOOLS / "corpus"
-CALIB_DIR = _TOOLS / "calibration_maps"
-CALIB_MAPS = [
-    "stage5_classP_l3_key_margin_baroque.json",
-    "stage5_classP_l3_key_margin_default.json",
-    "stage5_classP_l4_chord_composite_baroque.json",
-    "stage5_classP_l4_chord_composite_default.json",
-]
 
 
 def _run(cmd, log_path):
@@ -108,25 +96,7 @@ def gate_a8_diff(scratch: Path) -> dict:
                       f"run_diffs={[(a, b) for (_, _, a, b) in run_lines]} coverage_ok={cov_ok}"}
 
 
-# ── Gate 2: calibration_fit byte-identity vs the committed maps ───────────────────────
-def gate_calib(scratch: Path) -> dict:
-    out = scratch / "calib"
-    out.mkdir(parents=True, exist_ok=True)
-    rc, _ = _run([PY, _TOOLS / "calibration_fit.py", "--out-dir", out], scratch / "calib.log")
-    if rc != 0:
-        return {"gate": "calib", "pass": False, "detail": "calibration_fit FAILED"}
-    diffs = []
-    for name in CALIB_MAPS:
-        committed = CALIB_DIR / name
-        produced = out / name
-        if not produced.exists() or _sha256(committed) != _sha256(produced):
-            diffs.append(name)
-    return {"gate": "calib", "pass": not diffs,
-            "detail": f"{len(CALIB_MAPS) - len(diffs)}/{len(CALIB_MAPS)} byte-identical"
-                      + (f"; DIFFER: {diffs}" if diffs else "")}
-
-
-# ── Gate 3: validate_corpus_dir on all three presets ─────────────────────────────────
+# ── Gate 2: validate_corpus_dir on all three presets ─────────────────────────────────
 def gate_validate() -> dict:
     bad = []
     for p in PRESETS:
@@ -138,32 +108,7 @@ def gate_validate() -> dict:
             "detail": "3/3 OK" if not bad else "; ".join(bad)}
 
 
-# ── Gate 4 (opt): stage5 fixture reproduce ───────────────────────────────────────────
-def gate_fixture(scratch: Path, expect: dict | None) -> dict:
-    rc, text = _run([PY, _TOOLS / "stage5_fit_driver.py", "fixture",
-                     "--scratch", scratch / "fixture"], scratch / "fixture.log")
-    # lines: "  Baroque: full-root=NN.NN% (ratified R) MATCH  batch=B  fitting-split-root=..."
-    got = {}
-    for preset, root, ratified, verdict, batch in re.findall(
-            r"(\w+): full-root=([\d.]+)% \(ratified ([\d.]+)\) (MATCH|MISMATCH)\s+batch=(\d+)", text):
-        got[preset] = {"root": float(root), "ratified": float(ratified),
-                       "self_verdict": verdict, "batch": int(batch)}
-    stable = True
-    detail_bits = []
-    for preset, v in sorted(got.items()):
-        note = v["self_verdict"]
-        if expect is not None and preset in expect:
-            moved = abs(v["root"] - expect[preset]) >= 0.005
-            if moved:
-                stable = False
-            note += f" baseline={expect[preset]:.2f}{' MOVED' if moved else ' stable'}"
-        detail_bits.append(f"{preset}: root={v['root']:.2f} batch={v['batch']} [{note}]")
-    ok = (rc == 0) and bool(got) and stable
-    return {"gate": "fixture", "pass": ok, "detail": " | ".join(detail_bits),
-            "roots": {p: v["root"] for p, v in got.items()}}
-
-
-# ── Gate 5 (opt): scratch corpus regen sha256 vs committed corpus ─────────────────────
+# ── Gate 3 (opt): scratch corpus regen sha256 vs committed corpus ─────────────────────
 def gate_corpus_regen(scratch: Path) -> dict:
     regen_root = scratch / "regen"
     mismatched = {}
@@ -187,10 +132,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--scratch", default="C:/tmp/hardening_battery/run",
                     help="scratch dir for all intermediate outputs")
-    ap.add_argument("--fixture", action="store_true",
-                    help="also run the expensive stage5 fixture reproduce (~minutes)")
-    ap.add_argument("--fixture-expect", default=None,
-                    help="JSON {preset: root_pct} baseline the fixture must reproduce")
     ap.add_argument("--corpus-regen", action="store_true",
                     help="also run the expensive full corpus regen sha256 check (batch_analyze.cpp touch)")
     ap.add_argument("--json-out", default=None, help="write the gate results JSON here")
@@ -199,10 +140,7 @@ def main():
     scratch = Path(args.scratch)
     scratch.mkdir(parents=True, exist_ok=True)
 
-    results = [gate_register(), gate_a8_diff(scratch), gate_calib(scratch), gate_validate()]
-    if args.fixture:
-        expect = json.loads(Path(args.fixture_expect).read_text()) if args.fixture_expect else None
-        results.append(gate_fixture(scratch, expect))
+    results = [gate_register(), gate_a8_diff(scratch), gate_validate()]
     if args.corpus_regen:
         results.append(gate_corpus_regen(scratch))
 

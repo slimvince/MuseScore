@@ -445,9 +445,9 @@ _EXOTIC_PRODUCER_MODES = {"PhrygianDominant", "MixolydianB6", "LydianDominant",
 
 
 # The producer sources are parsed by ONE reader — tools/producer_key_modes.py (OI-157). The two
-# parsers this test used to hold are folded onto it; the shared reader is also what
-# measure_joint_probe uses to resolve a KeySigMode integer to the suffix it prints. The test stays
-# an INDEPENDENT check of compare_rn's table: the reader reports what the producer emits,
+# parsers this test used to hold are folded onto it; the shared reader also
+# resolves a KeySigMode integer to its suffix. The test stays an
+# INDEPENDENT check of compare_rn's table: the reader reports what the producer emits,
 # compare_rn holds the hand-checked mirror, and the two are compared here.
 
 
@@ -465,8 +465,8 @@ class TestModeVocabularyMatchesProducer(unittest.TestCase):
         self.assertEqual(len(self.major_modes), 9)   # the major-third modes
 
     def test_the_enum_order_join_covers_every_emitted_mode(self):
-        """OI-157: the (mode integer -> suffix) join through which measure_joint_probe grades a
-        carried key. Every KeySigMode enumerator must have a keyModeSuffix() case, and the join
+        """OI-157: the (mode integer -> suffix) join through which a carried key is
+        graded. Every KeySigMode enumerator must have a keyModeSuffix() case, and the join
         must be exactly as long as the producer's declared count — otherwise a mode integer coming
         out of batch_analyze would index past the table, or onto the wrong mode."""
         self.assertEqual(len(pkm.suffix_by_enum_index()), len(self.suffixes))

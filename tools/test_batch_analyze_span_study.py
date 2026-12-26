@@ -99,7 +99,7 @@ def check_refusals(exe: Path, repo: Path, score: Path, tmp: Path) -> None:
     cases = {
         "beside --joint-inference": [score, out, "--span-study", req, "--joint-inference",
                                      repo / "tools" / "joint_estimator"],
-        "beside --dump-fullspine": [score, out, "--span-study", req, "--dump-fullspine", "--legacy-analysis"],
+        "beside --dump-vl": [score, out, "--span-study", req, "--dump-vl"],
         "without an output path": [score, "--span-study", req],
     }
     for label, args in cases.items():

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Run 7 of the fix plan, piece X3, patch X3-2: the run merge has one home,
-a8_rebaseline_measure.merge_runs, which measure_preset and cc_eg2_probe call (finding H-7.7-21).
+a8_rebaseline_measure.merge_runs, which measure_preset calls (finding H-7.7-21).
 
-A refactor: a8's files and cc_eg2_probe's runs are unchanged (a8 is proved byte-identical).  This
-test pins the merge on hand-made cells and that cc_eg2_probe keeps no copy of its own.  It fails on
-the code before X3-2 (a8's merge_runs was nested inside measure_preset, so the module has no such
-attribute, and cc_eg2_probe defined its own).
+A refactor: a8's files are unchanged (a8 is proved byte-identical).  This test pins the merge on
+hand-made cells.  It fails on the code before X3-2 (a8's merge_runs was nested inside
+measure_preset, so the module has no such attribute).
 
 Run (from the repository root):
     python -m unittest discover -s tools/tests -p "test_x3_merge_runs.py" -v
@@ -20,7 +19,6 @@ _TOOLS_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_TOOLS_DIR))
 
 import a8_rebaseline_measure as a8   # noqa: E402
-import cc_eg2_probe as eg2           # noqa: E402
 
 
 def _cell(t0, t1, our_root, dcml_root):
@@ -46,9 +44,6 @@ class MergeRuns(unittest.TestCase):
 
     def test_no_cells_no_runs(self):
         self.assertEqual(a8.merge_runs([]), [])
-
-    def test_cc_eg2_probe_keeps_no_copy(self):
-        self.assertFalse(hasattr(eg2, "merge_runs"))
 
 
 if __name__ == "__main__":

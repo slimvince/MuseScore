@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""characterise_bir_false.py — C3/C4 characterisation of the 22 Baroque BIR=false residuals.
+"""characterise_bir_false.py — C3/C4 characterisation of a corpus's BIR=false residuals.
 
 Reuses pairing logic from compare_analyses.py (time-overlap alignment to
 music21 and to DCML/WiR). A case enters the BIR=false residual set iff:
@@ -425,15 +425,12 @@ def main(argv=None):
                         help=f"Per-preset corpus dir to measure (default: {_CORPUS_DIR}).")
     parser.add_argument("--wir-dir", metavar="DIR", default=str(_WIR_DIR),
                         help="When-in-Rome (DCML) annotation dir.")
-    # H-7.7-38: the arm this measurement is about. Default legacy: this tool's case-identity
-    # sets are legacy-pipeline figures (BUILD_AND_TEST.md, "Corpus Regression Check"), so a
-    # corpus recorded as another arm is refused, as that section says, rather than measured
-    # against them. 'any' makes no demand.
+    # H-7.7-38: the arm this measurement is about: the joint one, the analysis batch_analyze runs, as
+    # a8_rebaseline_measure declares. A corpus recorded as another arm is refused. 'any' makes no demand.
     parser.add_argument("--expect-arm", choices=[ARM_JOINT, ARM_LEGACY, "any"],
-                        default=ARM_LEGACY,
+                        default=ARM_JOINT,
                         help="The inference arm the measured corpus must record (default: "
-                             "legacy, the arm of this tool's case-identity sets; 'any' makes "
-                             "no demand).")
+                             "joint; 'any' makes no demand).")
     args = parser.parse_args(argv)
 
     corpus_dir = Path(args.corpus_dir)

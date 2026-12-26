@@ -17,8 +17,8 @@ its own: every figure is a committed function's, read per piece instead of per c
     DCML beat, a whole-note fraction, with our quarter-note beat — dcml_parser.DcmlRegion.beat);
   * the duration-weighted grid: the cells of ``compare_rn.union_of_boundaries_cells`` (THE one
     construction of the grid), each judged by ``compare_rn.classify_pair``; the root by
-    ``compare_analyses.roots_agree``; the key against the annotation's LOCAL key, read as
-    ``compare_l6_oracle.gt_local_key_track`` reads it (``dcml_parser._resolve_dcml_key`` under the DCML
+    ``compare_analyses.roots_agree``; the key against the annotation's LOCAL key, read by
+    ``annotation_local_key`` (``dcml_parser._resolve_dcml_key`` under the DCML
     convention), by the verdicts of ``a8_rebaseline_measure.PieceGrid.add_cell`` (identity) and
     ``compare_rn.key_tonic_verdict`` / ``key_mode_verdict`` (M-S27 (b)).
 
@@ -83,12 +83,12 @@ _COUNT_KEYS = ("matched", "exact", "partial", "key_disagree", "quality_disagree"
                "keyparse_fail")
 
 
-# ── the annotation's local key, as the L6 oracle reads it ─────────────────────────────────────────
+# ── the annotation's local key ─────────────────────────────────────────
 
 def annotation_local_key(dcml_region) -> str:
     """The annotation row's local key as an absolute key string ('C', 'g', 'f#'): the localkey column
-    resolved against the globalkey under the DCML convention — compare_l6_oracle.gt_local_key_track's
-    reading (the relative root is not applied: it names the applied chord's key, not the local key)."""
+    resolved against the globalkey under the DCML convention (the relative root is not applied: it
+    names the applied chord's key, not the local key)."""
     return dcml._resolve_dcml_key(dcml_region.local_key, dcml_region.global_key,
                                   convention=dcml.CONVENTION_DCML)
 

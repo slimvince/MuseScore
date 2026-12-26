@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Checks of batch_analyze's diagnostic flags changed by run 8's piece B (run 7's B2-2, re-made).
 
-Every run passes --legacy-analysis, which these two diagnostics accept and do not need.
 Same arguments as test_batch_analyze_regressions.py (--batch-analyze, --repo-root), and an
 optional --work-dir (an existing folder for the generated score and the outputs; default: a
 new temporary folder).
@@ -22,6 +21,9 @@ new temporary folder).
    chord-track test), and a part that starts as a drumset and changes to a pitched
    instrument in measure 2 (staff 2, excluded by the tool). The dump must give a reduced
    line on staff 0 only.
+3. --dump-manifest (audits H-7.18-9, H-7.7-17): the --dump-vl dump opens with a manifest stamping the
+   dump flag, preset, analysisPath, binary and arguments, and the rest of the dump is unchanged; the
+   flag is refused on the standard output, where it would be dropped unseen.
 """
 
 from __future__ import annotations
@@ -147,7 +149,7 @@ def three_part_score() -> str:
 def run_flag(batch_analyze: Path, input_path: Path, output_path: Path, flag: str,
              ok_codes: tuple = (0,)) -> dict:
     completed = subprocess.run(
-        [str(batch_analyze), str(input_path), str(output_path), "--legacy-analysis", flag],
+        [str(batch_analyze), str(input_path), str(output_path), flag],
         check=False,
         capture_output=True,
         text=True,
@@ -191,6 +193,37 @@ def assert_vl_applies_exclusion(data: dict) -> None:
             f"measure 2); staves {staves}")
 
 
+def check_dump_manifest(batch_analyze: Path, score: Path, work: Path) -> None:
+    plain = run_flag(batch_analyze, score, work / "manifest_plain.json", "--dump-vl")
+    out = work / "manifest_stamped.json"
+    out.unlink(missing_ok=True)
+    args = [str(score), str(out), "--preset", "Baroque", "--dump-vl", "--dump-manifest"]
+    done = subprocess.run([str(batch_analyze), *args], check=False, capture_output=True, text=True)
+    if done.returncode != 0:
+        raise AssertionError(f"--dump-vl --dump-manifest: exit {done.returncode}\nstderr:\n{done.stderr}")
+    stamped = json.loads(out.read_text(encoding="utf-8"))
+    if next(iter(stamped)) != "dumpManifest":
+        raise AssertionError(f"the dump's first field is {next(iter(stamped))!r}, not dumpManifest")
+    manifest = stamped.pop("dumpManifest")
+    want = {"dumpFlag": "--dump-vl", "preset": "Baroque", "analysisPath": plain.get("analysisPath"),
+            "arguments": args}
+    got = {k: manifest.get(k) for k in want}
+    if got != want:
+        raise AssertionError(f"dumpManifest {got!r} != {want!r}")
+    if manifest.get("batchAnalyze", {}).get("size") != batch_analyze.stat().st_size:
+        raise AssertionError(f"dumpManifest.batchAnalyze {manifest.get('batchAnalyze')!r}")
+    if stamped != plain:
+        raise AssertionError("--dump-manifest must add only the dumpManifest object")
+
+    refused = work / "manifest_refused.json"
+    refused.unlink(missing_ok=True)
+    done = subprocess.run([str(batch_analyze), str(score), str(refused), "--dump-manifest"],
+                          check=False, capture_output=True, text=True)
+    if done.returncode != 1 or "--dump-manifest" not in done.stderr or refused.exists():
+        raise AssertionError(f"--dump-manifest on the standard output: exit {done.returncode}, expected 1 "
+                             f"and no output\nstderr:\n{done.stderr}")
+
+
 def run_checks(repo_root: Path, batch_analyze: Path, work: Path) -> int:
     musicxml_path = repo_root / "src" / "composing" / "tests" / "data" / "mono_smoke_test.musicxml"
     bach_path = repo_root / "tools" / "corpus" / "bwv227.7.xml"
@@ -205,6 +238,9 @@ def run_checks(repo_root: Path, batch_analyze: Path, work: Path) -> int:
     score.write_text(three_part_score(), encoding="utf-8")
     assert_vl_applies_exclusion(
         run_flag(batch_analyze, score, work / "three_part_drum_change.vl.json", "--dump-vl"))
+
+    # 3. --dump-manifest stamps the --dump-vl dump.
+    check_dump_manifest(batch_analyze, score, work)
 
     print("batch_analyze B2-2 checks passed")
     return 0

@@ -118,9 +118,8 @@ def _find_batch_analyze(hint: str | None) -> Path | None:
     return rbp._find_batch_analyze(hint)
 
 
-# batch_analyze is launched by run_bach_preset._run_batch_analyze, the launcher run_bach_preset,
-# measure_joint_probe, measure_fanout, classify_key_disagreement and check_parity use (Git Bash on
-# Windows, the offscreen Qt platform, its timeout and failure message): one launch, not a copy
+# batch_analyze is launched by run_bach_preset._run_batch_analyze, the launcher run_bach_preset
+# uses (Git Bash on Windows, the offscreen Qt platform, its timeout and failure message): one launch, not a copy
 # (#6; pass 2's H-7.14-25, H-7.14-26). That this launch writes the same
 # .ours.json bytes as the copy it replaced was measured on every score this tool launches (fix
 # plan run 7, piece L).

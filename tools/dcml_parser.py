@@ -926,8 +926,7 @@ def load_wir_regions(wir_base: str, stem: str,
     OI-142 corpus-transposition correction so the 13 transposed editions grade against what OUR
     score actually contains, and place every label at its tick in the score (OI-390, OI-184's
     pickup; the placement section below) — through this one path, no consumer-side
-    special-casing. Every graded consumer (a8_rebaseline_measure, characterise_bir_false,
-    measure_joint_probe, classify_key_disagreement, …) loads WiR through here so a corrected
+    special-casing. Every graded consumer (a8_rebaseline_measure, characterise_bir_false, …) loads WiR through here so a corrected
     piece grades identically everywhere. Returns [] when the stem has no WiR reference.
 
     The placement sets each label's `abs_tick` only (never `measure_number` or `beat`, which
@@ -947,8 +946,7 @@ def load_wir_regions(wir_base: str, stem: str,
     grades such a stem on the comparator's measure-anchor placement.
 
     ★ A DECLARED TEMPORARY BREAK (#23; ruled by the user 2026-12-22, 06:29, Q4 (b)): the fitted
-    tables and calibration maps made from these labels (the generators under tools/joint_estimator/,
-    tools/c1_reliability.py, tools/theta_fit.py) were made with the old placement and are NOT
+    tables made from these labels (the generators under tools/joint_estimator/) were made with the old placement and are NOT
     re-derived from this code; they are re-derived at the reader unification (group 3, ruled
     2026-12-22, 00:33), which retires this break. Until then their committed outputs and this
     placement differ; there is no old-placement switch."""
