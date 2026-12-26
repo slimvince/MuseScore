@@ -29,6 +29,7 @@ namespace mu::notation {
 class NotationConfiguration;
 class InstrumentsRepository;
 class EngravingFontsController;
+class KeyRepeatFilter;
 class NotationModule : public muse::modularity::IModuleSetup
 {
 public:
@@ -44,6 +45,7 @@ private:
     std::shared_ptr<NotationConfiguration> m_configuration;
     std::shared_ptr<InstrumentsRepository> m_instrumentsRepository;
     std::shared_ptr<EngravingFontsController> m_engravingFontsController;
+    std::shared_ptr<KeyRepeatFilter> m_keyRepeatFilter;
 };
 
 class NotationContext : public muse::modularity::IContextSetup

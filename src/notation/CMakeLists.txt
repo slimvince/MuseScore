@@ -54,6 +54,8 @@ target_sources(notation PRIVATE
     internal/inotationselectionrange.h
     internal/instrumentsrepository.cpp
     internal/instrumentsrepository.h
+    internal/keyrepeatfilter.cpp
+    internal/keyrepeatfilter.h
     internal/masternotation.cpp
     internal/masternotation.h
     internal/masternotationparts.cpp

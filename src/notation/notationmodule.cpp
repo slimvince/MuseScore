@@ -30,6 +30,7 @@
 #include "internal/mscnotationwriter.h"
 #include "internal/instrumentsrepository.h"
 #include "internal/engravingfontscontroller.h"
+#include "internal/keyrepeatfilter.h"
 
 #include "diagnostics/idiagnosticspathsregister.h"
 
@@ -48,6 +49,7 @@ void NotationModule::registerExports()
 {
     m_configuration = std::make_shared<NotationConfiguration>();
     m_instrumentsRepository = std::make_shared<InstrumentsRepository>();
+    m_keyRepeatFilter = std::make_shared<KeyRepeatFilter>();
 
 #ifdef MUE_BUILD_ENGRAVING_FONTSCONTROLLER
     m_engravingFontsController = std::make_shared<EngravingFontsController>();
@@ -55,6 +57,7 @@ void NotationModule::registerExports()
 
     globalIoc()->registerExport<INotationConfiguration>(moduleName(), m_configuration);
     globalIoc()->registerExport<IInstrumentsRepository>(mname, m_instrumentsRepository);
+    globalIoc()->registerExport<KeyRepeatFilter>(mname, m_keyRepeatFilter);
 }
 
 void NotationModule::resolveImports()
@@ -68,10 +71,14 @@ void NotationModule::resolveImports()
     }
 }
 
-void NotationModule::onInit(const IApplication::RunMode&)
+void NotationModule::onInit(const IApplication::RunMode& mode)
 {
     m_configuration->init();
     m_instrumentsRepository->init();
+
+    if (mode == IApplication::RunMode::GuiApp) {
+        m_keyRepeatFilter->init();
+    }
 
 #ifdef MUE_BUILD_ENGRAVING_FONTSCONTROLLER
     m_engravingFontsController->init();

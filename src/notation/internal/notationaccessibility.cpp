@@ -72,6 +72,12 @@ NotationAccessibility::NotationAccessibility(const Notation* notation)
         onScoreInited();
     });
 
+    if (const auto filter = keyRepeatFilter()) {
+        filter->repeatingEnded().onNotify(this, [this]() {
+            updateAccessibilityInfo();
+        });
+    }
+
     // What harmonicAnnotation shows depends on these settings.
     if (const auto config = composingConfiguration()) {
         for (Notification changed : { config->showKeyModeInStatusBarChanged(), config->showChordSymbolsInStatusBarChanged(),
@@ -228,7 +234,7 @@ QString NotationAccessibility::rangeAccessibilityInfo() const
 }
 
 // A change of the score that has begun and not ended: dragging (or any other open command), entering notes, editing
-// text, moving a grip. Holding an arrow key is not one: each press is a finished command of its own.
+// text, moving a grip, holding down a key that repeats.
 bool NotationAccessibility::isScoreChangeInProgress() const
 {
     const UndoStack* undoStack = score()->undoStack();
@@ -237,7 +243,8 @@ bool NotationAccessibility::isScoreChangeInProgress() const
            || (undoStack && undoStack->hasActiveCommand())
            || m_interaction->noteInput()->isNoteInputMode()
            || m_interaction->isTextEditingStarted()
-           || m_interaction->isGripEditStarted();
+           || m_interaction->isGripEditStarted()
+           || (keyRepeatFilter() && keyRepeatFilter()->isRepeating());
 }
 
 // The harmonic part of a selected note's text. While the score is being changed nothing is analyzed and nothing is

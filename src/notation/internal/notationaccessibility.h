@@ -25,6 +25,7 @@
 
 #include "inotationaccessibility.h"
 #include "inotationinteraction.h"
+#include "keyrepeatfilter.h"
 #include "notationtypes.h"
 
 #include "async/asyncable.h"
@@ -40,6 +41,7 @@ class Notation;
 class NotationAccessibility : public INotationAccessibility, public muse::async::Asyncable
 {
     muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> composingConfiguration;
+    muse::GlobalInject<KeyRepeatFilter> keyRepeatFilter;
 
 public:
     NotationAccessibility(const Notation* notation);

@@ -34,7 +34,8 @@
 //   6. finished steps (an arrow key moving the note; undo): one reading each; a signal without a change: none;
 //      A change that signals while its command is still open, as the Properties panel's do, is read once when it closes;
 //   7. what the reading reads of the score: each growth step its own bars only (the passage guard, passageguard.h);
-//   8. a changed display setting: the new text at once, the note read once.
+//   8. a changed display setting: the new text at once, the note read once;
+//   9. a held key: the first press read, its repeats not, one reading at the release or when the focus is lost.
 
 #include <algorithm>
 #include <cstdint>
@@ -47,6 +48,8 @@
 #include <gtest/gtest.h>
 #include <gmock/gmock.h>
 
+#include <QGuiApplication>
+#include <QKeyEvent>
 #include <QPixmap>
 
 #include "accessibility/iaccessibilitycontroller.h"
@@ -69,6 +72,7 @@
 
 #include "composing/tests/passageguard.h"
 
+#include "notation/internal/keyrepeatfilter.h"
 #include "notation/internal/masternotation.h"
 #include "notation/internal/notationcomposingbridge.h"
 
@@ -166,6 +170,10 @@ protected:
         muse::modularity::globalIoc()->registerExport<mu::notation::INotationConfiguration>(kModule, m_conf);
         muse::modularity::ioc(m_score->iocContext())->registerExport<muse::accessibility::IAccessibilityController>(
             kModule, std::make_shared<SilentAccessibilityController>());
+        // as NotationModule does; this test program does not load it
+        m_keyRepeatFilter = std::make_shared<mu::notation::KeyRepeatFilter>();
+        m_keyRepeatFilter->init();
+        muse::modularity::globalIoc()->registerExport<mu::notation::KeyRepeatFilter>(kModule, m_keyRepeatFilter);
         m_notation = mu::project::NotationProject::make(m_score->iocContext());
         m_notation->setMasterScore(m_score, /*disablePlayback*/ true);
         m_notes = notesOf(m_score);
@@ -178,6 +186,8 @@ protected:
         if (m_score) {
             muse::modularity::ioc(m_score->iocContext())->unregister<muse::accessibility::IAccessibilityController>(kModule);
             muse::modularity::globalIoc()->unregister<mu::notation::INotationConfiguration>(kModule);
+            muse::modularity::globalIoc()->unregister<mu::notation::KeyRepeatFilter>(kModule);
+            m_keyRepeatFilter.reset();
             delete m_score;
         }
         mu::notation::clearHarmonicDecodeCacheForTesting();
@@ -223,6 +233,7 @@ protected:
 
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> m_cfg;
     std::shared_ptr<::testing::NiceMock<mu::notation::NotationConfigurationMock> > m_conf;
+    std::shared_ptr<mu::notation::KeyRepeatFilter> m_keyRepeatFilter;
     std::shared_ptr<mu::notation::MasterNotation> m_notation;
     MasterScore* m_score = nullptr;
     std::vector<Note*> m_notes;
@@ -489,4 +500,106 @@ TEST_F(NotationStatusBarPassage, AChangedDisplaySettingReadsNothingDuringNoteInp
     expectNothingRead(from, "a setting changed during note input");
     expectNoReadingShown("a setting changed during note input");
     interaction()->noteInput()->endNoteInput();
+}
+
+// ── 9 ────────────────────────────────────────────────────────────────────────────────────────────────
+// An arrow key as the program gets it: Qt sends ShortcutOverride to the object with the focus, then the shortcut moves the note.
+class NotationStatusBarHeldKey : public NotationStatusBarPassage
+{
+protected:
+    void send(QEvent::Type type, int key, bool autoRepeat)
+    {
+        QKeyEvent event(type, key, Qt::NoModifier, QString(), autoRepeat);
+        QCoreApplication::sendEvent(&m_focusObject, &event);
+    }
+
+    void sendPlain(QEvent::Type type)
+    {
+        QEvent event(type);
+        QCoreApplication::sendEvent(&m_focusObject, &event);
+    }
+
+    void arrowUp(bool autoRepeat)
+    {
+        send(QEvent::ShortcutOverride, Qt::Key_Up, autoRepeat);
+        interaction()->movePitch(mu::notation::MoveDirection::Up, mu::notation::PitchMode::CHROMATIC);
+    }
+
+    // The first press is read, three repeats are not.
+    void holdArrowUp()
+    {
+        Requests from;
+        arrowUp(/*autoRepeat*/ false);
+        expectReadOnce(from, "the first press");
+
+        from = Requests();
+        const int pitch = m_notes[1]->pitch();
+        for (int i = 0; i < 3; ++i) {
+            send(QEvent::KeyRelease, Qt::Key_Up, /*autoRepeat*/ true);
+            arrowUp(/*autoRepeat*/ true);
+            expectNothingRead(from, "a repeat");
+            expectNoReadingShown("a repeat");
+        }
+        EXPECT_EQ(m_notes[1]->pitch(), pitch + 3) << "each repeat moved the note";
+    }
+
+    QObject m_focusObject;
+};
+
+TEST_F(NotationStatusBarHeldKey, AHeldArrowKeyIsReadOnceAtItsRelease)
+{
+    select(m_notes[1]);
+    holdArrowUp();
+
+    Requests from;
+    send(QEvent::KeyRelease, Qt::Key_Shift, false);
+    expectNothingRead(from, "another key released");
+    send(QEvent::KeyRelease, Qt::Key_Up, false);
+    expectReadOnce(from, "the release");
+
+    from = Requests();
+    arrowUp(/*autoRepeat*/ false);
+    send(QEvent::KeyRelease, Qt::Key_Up, false);
+    expectReadOnce(from, "a single press and its release");
+}
+
+// So it is for a held key that types or navigates elsewhere, and for every other notation that is open.
+TEST_F(NotationStatusBarHeldKey, AHeldKeyThatChangesNothingLeavesTheReading)
+{
+    select(m_notes[1]);
+    const std::string shown = text();
+    ASSERT_NE(shown.find("Chord:"), std::string::npos) << shown;
+
+    const Requests from;
+    for (bool autoRepeat : { false, true, true }) {
+        send(QEvent::ShortcutOverride, Qt::Key_A, autoRepeat);
+        send(QEvent::KeyPress, Qt::Key_A, autoRepeat);
+        EXPECT_EQ(text(), shown);
+    }
+    send(QEvent::KeyRelease, Qt::Key_A, false);
+    EXPECT_EQ(text(), shown);
+    expectNothingRead(from, "a held key that changes nothing");
+}
+
+TEST_F(NotationStatusBarHeldKey, AHeldArrowKeyEndsWithoutItsRelease)
+{
+    select(m_notes[1]);
+
+    for (QEvent::Type type : { QEvent::FocusOut, QEvent::WindowDeactivate, QEvent::ApplicationDeactivate, QEvent::MouseButtonPress }) {
+        holdArrowUp();
+        const Requests from;
+        sendPlain(type);
+        expectReadOnce(from, "the focus is lost, or the mouse is pressed");
+        const Requests again;
+        sendPlain(type);
+        expectNothingRead(again, "the same event again");
+        for (int i = 0; i < 4; ++i) {
+            interaction()->undo();
+        }
+    }
+
+    holdArrowUp();
+    const Requests from;
+    send(QEvent::ShortcutOverride, Qt::Key_F5, false);
+    expectReadOnce(from, "another key is pressed");
 }
