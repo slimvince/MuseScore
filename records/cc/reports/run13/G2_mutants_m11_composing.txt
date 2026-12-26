@@ -1,0 +1,20 @@
+Note: Google Test filter = *SharedReadsOnly
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from JointPassageGuardTests
+[ RUN      ] JointPassageGuardTests.TheScoreIsReachedThroughTheSharedReadsOnly
+C:\w13\G2\src\composing\tests\joint_passage_guard_tests.cpp(528): error: Value of: shared || !std::regex_search(code, raw)
+  Actual: false
+Expected: true
+jointfactadapter.cpp:409:     for (const Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {}
+
+[  FAILED  ] JointPassageGuardTests.TheScoreIsReachedThroughTheSharedReadsOnly (73 ms)
+[----------] 1 test from JointPassageGuardTests (73 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (73 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] JointPassageGuardTests.TheScoreIsReachedThroughTheSharedReadsOnly
+
+ 1 FAILED TEST

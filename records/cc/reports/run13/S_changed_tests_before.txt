@@ -1,0 +1,122 @@
+Note: Google Test filter = NotationNoteSeamSkipDecode.*:NotationNoteSeamRecordArm.*
+[==========] Running 9 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from NotationNoteSeamRecordArm
+[ RUN      ] NotationNoteSeamRecordArm.CarriageEqualsRecordCommittedFacts
+[       OK ] NotationNoteSeamRecordArm.CarriageEqualsRecordCommittedFacts (244 ms)
+[ RUN      ] NotationNoteSeamRecordArm.CarriageOrderingCommittedThenDescendingScore
+[       OK ] NotationNoteSeamRecordArm.CarriageOrderingCommittedThenDescendingScore (217 ms)
+[ RUN      ] NotationNoteSeamRecordArm.StatusBarRendersRecordCommittedSymbol
+[       OK ] NotationNoteSeamRecordArm.StatusBarRendersRecordCommittedSymbol (957 ms)
+[ RUN      ] NotationNoteSeamRecordArm.HarmonyWriteUsesRecordCarriage
+[       OK ] NotationNoteSeamRecordArm.HarmonyWriteUsesRecordCarriage (140 ms)
+[ RUN      ] NotationNoteSeamRecordArm.ContextMenuScoreSuffixIsRecordContentScore
+[       OK ] NotationNoteSeamRecordArm.ContextMenuScoreSuffixIsRecordContentScore (149 ms)
+[ RUN      ] NotationNoteSeamRecordArm.EdgesYieldNothingNoPartial
+[       OK ] NotationNoteSeamRecordArm.EdgesYieldNothingNoPartial (77 ms)
+[----------] 6 tests from NotationNoteSeamRecordArm (1787 ms total)
+
+[----------] 3 tests from NotationNoteSeamSkipDecode
+[ RUN      ] NotationNoteSeamSkipDecode.NothingShownDoesNotDecode
+[       OK ] NotationNoteSeamSkipDecode.NothingShownDoesNotDecode (6 ms)
+[ RUN      ] NotationNoteSeamSkipDecode.SomethingShownDecodesAsBefore
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+the key only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+the key only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+the key only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+the key only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+chord symbols only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+chord symbols only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+chord symbols only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+chord symbols only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+Roman numerals only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+Roman numerals only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+Roman numerals only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+Roman numerals only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+Nashville numbers only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+Nashville numbers only: the status bar produces no whole-score record
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(348): error: Expected: (joint::notationRecordSpanProduceCount()) > (s0), actual: 21 vs 21
+Nashville numbers only: the note's passage is analyzed
+
+C:\w13\S\src\notation\tests\notationnoteseam_skipdecode_tests.cpp(349): error: Expected equality of these values:
+  produces() - c0
+    Which is: 1
+  0u
+    Which is: 0
+Nashville numbers only: the status bar produces no whole-score record
+
+[  FAILED  ] NotationNoteSeamSkipDecode.SomethingShownDecodesAsBefore (293 ms)
+[ RUN      ] NotationNoteSeamSkipDecode.ShownResultUnchangedBySkippedCall
+[ NOTE     ] status bar skip decode: shown text at tick 3840: Chord: G / V (-1.33) | Em7/G / iii65 (-1.77) | G7 / V7 (-1.80) in key: C maj
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 67: 2
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 71: -11.699999999999999
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 74: 4
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 4 pitch 67: 0
+[       OK ] NotationNoteSeamSkipDecode.ShownResultUnchangedBySkippedCall (341 ms)
+[ DISABLED ] NotationNoteSeamSkipDecode.DISABLED_StatusBarQueryTimingOnLargeScore
+[----------] 3 tests from NotationNoteSeamSkipDecode (641 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 2 test suites ran. (2429 ms total)
+[  PASSED  ] 8 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] NotationNoteSeamSkipDecode.SomethingShownDecodesAsBefore
+
+ 1 FAILED TEST
+  YOU HAVE 1 DISABLED TEST
+

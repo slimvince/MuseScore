@@ -1,0 +1,145 @@
+Note: Google Test filter = *PassageGuard*:*Guard*
+[==========] Running 33 tests from 9 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from Composing_ChordSymbolFormatterBranch
+[ RUN      ] Composing_ChordSymbolFormatterBranch.RegressionGuard_GermanFlatBass_SlashDropped
+[       OK ] Composing_ChordSymbolFormatterBranch.RegressionGuard_GermanFlatBass_SlashDropped (0 ms)
+[----------] 1 test from Composing_ChordSymbolFormatterBranch (0 ms total)
+
+[----------] 9 tests from Composing_FunctionLayerTests
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_RootPositionOnly_SlashGetsNoBonus
+[       OK ] Composing_FunctionLayerTests.StepGuard_RootPositionOnly_SlashGetsNoBonus (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_RootPositionCandidateGetsBonus
+[       OK ] Composing_FunctionLayerTests.StepGuard_RootPositionCandidateGetsBonus (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_M7FamilyCompetitorInsideBudgetBlocks
+[       OK ] Composing_FunctionLayerTests.StepGuard_M7FamilyCompetitorInsideBudgetBlocks (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_M7FamilyCompetitorOutsideBudgetDoesNotBlock
+[       OK ] Composing_FunctionLayerTests.StepGuard_M7FamilyCompetitorOutsideBudgetDoesNotBlock (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_MinorTriadCompetitorDoesNotBlock_Min7Does
+[       OK ] Composing_FunctionLayerTests.StepGuard_MinorTriadCompetitorDoesNotBlock_Min7Does (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_PowerQualityExcluded
+[       OK ] Composing_FunctionLayerTests.StepGuard_PowerQualityExcluded (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.StepGuard_SegmentationPhaseSuppressesStepBonus
+[       OK ] Composing_FunctionLayerTests.StepGuard_SegmentationPhaseSuppressesStepBonus (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.WDimPostBonusGuard_RejectsContaminatedWithVariant
+[       OK ] Composing_FunctionLayerTests.WDimPostBonusGuard_RejectsContaminatedWithVariant (0 ms)
+[ RUN      ] Composing_FunctionLayerTests.WDimPostBonusGuard_AcceptsDimWinner
+[       OK ] Composing_FunctionLayerTests.WDimPostBonusGuard_AcceptsDimWinner (0 ms)
+[----------] 9 tests from Composing_FunctionLayerTests (6 ms total)
+
+[----------] 3 tests from FunctionRelationalLabel
+[ RUN      ] FunctionRelationalLabel.AppliedRequiresChromaticLeadingToneGuard
+[       OK ] FunctionRelationalLabel.AppliedRequiresChromaticLeadingToneGuard (0 ms)
+[ RUN      ] FunctionRelationalLabel.AppliedFlatSevenGuardRejectsDiatonicSeventh
+[       OK ] FunctionRelationalLabel.AppliedFlatSevenGuardRejectsDiatonicSeventh (0 ms)
+[ RUN      ] FunctionRelationalLabel.AppliedGeneralGuardRejectsDiatonicLeadingToneChord
+[       OK ] FunctionRelationalLabel.AppliedGeneralGuardRejectsDiatonicLeadingToneChord (0 ms)
+[----------] 3 tests from FunctionRelationalLabel (0 ms total)
+
+[----------] 1 test from InferencePresentationBoundary
+[ RUN      ] InferencePresentationBoundary.NegativeControl_GuardFiresOnAViolation
+[       OK ] InferencePresentationBoundary.NegativeControl_GuardFiresOnAViolation (0 ms)
+[----------] 1 test from InferencePresentationBoundary (0 ms total)
+
+[----------] 2 tests from JointEmbeddedDriftGuard
+[ RUN      ] JointEmbeddedDriftGuard.EmbeddedArtifactsMatchCommittedBytesAndHashes
+[       OK ] JointEmbeddedDriftGuard.EmbeddedArtifactsMatchCommittedBytesAndHashes (26 ms)
+[ RUN      ] JointEmbeddedDriftGuard.SelectedWeightsValueExactVsParityRef
+[       OK ] JointEmbeddedDriftGuard.SelectedWeightsValueExactVsParityRef (42 ms)
+[----------] 2 tests from JointEmbeddedDriftGuard (69 ms total)
+
+[----------] 10 tests from JointPassageGuardTests
+[ RUN      ] JointPassageGuardTests.TheFixture
+[       OK ] JointPassageGuardTests.TheFixture (28 ms)
+[ RUN      ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 21
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 13
+two bars in the middle, a tied chain sounding in: one request builds one note model
+
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 21
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 13
+starting and ending inside a bar: one request builds one note model
+
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 17
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 9
+at the start: one request builds one note model
+
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 20
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 12
+at the end: one request builds one note model
+
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 13
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 9
+a click on one note: one request builds one note model
+
+C:\w13\K\src\composing\tests\joint_passage_guard_tests.cpp(229): error: Expected equality of these values:
+  rec.at(ReadPlace::NoteWalk).entries
+    Which is: 11
+  rec.at(ReadPlace::NoteWalk).largestPass
+    Which is: 8
+over the change of meter: one request builds one note model
+
+[  FAILED  ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly (226 ms)
+[ RUN      ] JointPassageGuardTests.ASectionOfAPassageReadsItsPassageOnly
+[       OK ] JointPassageGuardTests.ASectionOfAPassageReadsItsPassageOnly (224 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly (2705 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly (6086 ms)
+[ RUN      ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly
+[       OK ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly (13 ms)
+[ RUN      ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies
+[       OK ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies (13 ms)
+[ RUN      ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests
+[       OK ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests (936 ms)
+[ RUN      ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+[       OK ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest (13 ms)
+[ RUN      ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar
+[       OK ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar (835 ms)
+[----------] 10 tests from JointPassageGuardTests (11084 ms total)
+
+[----------] 1 test from Composing_ModePriorPresetsTests
+[ RUN      ] Composing_ModePriorPresetsTests.RegressionGuard_DistinguishingTunedMagnitudes
+[       OK ] Composing_ModePriorPresetsTests.RegressionGuard_DistinguishingTunedMagnitudes (0 ms)
+[----------] 1 test from Composing_ModePriorPresetsTests (0 ms total)
+
+[----------] 3 tests from Composing_NashvilleTests
+[ RUN      ] Composing_NashvilleTests.RegressionGuard_InversionSlashBass_CrudeSemitoneDegree
+[       OK ] Composing_NashvilleTests.RegressionGuard_InversionSlashBass_CrudeSemitoneDegree (0 ms)
+[ RUN      ] Composing_NashvilleTests.RegressionGuard_NegativeDegree_YieldsQuestionMarkNotEmpty
+[       OK ] Composing_NashvilleTests.RegressionGuard_NegativeDegree_YieldsQuestionMarkNotEmpty (0 ms)
+[ RUN      ] Composing_NashvilleTests.RegressionGuard_DegreeAtOrAboveSeven_YieldsQuestionMark
+[       OK ] Composing_NashvilleTests.RegressionGuard_DegreeAtOrAboveSeven_YieldsQuestionMark (0 ms)
+[----------] 3 tests from Composing_NashvilleTests (0 ms total)
+
+[----------] 3 tests from Composing_PostScoringGateTests
+[ RUN      ] Composing_PostScoringGateTests.OuterGuard_DistinctPcsBelow3_DisablesAllGates
+[       OK ] Composing_PostScoringGateTests.OuterGuard_DistinctPcsBelow3_DisablesAllGates (0 ms)
+[ RUN      ] Composing_PostScoringGateTests.OuterGuard_SuspicionMarginZero_DisablesAllGates
+[       OK ] Composing_PostScoringGateTests.OuterGuard_SuspicionMarginZero_DisablesAllGates (0 ms)
+[ RUN      ] Composing_PostScoringGateTests.OuterGuard_BonusReductionOne_DisablesAllGates
+[       OK ] Composing_PostScoringGateTests.OuterGuard_BonusReductionOne_DisablesAllGates (0 ms)
+[----------] 3 tests from Composing_PostScoringGateTests (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 33 tests from 9 test suites ran. (11161 ms total)
+[  PASSED  ] 32 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+
+ 1 FAILED TEST

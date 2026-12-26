@@ -1,0 +1,361 @@
+Note: Google Test filter = NotationStatusBarPassage.*
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from NotationStatusBarPassage
+[ RUN      ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+a selected note: one reading asks for the passage
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+a selected note: one reading asks for the passage
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+a selected note: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage (326 ms)
+[ RUN      ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(242): error: Expected equality of these values:
+  registered("composing/boundedSpanLimitBars")
+    Which is: 32
+  kRuled.limitBars
+    Which is: 16
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(258): error: Expected equality of these values:
+  since(from).span
+    Which is: 0
+  static_cast<std::uint64_t>(r.lastStep + 1)
+    Which is: 4
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(258): error: Expected equality of these values:
+  since(from).span
+    Which is: 0
+  static_cast<std::uint64_t>(r.lastStep + 1)
+    Which is: 2
+
+[  FAILED  ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed (792 ms)
+[ RUN      ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 1
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: A4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: Am (-1.87) | F#dim/A (-1.90) | F/A (-1.92) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: A4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: Am (-1.87) | F#dim/A (-1.90) | F/A (-1.92) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 2
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: C5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-3.05) | Am7/C (-2.53) | Am/C (-3.27) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 125
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: C5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-3.05) | Am7/C (-2.53) | Am/C (-3.27) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 3
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: E5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: Am (-1.28) | FMaj7/A (-1.74) | Am7 (-1.74) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: E5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: Am (-1.28) | FMaj7/A (-1.74) | Am7 (-1.74) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 4
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: G5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-3.05) | Am7/C (-2.53) | Am7b5/C (-3.77) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 128
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: G5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-3.05) | Am7/C (-2.53) | Am7b5/C (-3.77) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 5
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: B5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: G/A (-3.92) | Bm7b5/A (-4.65) | CMaj7/A (-4.68) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 132
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: B5; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: G/A (-3.92) | Bm7b5/A (-4.65) | CMaj7/A (-4.68) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 6
+  0u
+    Which is: 0
+a mouse move of a drag
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: D6; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: D7/A (-1.76) | Dm7/A (-1.81) | D/A (-2.35) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a mouse move of a drag: Note; Pitch: D6; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: D7/A (-1.76) | Dm7/A (-1.81) | D/A (-2.35) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+after a drag: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd (1576 ms)
+[ RUN      ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+note input started: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 126
+  std::string::npos
+    Which is: 18446744073709551615
+note input started: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 1
+  0u
+    Which is: 0
+a note entered
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 75
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: C-1; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-1.66) | Am7/C (-2.53) | CMaj7 (-2.58) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: C-1; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: C (-1.66) | Am7/C (-2.53) | CMaj7 (-2.58) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 2
+  0u
+    Which is: 0
+a note entered
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 75
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: E-1; Duration: Whole; Voice: 1; Measure: 3; Beat: 1; Staff 1; Chord: C (-3.59) | Am7/C (-5.43) | CMaj7 (-5.45) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: E-1; Duration: Whole; Voice: 1; Measure: 3; Beat: 1; Staff 1; Chord: C (-3.59) | Am7/C (-5.43) | CMaj7 (-5.45) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 3
+  0u
+    Which is: 0
+a note entered
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 75
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: G-1; Duration: Whole; Voice: 1; Measure: 4; Beat: 1; Staff 1; Chord: C (-2.92) | Am7/C (-4.75) | CMaj7 (-4.76) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 127
+  std::string::npos
+    Which is: 18446744073709551615
+a note entered: Note; Pitch: G-1; Duration: Whole; Voice: 1; Measure: 4; Beat: 1; Staff 1; Chord: C (-2.92) | Am7/C (-4.75) | CMaj7 (-4.76) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+after note input: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd (415 ms)
+[ RUN      ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 1
+  0u
+    Which is: 0
+text editing
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 126
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 1
+  0u
+    Which is: 0
+text editing
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 126
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(196): error: Expected equality of these values:
+  d.whole
+    Which is: 1
+  0u
+    Which is: 0
+text editing
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 126
+  std::string::npos
+    Which is: 18446744073709551615
+text editing: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+after text editing: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd (161 ms)
+[ RUN      ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(188): error: Expected equality of these values:
+  text().find("Chord:")
+    Which is: 74
+  std::string::npos
+    Which is: 18446744073709551615
+a grip in hand: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(189): error: Expected equality of these values:
+  text().find("key:")
+    Which is: 126
+  std::string::npos
+    Which is: 18446744073709551615
+a grip in hand: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1; Chord: F (-1.34) | Dm7/F (-1.77) | FMaj7 (-1.80) in key: C maj
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+after a grip: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd (140 ms)
+[ RUN      ] NotationStatusBarPassage.EachFinishedStepIsReadOnce
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+an arrow key moved the note: one reading asks for the passage
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+an arrow key moved the note: one reading asks for the passage
+
+C:\w13\S\src\notation\tests\notationstatusbar_passage_tests.cpp(209): error: Expected: (one.span) > (0u), actual: 0 vs 0
+undo: one reading asks for the passage
+
+[  FAILED  ] NotationStatusBarPassage.EachFinishedStepIsReadOnce (541 ms)
+[----------] 7 tests from NotationStatusBarPassage (3953 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 1 test suite ran. (3954 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 7 tests, listed below:
+[  FAILED  ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage
+[  FAILED  ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed
+[  FAILED  ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd
+[  FAILED  ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd
+[  FAILED  ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd
+[  FAILED  ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd
+[  FAILED  ] NotationStatusBarPassage.EachFinishedStepIsReadOnce
+
+ 7 FAILED TESTS

@@ -1,0 +1,570 @@
+{
+ "bach_chorale_001": {
+  "kind": "snapshot",
+  "measures": "23",
+  "ms": {
+   "before": [
+    5021.39,
+    4983.28,
+    5007.82
+   ],
+   "after": [
+    1541.05,
+    1541.27,
+    1538.16
+   ]
+  },
+  "text": {
+   "before": "Chord: Bm/D / biv6 (-1.97) ; GMaj7/D / I43 (-1.89) ; Bm/D / iii6 (-1.93) in key: G maj",
+   "after": "Chord: Bm/D / biv6 (-1.97) ; GMaj7/D / I43 (-1.89) ; Bm/D / iii6 (-1.93) in key: G maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_chorale_003": {
+  "kind": "snapshot",
+  "measures": "12",
+  "ms": {
+   "before": [
+    3044.9,
+    3019.54,
+    3030.27
+   ],
+   "after": [
+    493.71,
+    494.875,
+    493.406
+   ]
+  },
+  "text": {
+   "before": "Chord: Em/G / i6 (-7.04) ; Em7/G / i65 (-7.01) ; G / III (-8.76) in key: E min",
+   "after": "Chord: Em/G / i6 (-7.04) ; Em7/G / i65 (-7.01) ; G / III (-8.76) in key: E min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_bwv806_prelude": {
+  "kind": "snapshot",
+  "measures": "37",
+  "ms": {
+   "before": [
+    20468.1,
+    20483.6,
+    20494.1
+   ],
+   "after": [
+    2678.37,
+    2667.86,
+    2667.28
+   ]
+  },
+  "text": {
+   "before": "Chord: Bbdim/E / viio64 (-4.93) ; C#/E / bIII (-5.69) ; B/E (-5.97) in key: B min",
+   "after": "Chord: Bbdim/E / viio64 (-4.93) ; C#/E / bIII (-5.69) ; B/E (-5.97) in key: B min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_bwv806_gigue": {
+  "kind": "snapshot",
+  "measures": "42",
+  "ms": {
+   "before": [
+    16888.7,
+    16660.7,
+    16681.2
+   ],
+   "after": [
+    2330.84,
+    2321.71,
+    2326.73
+   ]
+  },
+  "text": {
+   "before": "Chord: B/F# / V64 (-4.23) ; G#m7/F# / biv42 (-5.84) ; GMaj7#5/F# / III+42 (-6.00) in key: E min",
+   "after": "Chord: B/F# / V64 (-3.15) ; G#m7/F# / biv42 (-4.85) ; GMaj7#5/F# / III+42 (-4.96) in key: E min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "mozart_k279_1": {
+  "kind": "snapshot",
+  "measures": "100",
+  "ms": {
+   "before": [
+    25524.2,
+    25573.7,
+    25544.8
+   ],
+   "after": [
+    2126.26,
+    2130.73,
+    2117.96
+   ]
+  },
+  "text": {
+   "before": "Chord: G/F# / I (-6.51) ; GMaj7/F# / I42 (-5.60) ; G/F# / #VII (-6.51) in key: G maj",
+   "after": "Chord: G/F# / I (-6.51) ; GMaj7/F# / I42 (-5.60) ; G/F# / #VII (-6.51) in key: G maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "mozart_k280_1": {
+  "kind": "snapshot",
+  "measures": "144",
+  "ms": {
+   "before": [
+    22952.9,
+    22925.2,
+    23101.9
+   ],
+   "after": [
+    972.323,
+    972.341,
+    971.835
+   ]
+  },
+  "text": {
+   "before": "Chord: Bb7 / IV7 (-5.42) ; Bb7 / #III7 (-5.42) ; BbMaj7 / IVM7 (-6.06) in key: F maj",
+   "after": "Chord: Bb7 / IV7 (-5.42) ; Bb7 / #III7 (-5.42) ; BbMaj7 / IVM7 (-6.06) in key: F maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     4
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "chopin_bi105_op30_1": {
+  "kind": "snapshot",
+  "measures": "54",
+  "ms": {
+   "before": [
+    7957.17,
+    7987.3,
+    7896.82
+   ],
+   "after": [
+    1205.05,
+    1203.81,
+    1200.46
+   ]
+  },
+  "text": {
+   "before": "Chord: Gm7b5/Bb / biiiø65 (-3.82) ; Gm7/Bb / ii65 (-3.82) ; Gm7b5/Bb / iiø65 (-3.83) in key: F min",
+   "after": "Chord: Gm7b5/Bb / biiiø65 (-3.82) ; Gm7/Bb / ii65 (-3.82) ; Gm7b5/Bb / iiø65 (-3.83) in key: F min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "chopin_bi105_op30_2": {
+  "kind": "snapshot",
+  "measures": "65",
+  "ms": {
+   "before": [
+    9689.12,
+    9640.72,
+    9624.06
+   ],
+   "after": [
+    330.561,
+    327.216,
+    323.555
+   ]
+  },
+  "text": {
+   "before": "Chord: F#m/C# / i64 (-1.61) ; DMaj7/C# / VI42 (-2.02) ; Ebm7b5/C# / bviiø42 (-2.02) in key: F# min",
+   "after": "Chord: F#m/C# / i64 (-1.61) ; DMaj7/C# / VI42 (-2.02) ; Ebm7b5/C# / bviiø42 (-2.02) in key: F# min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "corelli_op01n08a": {
+  "kind": "snapshot",
+  "measures": "16",
+  "ms": {
+   "before": [
+    2065.53,
+    2067.6,
+    2059.15
+   ],
+   "after": [
+    1303.03,
+    1294.49,
+    1293.32
+   ]
+  },
+  "text": {
+   "before": "Chord: Cm/Eb / iv6 (-2.24) ; G/Eb (-2.78) ; Ab/Eb / bII64 (-2.82) in key: G min",
+   "after": "Chord: Cm/Eb / iv6 (-2.24) ; G/Eb (-2.78) ; Ab/Eb / bII64 (-2.82) in key: G min"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "schumann_kinderszenen_n01": {
+  "kind": "snapshot",
+  "measures": "22",
+  "ms": {
+   "before": [
+    2626.05,
+    2637.03,
+    2627.76
+   ],
+   "after": [
+    1153.86,
+    1151.88,
+    1152.99
+   ]
+  },
+  "text": {
+   "before": "Chord: B7 / bIV7 (-5.47) ; B7 / III7 (-5.47) ; B / III (-6.01) in key: G maj",
+   "after": "Chord: B7 / bIV7 (-5.47) ; B7 / III7 (-5.47) ; B / III (-6.01) in key: G maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_chorale_137": {
+  "kind": "snapshot",
+  "measures": "14",
+  "ms": {
+   "before": [
+    4478.46,
+    4473.31,
+    4470.61
+   ],
+   "after": [
+    2852.38,
+    2848.67,
+    2840.16
+   ]
+  },
+  "text": {
+   "before": "Chord: C / V (-2.41) ; C7 / V7 (-2.40) ; Edim/C / viio (-3.19) in key: F maj",
+   "after": "Chord: C / V (-2.41) ; C7 / V7 (-2.40) ; Edim/C / viio (-3.19) in key: F maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_suites_BWV813_04_Air": {
+  "kind": "DCML",
+  "measures": "17",
+  "ms": {
+   "before": [
+    8446.93,
+    8453.21,
+    8455.47
+   ],
+   "after": [
+    3548.63,
+    3545.46,
+    3548.55
+   ]
+  },
+  "text": {
+   "before": "Chord: G / V (-4.53) ; Em/G / iii6 (-4.80) ; C/G / #VII64 (-4.81) in key: C maj",
+   "after": "Chord: G / V (-4.53) ; Em/G / iii6 (-4.80) ; C/G / #VII64 (-4.81) in key: C maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "cpe_bach_wq56n01": {
+  "kind": "DCML",
+  "measures": "176",
+  "ms": {
+   "before": [
+    33827.6,
+    33850.2,
+    33867.2
+   ],
+   "after": [
+    1623.62,
+    1626.98,
+    1622.03
+   ]
+  },
+  "text": {
+   "before": "Chord: D/E (-3.15) ; Db/E / bII (-3.67) ; C/E / #VII6 (-3.70) in key: C maj",
+   "after": "Chord: D/E (-3.15) ; Db/E / bII (-3.67) ; C/E / #VII6 (-3.70) in key: C maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "dvorak_op08n04": {
+  "kind": "DCML",
+  "measures": "59",
+  "ms": {
+   "before": [
+    13430.7,
+    13422.4,
+    13405.1
+   ],
+   "after": [
+    924.64,
+    922.317,
+    920.613
+   ]
+  },
+  "text": {
+   "before": "Chord: A/C# / I6 (-2.79) ; A/C# / #VII6 (-2.77) ; A7/C# / #VII65 (-4.18) in key: A maj",
+   "after": "Chord: A/C# / I6 (-2.79) ; A/C# / #VII6 (-2.77) ; A7/C# / #VII65 (-4.18) in key: A maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     2
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ },
+ "bach_mass_bwv232_part1": {
+  "kind": "large",
+  "measures": "1043",
+  "ms": {
+   "before": [
+    888491.0
+   ],
+   "after": [
+    3802.76,
+    3795.64,
+    3796.13
+   ]
+  },
+  "text": {
+   "before": "Chord: D/E / #VII (-9.49) ; D/E / I (-9.49) ; DMaj7/E / IM7 (-9.62) in key: D maj",
+   "after": "Chord: D/E / #VII (-9.49) ; D/E / I (-9.49) ; DMaj7/E / IM7 (-9.62) in key: D maj"
+  },
+  "requests": {
+   "before": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "after": [
+    [
+     3
+    ],
+    [
+     0
+    ]
+   ]
+  }
+ }
+}

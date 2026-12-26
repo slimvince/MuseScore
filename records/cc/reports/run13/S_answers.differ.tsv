@@ -1,0 +1,762 @@
+pop	piece	click	tick	midi	what	before	after
+i	bwv10.7	0	33120	48	chord	Chord: Gm/Bb / i6 (-2.69) | C7/Bb (-3.42) | Cm7/Bb / iv42 (-3.45) in key: G min	Chord: Gm/Gb / i (-4.71) | BbMaj7#5/Gb / III+43 (-4.47) | Bb+/Gb / III+64 (-4.85) in key: G min
+i	bwv113.8	7	13440	57	chord	Chord: F#m / i (-4.29) | Ebm7b5/F# / bviiø65 (-5.59) | Ebm7b5/F# / viø65 (-5.69) in key: F# min	Chord: F#m/B / i (-6.48) | F#m7/B / i7 (-6.52) | F#/B (-8.06) in key: F# min
+i	bwv153.9	7	11520	76	key	Chord: C / IV (-1.80) | Am7/C / ii65 (-2.23) | CMaj7 / IVM7 (-2.26) in key: G maj	Chord: C / I (-1.48) | C / #VII (-1.48) | Am7/C (-1.91) in key: C maj
+i	bwv17.7	1	20640	59	key	Chord: E / V (-1.68) | C#m7/E / iii65 (-2.12) | E7 / V7 (-2.15) in key: A maj	Chord: E / I (-1.48) | E / #VII (-1.48) | C#m7/E (-1.92) in key: E maj
+i	bwv17.7	3	30720	59	key	Chord: B (-2.85) | B7 (-3.14) | A/B / #VII (-3.92) in key: A maj	Chord: B / V (-2.09) | G#m/B / iii6 (-2.15) | G#m/B / biv6 (-2.19) in key: E maj
+i	bwv194.12	6	16320	53	chord and key	Chord: F/A / V6 (-3.04) | F7/A / V65 (-3.98) | Dm7/A / iii43 (-4.02) in key: Bb maj	Chord: F / I (-1.48) | F / #VII (-1.48) | Dm7/F (-1.92) in key: F maj
+i	bwv194.6	3	21120	75	key	Chord: Eb / IV (-2.39) | Cm7/Eb / ii65 (-3.25) | EbMaj7 / IVM7 (-3.31) in key: Bb maj	Chord: Eb / I (-2.17) | Eb / #VII (-2.17) | Cm7/Eb (-3.03) in key: Eb maj
+i	bwv197.10	0	10080	66	chord and key	Chord: Bm/F# / i64 (-8.58) | DMaj7#5/F# / III+65 (-9.53) | D+/F# / III+6 (-9.75) in key: B min	Chord: Bm / vi (-1.79) | GMaj7/B / IV65 (-2.25) | Bm7 / vi7 (-2.25) in key: D maj
+i	bwv244.44	2	12000	55	key	Chord: G / IV (-2.46) | GMaj7 / IVM7 (-2.44) | Em7/G / ii65 (-3.32) in key: D maj	Chord: G / I (-2.23) | GMaj7 / IM7 (-2.20) | G / #VII (-2.23) in key: G maj
+i	bwv245.14	0	15360	73	key	Chord: F#m / vi (-6.13) | DMaj7/F# / IV65 (-6.25) | D/F# / IV6 (-7.04) in key: A maj	Chord: F#m / i (-5.89) | DMaj7/F# / VI65 (-6.14) | D/F# / #V6 (-6.80) in key: F# min
+i	bwv245.37	0	17760	61	chord and key	Chord: Db/Ab / I64 (-3.40) | DbMaj7/Ab / I43 (-3.03) | Bbm7/Ab (-3.34) in key: Db maj	Chord: Bbm/F / i64 (-5.43) | Bbm7/F / i43 (-5.13) | DbMaj7/F / III65 (-5.36) in key: Bb min
+i	bwv254	7	6240	53	chord	Chord: Dm / vi (-2.21) | Dm7 / vi7 (-2.19) | Dm7 (-2.24) in key: F maj	Chord: Dm/F / vi6 (-5.85) | Dm7/F (-5.81) | Dm7/F / vi65 (-5.83) in key: F maj
+i	bwv264	7	14880	50	chord and key	Chord: D/E / V (-4.44) | Bm7/E / iii7 (-5.75) | D7/E / V7 (-5.84) in key: G maj	Chord: D/C# / I (-5.34) | DMaj7/C# / I42 (-5.32) | D/C# / #VII (-5.34) in key: D maj
+i	bwv289	0	3360	52	chord	Chord: E / I (-7.33) | E7 (-7.34) | E (-7.35) in key: E min	Chord: Em / i (-1.50) | C#m7b5/E / bviiø65 (-1.93) | Em7 / i7 (-1.96) in key: E min
+i	bwv332	1	6240	57	key	Chord: G/F# / IV (-4.59) | GMaj7/F# / IV42 (-4.57) | Bm/F# / vi64 (-5.26) in key: D maj	Chord: G/F# / I (-4.65) | GMaj7/F# / I42 (-4.63) | G/F# / #VII (-4.65) in key: G maj
+i	bwv344	5	9600	41	key	Chord: F / I (-1.96) | F / #VII (-1.95) | Dm7/F (-2.83) in key: F maj	Chord: F / V (-2.87) | F7 / V7 (-2.85) | Dm7/F / iii65 (-4.18) in key: Bb maj
+i	bwv349	3	20160	60	chord	Chord: F/A / #VII6 (-1.59) | F/A / I6 (-1.60) | F7/A / #VII65 (-2.05) in key: F maj	Chord: F/C / I64 (-5.29) | FMaj7/C / I43 (-5.26) | F/C / #VII64 (-5.32) in key: F maj
+i	bwv398	6	13920	73	key	Chord: A/E / V64 (-2.50) | F#m7/E / biv42 (-3.28) | F#m7/E / iii42 (-3.29) in key: D maj	Chord: A/E / I64 (-2.28) | A/E / #VII64 (-2.32) | F#m7/E / vi42 (-3.11) in key: A maj
+i	bwv40.6	1	13440	67	chord and key	Chord: Gm/Eb / i (-5.26) | Cm7/Eb / iv65 (-4.84) | EbMaj7 / VIM7 (-4.94) in key: G min	Chord: Eb / bVII (-3.47) | EbMaj7 / bVIIM7 (-3.04) | Gm/Eb / ii (-3.94) in key: F maj
+i	bwv40.6	6	15360	62	chord and key	Chord: Dm / ii (-2.45) | Dm (-2.45) | Dm7 / ii7 (-2.47) in key: C maj	Chord: Bm7b5/D / bvø65 (-5.76) | G7/D (-6.25) | Bdim/D / bvo6 (-6.56) in key: F maj
+i	bwv422	3	17280	67	key	Chord: G / V (-1.68) | Em7/G / iii65 (-2.12) | G7 / V7 (-2.15) in key: C maj	Chord: G / I (-1.48) | G / #VII (-1.48) | Em7/G (-1.92) in key: G maj
+i	bwv43.11	0	3840	64	key	Chord: A (-4.66) | A7 (-5.60) | Am (-6.42) in key: G maj	Chord: A / V (-3.69) | F#m7/A / iii65 (-4.57) | A7 / V7 (-4.63) in key: D maj
+i	bwv432	0	4800	71	chord	Chord: Em/D# / i (-3.17) | CMaj7/D# / VIM7 (-3.43) | C/D# / #V (-3.53) in key: E min	Chord: Em / i (-1.69) | E (-2.23) | EMaj7 / IM7 (-2.38) in key: E min
+i	bwv5.7	1	18720	57	key	Chord: F / V (-3.50) | Dm7/F / iii65 (-4.38) | F7 / V7 (-4.44) in key: Bb maj	Chord: F / I (-3.11) | F / #VII (-3.11) | Dm7/F (-3.99) in key: F maj
+i	bwv60.5	0	31680	71	key	Chord: E / V (-3.47) | E7 / V7 (-4.41) | C#m7/E / iii65 (-4.44) in key: A maj	Chord: E / I (-3.09) | E / #VII (-3.08) | E7 / #VII7 (-4.02) in key: E maj
+i	bwv64.4	2	16800	74	chord	Chord: D7/F# / #VII65 (-5.86) | D/F# / #VII6 (-6.65) | D/F# / I6 (-6.67) in key: D maj	Chord: D/F# / I6 (-2.77) | D/F# / #VII6 (-2.76) | D7/F# / #VII65 (-3.69) in key: D maj
+i	bwv64.4	5	17280	69	chord and key	Chord: D7/F# / #VII65 (-5.86) | D/F# / #VII6 (-6.65) | D/F# / I6 (-6.67) in key: D maj	Chord: D/F# / V6 (-3.12) | D7/F# / V65 (-2.78) | F#dim / viio (-3.75) in key: G maj
+i	bwv64.8	6	12960	55	key	Chord: Em / i (-1.63) | C#m7b5/E / bviiø65 (-2.06) | Em7 / i7 (-2.09) in key: E min	Chord: Em / vi (-1.65) | CMaj7/E / IV65 (-2.11) | Em7 / vi7 (-2.11) in key: G maj
+i	bwv65.2	6	10560	64	key	Chord: Am / vi (-1.78) | FMaj7/A / IV65 (-2.24) | Am7 / vi7 (-2.25) in key: C maj	Chord: Am / ii (-1.88) | Am (-1.87) | FMaj7/A / bVII65 (-2.33) in key: G maj
+i	bwv86.6	1	6720	54	chord	Chord: B/F# / I64 (-4.65) | BMaj7/F# / I43 (-4.31) | B/F# / #VII64 (-4.69) in key: B maj	Chord: F# / V (-2.26) | F#7 / V7 (-1.92) | A#dim/F# / viio (-2.60) in key: B maj
+i	bwv86.6	6	7200	54	chord and key	Chord: B/F# / I64 (-4.65) | BMaj7/F# / I43 (-4.31) | B/F# / #VII64 (-4.69) in key: B maj	Chord: B / V (-1.69) | G#m7/B / iii65 (-2.13) | B7 / V7 (-2.16) in key: E maj
+i	bwv88.7	2	10080	59	chord and key	Chord: Bm/F# / i64 (-8.57) | DMaj7#5/F# / III+65 (-9.54) | D+/F# / III+6 (-9.76) in key: B min	Chord: Bm / vi (-1.79) | GMaj7/B / IV65 (-2.24) | Bm7 / vi7 (-2.25) in key: D maj
+i	bwv94.8	5	20160	68	key	Chord: E / V (-5.27) | E7 / V7 (-5.25) | Bm7/E / ii7 (-6.63) in key: A maj	Chord: E / I (-4.24) | E / #VII (-4.24) | C#m7/E (-5.55) in key: E maj
+ii	dvorak__op08n09	4	2640	75	chord	Chord: C#m (-15.69) | A#m7b5/C# / biø65 (-15.72) | A#m7b5/C# / viiø65 (-15.72) in key: B maj	Chord: Gdim/D# / bvio (-10.03) | D# / bIV (-9.41) | D# / III (-9.41) in key: B maj
+ii	dvorak__op08n12	7	51240	70	chord and key	Chord: Ab/Eb / IV64 (-7.07) | Fb/Eb / bII (-8.43) | Eb / #VII (-8.70) in key: Eb maj	Chord: G#/A# / V (-3.26) | Fm7/A# / iii7 (-5.11) | G#7/A# / V7 (-5.13) in key: C# maj
+ii	chopin__BI105-2op30-2	6	21600	64	chord	Chord: Bm/F# / i64 (-4.30) | D+/F# / III+6 (-4.77) | E7/F# (-4.79) in key: B min	Chord: F#7 / V7 (-2.18) | Bbdim/F# / viio (-2.96) | C/F# / bII (-3.00) in key: B min
+ii	chopin__BI105-3op30-3	0	50400	47	a chord only after	key: C maj	Chord: B / VII (-4.97) | B (-4.97) | D#/B / bIII (-5.61) in key: C# min
+ii	chopin__BI105-3op30-3	1	78240	64	a chord only after	key: C maj	Chord: Gdim7 / biiio7 (-5.26) | Edim7/G / viio65 (-5.32) | Edim/G / viio6 (-5.72) in key: F min
+ii	chopin__BI105-3op30-3	2	75840	59	a chord only after	key: C maj	Chord: G7 / V7 (-10.20) | Bdim7/G / viio7 (-10.71) | G#dim7/G / bvio7 (-10.71) in key: C maj
+ii	chopin__BI105-3op30-3	3	46080	64	a chord only after	key: C maj	Chord: Gdim7 / bvo7 (-8.73) | Bbdim7/G / bviio42 (-8.87) | F#7/G (-10.19) in key: C# min
+ii	chopin__BI105-3op30-3	4	8800	58	a chord only after	key: C maj	Chord: Fm/Bb / biv (-4.52) | Db/Bb / #VII (-3.37) | Eb/Bb (-3.37) in key: Db maj
+ii	chopin__BI105-3op30-3	5	89640	65	a chord only after	key: C maj	Chord: Db/F / I6 (-1.39) | F+ / III+ (-1.34) | Db/F / #VII6 (-1.38) in key: Db maj
+ii	chopin__BI105-3op30-3	6	98640	72	a chord only after	key: C maj	Chord: Cb/Eb / bVII6 (-10.21) | Cdim/Eb / viio6 (-10.48) | Cbm/Eb / bvii (-10.69) in key: Db maj
+ii	chopin__BI105-3op30-3	7	8640	56	a chord only after	key: C maj	Chord: Bbm7 / vi7 (-2.68) | Db/Bb / #VII (-1.87) | Eb/Bb (-1.87) in key: Db maj
+ii	chopin__BI105-4op30-4	6	69480	55	chord	Chord: F#/G# (-7.01) | G#7 / bIV7 (-7.59) | G#7 / III7 (-7.59) in key: E maj	Chord: G#Maj7#5 / III+M7 (-4.65) | G#7#5 / III+7 (-4.90) | G#+ / III+ (-5.34) in key: E maj
+ii	chopin__BI115-3op33-3	3	52320	71	key	Chord: E7 / V7 (-6.80) | CMaj7#5/E / III+65 (-7.85) | E / V (-8.12) in key: A min	Chord: E7 / bIV7 (-7.91) | E7 / III7 (-7.91) | E7#5 / III+7 (-8.12) in key: C maj
+ii	chopin__BI140	1	171120	69	chord and key	Chord: Am/C / vi6 (-3.96) | F#m7b5/C / bvø43 (-5.24) | FMaj7/C / IV43 (-5.27) in key: C maj	Chord: Am / biv (-5.77) | Am / iii (-5.77) | FMaj7/A / I65 (-7.53) in key: F maj
+ii	chopin__BI145-2op50-2	4	1200	38	key	Chord: Db/Eb / IV (-5.36) | Ddim/Eb / bvo (-5.13) | Fm7/Eb / vi42 (-5.39) in key: Ab maj	Chord: Db/Eb / bVII (-4.88) | Eb / #VII (-5.21) | F/Eb (-5.24) in key: Eb maj
+ii	chopin__BI145-3op50-3	0	187440	66	chord	Chord: G# / bIV (-2.77) | G#7 / III7 (-2.74) | G#7 / bIV7 (-2.74) in key: E maj	Chord: G#/D# / bIV64 (-3.59) | G#7/D# / III43 (-3.51) | G#7/D# / bIV43 (-3.51) in key: E maj
+ii	chopin__BI153-3op56-3	0	288480	65	a chord only after	key: C maj	Chord: Fm/C / i64 (-3.74) | AbMaj7#5/C / III+65 (-4.74) | F/C (-4.90) in key: F min
+ii	chopin__BI153-3op56-3	1	102240	63	a chord only after	key: C maj	Chord: Cm/Eb / iv6 (-5.80) | Am7b5/Eb / biiiø43 (-5.37) | Am7b5/Eb / iiø43 (-5.38) in key: G min
+ii	chopin__BI153-3op56-3	2	185280	41	a chord only after	key: C maj	Chord: Bb / #VII (-6.64) | Gm7/Bb (-6.18) | Gm7/Bb / vi65 (-6.28) in key: Bb maj
+ii	chopin__BI153-3op56-3	3	18240	54	a chord only after	key: C maj	Chord: F#dim/C / bivo64 (-6.79) | Adim7/C / bvio65 (-8.06) | Ebdim7/C / biio42 (-8.56) in key: D min
+ii	chopin__BI153-3op56-3	4	50880	55	a chord only after	key: C maj	Chord: Cm / i (-3.66) | C (-4.65) | Am7b5/C / bviiø65 (-4.94) in key: C min
+ii	chopin__BI153-3op56-3	5	180000	41	a chord only after	key: C maj	Chord: Fm/C / iv64 (-1.85) | Dm7b5/C / iiø42 (-1.43) | Dm7b5/C / biiiø42 (-1.44) in key: C min
+ii	chopin__BI153-3op56-3	6	208560	60	a chord only after	key: C maj	Chord: Bdim/F / viio64 (-3.25) | G7/F / V42 (-3.31) | EbMaj7#5/F / III+M7 (-3.74) in key: C min
+ii	chopin__BI153-3op56-3	7	13200	48	a chord only after	key: C maj	Chord: Cm / i (-1.59) | D/C / bIII (-1.61) | Db/C / bII (-1.61) in key: C min
+ii	chopin__BI16-2	0	47040	53	chord	Chord: Bb/F / I64 (-3.29) | Bb/F / #VII64 (-3.37) | Gm7/F / vi42 (-4.08) in key: Bb maj	Chord: Bb / I (-3.91) | Bb / #VII (-4.03) | Gm7 / vi7 (-5.54) in key: Bb maj
+ii	chopin__BI16-2	6	27720	86	chord and key	Chord: D7 / bIV7 (-3.97) | D7 / III7 (-3.97) | D / III (-4.50) in key: Bb maj	Chord: D / V (-3.71) | D7 / V7 (-3.15) | Dm7 / bvi7 (-5.14) in key: G min
+ii	chopin__BI162-1op63-1	0	140640	47	chord	Chord: G#m7/B (-5.90) | G#m7/B / vi65 (-6.02) | EMaj7/B / IV43 (-6.34) in key: B maj	Chord: B/F# / I64 (-2.93) | G#m7/F# (-2.57) | G#m7/F# / vi42 (-2.62) in key: B maj
+ii	chopin__BI162-3op63-3	5	50880	46	key	Chord: D#m/A# (-6.76) | Cm7b5/A# / viiø42 (-6.27) | Cm7b5/A# / biø42 (-6.27) in key: C# maj	Chord: D#m/A# / i64 (-2.00) | F#+/A# / III+6 (-2.41) | BMaj7/A# / VI42 (-2.85) in key: D# min
+ii	chopin__BI162-3op63-3	6	61920	58	chord and key	Chord: BMaj7/A# / bVII42 (-5.69) | G#m7/A# (-6.18) | G#m7/A# / v7 (-6.18) in key: C# maj	Chord: F#/A# / VII6 (-2.14) | F#/A# (-2.11) | A# / bIII (-2.57) in key: G# min
+ii	chopin__BI163op67-4	1	24720	71	key	Chord: B/F# / V64 (-6.03) | G#m7/F# / biv42 (-5.23) | B7/F# / V43 (-5.59) in key: E min	Chord: B/F# / V64 (-5.00) | B7/F# / V43 (-4.54) | G#m7/F# / iii42 (-4.81) in key: E maj
+ii	chopin__BI163op67-4	6	19680	63	key	Chord: G#m / iii (-2.72) | G#m / biv (-2.73) | F/G# / bII (-4.07) in key: E maj	Chord: G#m / biv (-3.14) | Fm7b5/G# / biiø65 (-4.89) | F/G# / bII (-4.99) in key: E min
+ii	chopin__BI163op67-4	7	5280	65	chord	Chord: F7/G# / VI7 (-8.84) | A/G# (-9.95) | F/G# / #V (-10.43) in key: A min	Chord: F7/C / VI43 (-8.45) | Fm7/C / vi43 (-9.32) | A/C (-9.95) in key: A min
+ii	chopin__BI167op67-2	7	52560	63	chord and key	Chord: Cm/D (-5.42) | C/D (-3.50) | Bb/D / #VII6 (-3.98) in key: Bb maj	Chord: D/F# / bIII6 (-5.43) | C/Gb (-4.00) | D/Gb / bIII6 (-4.39) in key: C min
+ii	chopin__BI34op68-3	5	38400	65	key	Chord: Dm / vi (-7.65) | BbMaj7/D / IV65 (-9.48) | Dm7 / vi7 (-9.50) in key: F maj	Chord: Dm / i (-6.70) | Bm7b5/D / bviiø65 (-8.44) | Dm7 / i7 (-8.57) in key: D min
+ii	chopin__BI60-1op06-1	7	81120	37	chord	Chord: C#/C / V (-6.86) | C#7/C / V7 (-6.48) | Fdim/C / viio (-8.39) in key: F# min	Chord: C# / V (-4.80) | C#7 / V7 (-4.30) | Fdim/C# / viio (-5.44) in key: F# min
+ii	chopin__BI60-2op06-2	0	53760	52	a chord only after	key: C maj	Chord: E / I (-2.66) | E / #VII (-2.66) | C#m7/E (-3.53) in key: E maj
+ii	chopin__BI60-2op06-2	1	43200	44	a chord only after	key: C maj	Chord: G#7 / bIV7 (-4.04) | G#7 / III7 (-4.04) | G# / III (-5.07) in key: E maj
+ii	chopin__BI60-2op06-2	2	7440	60	a chord only after	key: C maj	Chord: G# / bIV (-6.23) | G# / III (-6.23) | G#Maj7 / IIIM7 (-8.08) in key: E maj
+ii	chopin__BI60-2op06-2	3	6720	51	a chord only after	key: C maj	Chord: G# / bIV (-6.23) | G# / III (-6.23) | G#Maj7 / IIIM7 (-8.08) in key: E maj
+ii	chopin__BI60-2op06-2	4	94080	56	a chord only after	key: C maj	Chord: AMaj7/G# / IV42 (-6.72) | C#m/G# / vi64 (-7.75) | G#+ / III+ (-8.08) in key: E maj
+ii	chopin__BI60-2op06-2	5	43560	66	a chord only after	key: C maj	Chord: G#7 / bIV7 (-4.04) | G#7 / III7 (-4.04) | G# / III (-5.07) in key: E maj
+ii	chopin__BI60-2op06-2	6	30960	72	a chord only after	key: C maj	Chord: G#Maj7/G / III42 (-7.38) | G#/G / III (-8.19) | G#/G / bIV (-8.27) in key: E maj
+ii	chopin__BI60-2op06-2	7	26400	73	a chord only after	key: C maj	Chord: G#Maj7/D# / III43 (-5.02) | G#/D# / III64 (-5.82) | G#/D# / bIV64 (-5.85) in key: E maj
+ii	chopin__BI61-1op07-1	1	43680	72	chord	Chord: F / I (-3.17) | FMaj7 / IM7 (-2.69) | F / #VII (-3.22) in key: F maj	Chord: F/C / I64 (-2.75) | Dm7/C (-2.69) | Dm7/C / vi42 (-2.71) in key: F maj
+ii	chopin__BI61-1op07-1	2	43200	72	chord	Chord: Dm7/F (-3.34) | Dm7/F / vi65 (-3.34) | F / I (-3.81) in key: F maj	Chord: F/C / I64 (-2.75) | Dm7/C (-2.69) | Dm7/C / vi42 (-2.71) in key: F maj
+ii	chopin__BI61-1op07-1	6	91680	46	chord	Chord: Bb/F / I64 (-4.90) | Bb/F / #VII64 (-4.99) | Gm7/F (-6.60) in key: Bb maj	Chord: Bb / I (-3.15) | Bb / #VII (-3.20) | Gm7/Bb (-4.44) in key: Bb maj
+ii	chopin__BI61-5op07-5	0	21480	69	a chord only after	key: C maj	Chord: D7 / V7 (-2.40) | F#dim/D / viio (-2.91) | D / V (-3.47) in key: G maj
+ii	chopin__BI61-5op07-5	1	27840	50	a chord only after	key: C maj	Chord: G / I (-3.98) | GMaj7 / IM7 (-3.44) | G / #VII (-4.01) in key: G maj
+ii	chopin__BI61-5op07-5	2	24640	71	a chord only after	key: C maj	Chord: D / V (-3.53) | D7 / V7 (-3.05) | Bm7/D / iii65 (-3.41) in key: G maj
+ii	chopin__BI61-5op07-5	3	19040	69	a chord only after	key: C maj	Chord: D / V (-3.53) | D7 / V7 (-3.05) | Bm7/D / iii65 (-3.41) in key: G maj
+ii	chopin__BI61-5op07-5	4	12840	76	a chord only after	key: C maj	Chord: C/G / I64 (-3.80) | C/G / #VII64 (-3.86) | Am7/G / vi42 (-5.09) in key: C maj
+ii	chopin__BI61-5op07-5	6	12000	60	a chord only after	key: C maj	Chord: C/G / I64 (-3.80) | C/G / #VII64 (-3.86) | Am7/G / vi42 (-5.09) in key: C maj
+ii	chopin__BI61-5op07-5	7	6080	74	a chord only after	key: C maj	Chord: C/E / I6 (-3.23) | Em7 / iii7 (-3.19) | Em7 / biv7 (-3.22) in key: C maj
+ii	chopin__BI73	1	12240	72	a chord only after	key: C maj	Chord: F / V (-4.27) | F7 / V7 (-4.24) | Dm7/F / iii65 (-5.51) in key: Bb maj
+ii	chopin__BI73	2	17280	70	a chord only after	key: C maj	Chord: Bb/F / I64 (-3.68) | Bb/F / #VII64 (-3.73) | Gm7/F (-4.97) in key: Bb maj
+ii	chopin__BI73	3	39360	77	a chord only after	key: C maj	Chord: Bb7 / V7 (-3.60) | Bb / V (-4.57) | Ddim/Bb / viio (-5.32) in key: Eb maj
+ii	chopin__BI73	4	47040	51	a chord only after	key: C maj	Chord: Cm/Eb / vi6 (-2.67) | Eb / #VII (-3.38) | Am7b5/Eb / bvø43 (-3.46) in key: Eb maj
+ii	chopin__BI73	5	10560	53	a chord only after	key: C maj	Chord: Bb / I (-3.60) | Bb / #VII (-3.65) | Gm7/Bb (-5.32) in key: Bb maj
+ii	chopin__BI73	6	26080	72	a chord only after	key: C maj	Chord: Bb / I (-3.52) | Bb / #VII (-3.57) | Gm7/Bb (-5.24) in key: Bb maj
+ii	chopin__BI73	7	42120	80	a chord only after	key: C maj	Chord: Ab/Eb / IV64 (-1.49) | Fm7/Eb / ii42 (-2.73) | Ab7/Eb / IV43 (-2.83) in key: Eb maj
+ii	chopin__BI77-3op17-3	7	29760	46	chord and key	Chord: Bbm/C (-6.78) | Bbm/C / ii (-6.75) | Gm7b5/C / biø7 (-8.59) in key: Ab maj	Chord: Bbm / iv (-5.94) | Gm7b5/Bb / biiiø65 (-7.28) | Gm7b5/Bb / iiø65 (-7.28) in key: F min
+ii	chopin__BI89-2op24-2	1	67680	48	chord	Chord: C/E / I6 (-6.46) | C/E / #VII6 (-6.46) | CMaj7/E / I65 (-6.49) in key: C maj	Chord: C / I (-5.75) | C / #VII (-5.75) | Am7/C (-7.06) in key: C maj
+ii	chopin__BI89-2op24-2	5	65760	62	key	Chord: Dm (-2.35) | Dm / ii (-2.35) | BbMaj7/D / bVII65 (-2.81) in key: C maj	Chord: Dm / i (-6.58) | Bm7b5/D / bviiø65 (-8.31) | Dm7 / i7 (-8.44) in key: D min
+ii	chopin__BI89-2op24-2	7	142560	72	chord	Chord: C/E / I6 (-6.46) | C/E / #VII6 (-6.46) | CMaj7/E / I65 (-6.49) in key: C maj	Chord: C / I (-5.75) | C / #VII (-5.75) | Am7/C (-7.06) in key: C maj
+ii	chopin__BI89-3op24-3	0	42600	68	chord	Chord: Db / IV (-2.33) | Ab / #VII (-2.87) | Db7 / IV7 (-3.68) in key: Ab maj	Chord: Db/Ab / IV64 (-3.62) | Bbm7/Ab / ii42 (-3.58) | Ab / #VII (-4.13) in key: Ab maj
+ii	chopin__BI89-3op24-3	7	43440	65	chord	Chord: Gdim/Bb / viio6 (-2.65) | Gm7b5/Bb / biø65 (-2.65) | Gm7b5/Bb / viiø65 (-2.65) in key: Ab maj	Chord: Eb/G / V6 (-4.24) | Ab/G / #VII (-4.10) | Bb/G (-4.10) in key: Ab maj
+ii	chopin__BI89-4op24-4	0	142560	65	a chord only after	key: C maj	Chord: D/Gb / bII6 (-3.93) | Eb/Gb (-4.92) | Db/Gb / #VII (-5.39) in key: Db maj
+ii	chopin__BI89-4op24-4	1	89760	65	a chord only after	key: C maj	Chord: Ebm/Gb / i6 (-3.49) | Eb/Gb (-4.76) | Cm7b5/Gb / viø43 (-5.29) in key: Eb min
+ii	chopin__BI89-4op24-4	2	52320	41	a chord only after	key: C maj	Chord: F7#5/Eb / III+42 (-3.66) | Eb (-3.71) | Db/Eb / #VII (-4.29) in key: Db maj
+ii	chopin__BI89-4op24-4	3	169920	58	a chord only after	key: C maj	Chord: Gdim7 / biiio7 (-5.67) | Edim7/G / viio65 (-5.74) | Edim/G / viio6 (-6.06) in key: F min
+ii	chopin__BI89-4op24-4	4	78000	61	a chord only after	key: C maj	Chord: Bbdim/Db / vio6 (-6.02) | Edim7/Db / biiio42 (-7.53) | C7/Db / VII7 (-7.55) in key: Db maj
+ii	chopin__BI89-4op24-4	5	166560	53	a chord only after	key: C maj	Chord: Bbm/F / i64 (-5.24) | F7 / V7 (-5.20) | DbMaj7#5/F / III+65 (-5.34) in key: Bb min
+ii	chopin__BI89-4op24-4	6	133920	65	a chord only after	key: C maj	Chord: Fm/Ab / biv6 (-1.85) | Fm7/Ab / iii65 (-1.82) | Fm/Ab / iii6 (-1.82) in key: Db maj
+ii	chopin__BI89-4op24-4	7	123360	52	a chord only after	key: C maj	Chord: C#m / i (-4.56) | Bbm7b5/C# / viø65 (-6.36) | Bbm7b5/C# / bviiø65 (-6.36) in key: C# min
+ii	corelli__op01n01d	3	44880	79	chord	Chord: F/B / IV (-6.31) | Dm7/B / ii7 (-8.03) | Db/B / bII (-8.10) in key: C maj	Chord: F / IV (-2.98) | Dm7/F / ii65 (-3.84) | FMaj7 / IVM7 (-3.91) in key: C maj
+ii	corelli__op01n02c	6	14400	54	chord and key	Chord: Em/F# / iv (-7.72) | GMaj7/F# / VI42 (-7.80) | F#7 / V7 (-8.17) in key: B min	Chord: F# / I (-4.60) | F# / #VII (-4.16) | A#+/F# / III+64 (-4.75) in key: F# maj
+ii	corelli__op01n02d	1	1440	51	chord	Chord: Ebdim/G / viio (-3.79) | F#/G / bIII (-4.68) | F/G / bII (-4.76) in key: E min	Chord: Ebdim / viio (-2.67) | F#/D# / bIII (-3.55) | F#dim7/D# / biiio42 (-3.62) in key: E min
+ii	corelli__op01n03d	0	83040	74	key	Chord: Bm (-3.25) | Bm / ii (-3.26) | B (-3.83) in key: A maj	Chord: Bm / vi (-3.46) | D/B / #VII (-5.12) | GMaj7/B / IV65 (-5.24) in key: D maj
+ii	corelli__op01n03d	1	50400	74	chord and key	Chord: E7/D / V42 (-5.63) | A#/D / bII6 (-5.39) | Em7/D / v42 (-5.71) in key: A maj	Chord: Bm/D / vi6 (-2.13) | Bdim/D / vio6 (-2.05) | D / #VII (-2.09) in key: D maj
+ii	corelli__op01n03d	2	49440	73	key	Chord: A/C# / #VII6 (-3.67) | A/C# / I6 (-3.67) | A7/C# / #VII65 (-5.06) in key: A maj	Chord: A/C# / V6 (-3.89) | A7/C# / V65 (-5.28) | F#m7/C# / iii43 (-5.29) in key: D maj
+ii	corelli__op01n04d	5	64320	81	chord	Chord: Dm/E / i (-4.54) | F+/E / III+ (-5.88) | FMaj7#5/E / III+42 (-5.91) in key: D min	Chord: Dm/F / i6 (-2.86) | F+ / III+ (-3.77) | FMaj7#5 / III+M7 (-3.78) in key: D min
+ii	corelli__op01n05c	2	67200	70	chord and key	Chord: Bb / IV (-2.40) | Gm/Bb / ii6 (-2.45) | Gm/Bb (-2.49) in key: F maj	Chord: Bb/D / I6 (-8.97) | BbMaj7/D / I65 (-8.64) | Bb/D / #VII6 (-8.95) in key: Bb maj
+ii	corelli__op01n05d	2	11280	69	chord	Chord: Bb/G / I (-6.60) | Gm7 / vi7 (-6.00) | Gm7 (-6.08) in key: Bb maj	Chord: Bb/Eb / I (-4.85) | BbMaj7/Eb / IM7 (-4.87) | Bb/Eb / #VII (-4.88) in key: Bb maj
+ii	corelli__op01n06d	3	68400	64	key	Chord: E (-2.75) | E7 (-4.10) | D/E / #VII (-4.26) in key: D maj	Chord: E / I (-1.79) | E / #VII (-1.84) | C#m7/E (-3.08) in key: E maj
+ii	corelli__op01n06d	7	15840	54	chord	Chord: F#/C# / I64 (-6.91) | F#Maj7/C# / I43 (-6.52) | F#7/C# (-6.66) in key: F# min	Chord: F#m / i (-3.56) | A+/F# / III+ (-3.60) | AMaj7#5/F# / III+M7 (-3.68) in key: F# min
+ii	corelli__op01n08d	6	35520	67	chord and key	Chord: G/D / bIII64 (-3.28) | Cm/D / v (-3.22) | Cm/D / bvi (-3.23) in key: F min	Chord: Eb+ / III+ (-3.79) | Cm/Eb / i6 (-4.81) | G7/Eb / V7 (-5.36) in key: C min
+ii	corelli__op01n09a	0	30480	81	a chord only after	key: C maj	Chord: D / I (-3.52) | D / #VII (-3.57) | Bm7/D (-5.24) in key: D maj
+ii	corelli__op01n09a	1	11520	62	a chord only after	key: C maj	Chord: G/B / I6 (-2.60) | G/B / #VII6 (-2.60) | Em7/B (-4.45) in key: G maj
+ii	corelli__op01n09a	2	31680	62	a chord only after	key: C maj	Chord: D/A / I64 (-2.52) | D/A / #VII64 (-2.56) | Bm7/A (-4.35) in key: D maj
+ii	corelli__op01n09a	3	48240	62	a chord only after	key: C maj	Chord: D / I (-5.61) | D / #VII (-4.80) | F#+/D / III+64 (-5.91) in key: D maj
+ii	corelli__op01n09a	4	36960	81	a chord only after	key: C maj	Chord: Am/E / vi64 (-4.23) | F#m7b5/E / bvø42 (-5.91) | FMaj7/E / IV42 (-5.91) in key: C maj
+ii	corelli__op01n09a	5	55920	69	a chord only after	key: C maj	Chord: D / I (-3.06) | D / #VII (-3.06) | Bm7/D (-4.80) in key: D maj
+ii	corelli__op01n09a	6	28080	78	a chord only after	key: C maj	Chord: Bm7 (-3.47) | Bm7 / vi7 (-3.55) | D/B / #VII (-3.89) in key: D maj
+ii	corelli__op01n09a	7	35520	67	a chord only after	key: C maj	Chord: G / I (-2.43) | G / #VII (-2.42) | Em7/G (-4.27) in key: G maj
+ii	corelli__op01n09c	3	61440	76	chord	Chord: Am/C / iv6 (-2.10) | E/C (-2.56) | F/C / bII64 (-2.56) in key: E min	Chord: Am7/C / iv65 (-6.28) | CMaj7 / VIM7 (-7.35) | Am/C / iv6 (-7.43) in key: E min
+ii	corelli__op01n09c	6	62880	43	chord	Chord: Em/G / i6 (-1.82) | C#m7b5/G / viø43 (-2.26) | G / III (-2.27) in key: E min	Chord: Am7/C / iv65 (-6.28) | CMaj7 / VIM7 (-7.35) | Am/C / iv6 (-7.43) in key: E min
+ii	corelli__op01n09d	3	55200	78	chord	Chord: D / I (-5.60) | D / #VII (-5.63) | Bm7/D (-7.42) in key: D maj	Chord: D/F# / I6 (-1.87) | D/F# / #VII6 (-1.89) | D7/F# / #VII65 (-3.72) in key: D maj
+ii	corelli__op01n10a	5	15360	55	chord and key	Chord: Dm7/G (-3.36) | Dm7/G / vi7 (-3.43) | Dm/G / vi (-3.86) in key: F maj	Chord: Gm/Bb / vi6 (-6.58) | C7/Bb (-7.87) | Gm7/Bb (-7.96) in key: Bb maj
+ii	corelli__op01n10d	6	25440	75	chord and key	Chord: Bb/Eb / #VII (-4.56) | Gm7/Eb (-4.09) | Gm7/Eb / vi7 (-4.24) in key: Bb maj	Chord: F7/G / #VII7 (-3.62) | Am7b5/G / bivø42 (-3.94) | Adim/G / bivo (-4.07) in key: F maj
+ii	corelli__op01n10e	0	46800	67	key	Chord: A7 / bIV7 (-3.81) | G/A (-3.26) | Gb/A / bII (-3.69) in key: F maj	Chord: A7 / V7 (-3.79) | Eb/A / bII (-3.21) | E/A / bIII (-3.30) in key: D min
+ii	corelli__op01n10e	4	49440	72	chord and key	Chord: Adim/D / bivo (-6.76) | Dm7 (-6.69) | Dm7 / vi7 (-6.71) in key: F maj	Chord: F/D / V (-6.90) | Dm7 / iii7 (-6.78) | Dm7 / biv7 (-6.81) in key: Bb maj
+ii	corelli__op01n11a	0	12960	72	key	Chord: Am / v (-3.08) | Am / bvi (-3.07) | F#m7b5/A / bivø65 (-3.95) in key: D min	Chord: Am / vi (-3.32) | FMaj7/A / IV65 (-4.23) | Am7 / vi7 (-4.25) in key: C maj
+ii	corelli__op01n11c	3	30720	73	chord	Chord: A/Bb / V (-6.84) | A7/Bb / V7 (-6.51) | F#m7/Bb / biv7 (-8.20) in key: D min	Chord: A / V (-4.31) | F+/A / III+6 (-4.35) | F#m/A / biv6 (-4.42) in key: D min
+ii	corelli__op01n11d	7	7920	52	chord	Chord: Dm/A / i64 (-5.00) | D/A (-6.55) | Bm7b5/A / bviiø42 (-6.71) in key: D min	Chord: Dm/Db / i (-4.22) | D/Db (-4.79) | Bm7b5/Db / bviiø7 (-5.52) in key: D min
+ii	corelli__op03n02a	2	8160	54	chord	Chord: F#m7/A (-5.17) | F#m7/A / vi65 (-5.29) | A / #VII (-5.95) in key: A maj	Chord: A / I (-5.96) | F#m7/A (-5.17) | F#m7/A / vi65 (-5.29) in key: A maj
+ii	corelli__op03n02d	4	53280	74	chord	Chord: Em7/G / ii65 (-3.46) | C#m7b5/G / viiø43 (-3.37) | C#m7b5/G / biø43 (-3.38) in key: D maj	Chord: Em/G / ii6 (-3.51) | C#m7b5/G / viiø43 (-3.37) | C#m7b5/G / biø43 (-3.38) in key: D maj
+ii	corelli__op03n04d	1	71760	52	chord	Chord: Bm/D / i6 (-4.67) | C#/D / bIII (-5.05) | DMaj7#5 / III+M7 (-5.27) in key: B min	Chord: Bm/C# / i (-6.01) | C# / bIII (-6.44) | B/C# (-6.77) in key: B min
+ii	corelli__op03n05c	4	45120	70	chord and key	Chord: Bb/D / VI6 (-2.78) | Bb/D / #V6 (-2.70) | D (-3.26) in key: D min	Chord: Bb/F / IV64 (-0.96) | Gm7/F / ii42 (-1.34) | Bb7/F / IV43 (-1.38) in key: F maj
+ii	corelli__op03n06d	6	33840	71	chord	Chord: Em7/A (-4.79) | Em7/A / vi7 (-4.82) | G/A / I (-5.76) in key: G maj	Chord: Em7/G (-4.66) | Em7/G / vi65 (-4.67) | G / I (-5.64) in key: G maj
+ii	corelli__op03n08b	2	39120	72	chord	Chord: C / I (-4.31) | C / #VII (-4.34) | Am7/C (-6.13) in key: C maj	Chord: C/F / I (-3.58) | C/F / #VII (-3.61) | Am7/F / vi7 (-4.91) in key: C maj
+ii	corelli__op03n09c	0	37920	51	key	Chord: Cm/Eb / v6 (-5.74) | Cm/Eb / bvi6 (-5.76) | Am7b5/Eb / bivø43 (-7.12) in key: F min	Chord: Cm/Eb / biv6 (-4.57) | Cm/Eb / iii6 (-4.50) | Am7b5/Eb / biiø43 (-5.85) in key: Ab maj
+ii	corelli__op03n10a	3	2760	76	chord	Chord: Em/G / biv6 (-3.26) | CMaj7/G / I43 (-3.19) | Em/G / iii6 (-3.22) in key: C maj	Chord: G7/A / V7 (-4.28) | G/A / V (-4.60) | CMaj7/A / IM7 (-4.62) in key: C maj
+ii	corelli__op03n10b	0	6960	76	chord	Chord: Ebdim/F# / viio6 (-4.69) | F# / bIII (-5.22) | F/F# / bII (-5.61) in key: E min	Chord: Em / i (-8.06) | E (-6.31) | F#/E / bIII (-7.17) in key: E min
+ii	corelli__op03n10c	1	28800	69	key	Chord: Am/D# / i (-8.68) | A/D# (-8.65) | B7/D# / bIII65 (-9.45) in key: A min	Chord: Am/D# / iv (-8.62) | AMaj7/D# / IVM7 (-9.50) | F/D# / bII (-9.75) in key: E min
+ii	corelli__op03n10c	2	16320	40	chord	Chord: E / V (-3.44) | AMaj7/E / I43 (-4.82) | E7 / V7 (-4.84) in key: A min	Chord: Am/D / i (-5.70) | Em7/D / bvi42 (-6.54) | Em7/D / v42 (-6.54) in key: A min
+ii	corelli__op03n10c	3	18240	76	chord	Chord: Am / i (-7.15) | F#m7b5/A / bviiø65 (-6.67) | F#m7b5/A / viø65 (-6.76) in key: A min	Chord: Am/G# / i (-4.24) | F#m7b5/G# / bviiø7 (-5.99) | F#m7b5/G# / viø7 (-6.08) in key: A min
+ii	corelli__op03n10c	6	19200	48	chord	Chord: Am / i (-7.15) | F#m7b5/A / bviiø65 (-6.67) | F#m7b5/A / viø65 (-6.76) in key: A min	Chord: Am/G# / i (-4.24) | F#m7b5/G# / bviiø7 (-5.99) | F#m7b5/G# / viø7 (-6.08) in key: A min
+ii	corelli__op03n10c	7	26880	71	key	Chord: Am/D# / i (-8.68) | A/D# (-8.65) | B7/D# / bIII65 (-9.45) in key: A min	Chord: Am/D# / iv (-8.62) | AMaj7/D# / IVM7 (-9.50) | F/D# / bII (-9.75) in key: E min
+ii	corelli__op03n11c	0	21120	54	key	Chord: F#m7b5/E / viiø42 (-5.69) | Am7/E / ii43 (-6.08) | Am/E / biii64 (-6.49) in key: G min	Chord: F#m7b5/E / bivø42 (-5.20) | Am7/E / v43 (-5.58) | Am7/E (-5.60) in key: D maj
+ii	corelli__op03n11c	1	44160	79	key	Chord: Gm/Bb (-5.59) | Gb/Bb / bII6 (-5.20) | Gm/Bb / ii6 (-5.51) in key: F maj	Chord: Gm/Bb / i6 (-5.24) | Edim/Bb / bviio64 (-5.40) | Edim/Bb / vio64 (-5.41) in key: G min
+ii	corelli__op03n11c	6	48000	79	chord	Chord: Gm/D / i64 (-3.30) | GMaj7/D / I43 (-4.07) | Em7b5/D / bviiø42 (-4.14) in key: G min	Chord: Gm / i (-2.03) | G (-1.98) | Edim/G / vio6 (-2.05) in key: G min
+ii	corelli__op03n12c	0	2880	76	chord and key	Chord: E / IV (-5.81) | C#m7/E / ii65 (-5.35) | EMaj7 / IVM7 (-5.84) in key: B maj	Chord: E/B / I64 (-4.42) | E/B / #VII64 (-4.46) | C#m7/B (-5.71) in key: E maj
+ii	corelli__op03n12f	3	66840	78	chord	Chord: D/A / I64 (-1.46) | D/A / #VII64 (-1.49) | DMaj7/A / I43 (-2.83) in key: D maj	Chord: D/C# / I (-2.58) | DMaj7/C# / I42 (-2.04) | D/C# / #VII (-2.61) in key: D maj
+ii	corelli__op03n12g	7	22080	74	key	Chord: D / IV (-4.97) | A#/D / bII6 (-6.03) | Bm7/D / ii65 (-6.21) in key: A maj	Chord: D / I (-4.26) | D / #VII (-4.31) | Bm7/D (-5.55) in key: D maj
+ii	corelli__op04n01c	0	20160	45	a chord only after	key: C maj	Chord: Am/D# / i (-6.92) | A/D# (-7.05) | B7/D# / bIII65 (-7.76) in key: A min
+ii	corelli__op04n01c	1	11280	57	a chord only after	key: C maj	Chord: Dm/A / i64 (-6.52) | FMaj7#5/A / III+65 (-7.78) | D/A (-7.97) in key: D min
+ii	corelli__op04n01c	2	7680	72	a chord only after	key: C maj	Chord: Am/E / iv64 (-7.26) | E (-7.60) | F/E / bII (-8.07) in key: E min
+ii	corelli__op04n01c	3	2400	62	a chord only after	key: C maj	Chord: Dm/F / i6 (-1.22) | Bm7b5/F / viø43 (-1.66) | Dm7/F / i65 (-1.68) in key: D min
+ii	corelli__op04n01c	4	16080	54	a chord only after	key: C maj	Chord: G/F# / VII (-5.96) | G/F# (-5.95) | B/F# / bIII64 (-6.51) in key: A min
+ii	corelli__op04n01c	5	13920	53	a chord only after	key: C maj	Chord: Dm/F / iv6 (-4.92) | A/F (-5.58) | FMaj7 / VIM7 (-5.80) in key: A min
+ii	corelli__op04n01c	6	15600	53	a chord only after	key: C maj	Chord: Dm/E / iv (-6.90) | D/E / IV (-7.05) | D/E (-7.08) in key: A min
+ii	corelli__op04n01c	7	9600	67	a chord only after	key: C maj	Chord: Dm/A / i64 (-7.05) | F+/A / III+6 (-6.64) | A7 / V7 (-7.93) in key: D min
+ii	corelli__op04n02b	5	1920	74	chord and key	Chord: Gm / i (-5.52) | Em7b5/G / bviiø65 (-7.23) | Gm7 / i7 (-7.40) in key: G min	Chord: G / V (-6.15) | Gm / bvi (-6.15) | Gm / v (-6.16) in key: C min
+ii	corelli__op04n02d	2	15840	75	chord	Chord: D/Bb / V (-5.46) | BbMaj7#5 / III+M7 (-5.20) | F#dim7/Bb / viio7 (-5.40) in key: G min	Chord: D/F# / V6 (-3.23) | D7/Gb / V65 (-4.15) | Bm7/Gb / biv43 (-4.19) in key: G min
+ii	corelli__op04n03d	4	34080	54	chord	Chord: Bm / i (-7.87) | D+/B / III+ (-8.41) | B (-8.52) in key: B min	Chord: Bm/F# / i64 (-9.43) | DMaj7#5/F# / III+65 (-9.70) | D+/F# / III+6 (-9.89) in key: B min
+ii	corelli__op04n03d	5	32640	78	chord and key	Chord: F#m / i (-8.78) | F# (-9.74) | Ebm7b5/F# / bviiø65 (-10.47) in key: F# min	Chord: Bm/F# / i64 (-9.43) | DMaj7#5/F# / III+65 (-9.70) | D+/F# / III+6 (-9.89) in key: B min
+ii	corelli__op04n05a	2	17280	72	chord	Chord: C/G / I64 (-4.36) | CMaj7/G / I43 (-4.32) | C/G / #VII64 (-4.41) in key: C maj	Chord: C/B / I (-3.54) | CMaj7/B / I42 (-3.52) | C/B / #VII (-3.54) in key: C maj
+ii	corelli__op04n06c	0	7680	64	chord	Chord: Em / ii (-5.05) | Em (-5.03) | C#dim/E / viio6 (-5.12) in key: D maj	Chord: Edim / iio (-6.46) | D#/E / bII (-7.88) | Bbdim7/E / bvio43 (-7.96) in key: D maj
+ii	corelli__op04n06c	4	6720	79	chord	Chord: Em / ii (-5.05) | Em (-5.03) | C#dim/E / viio6 (-5.12) in key: D maj	Chord: Edim / iio (-6.46) | D#/E / bII (-7.88) | Bbdim7/E / bvio43 (-7.96) in key: D maj
+ii	corelli__op04n06d	0	36960	51	key	Chord: B/D# / I6 (-6.86) | BMaj7/D# / I65 (-6.53) | B/D# / #VII6 (-6.84) in key: B maj	Chord: B/D# / V6 (-3.21) | B7/D# / V65 (-4.13) | G#m7/D# / biv43 (-4.21) in key: E maj
+ii	corelli__op04n06d	6	22320	71	chord	Chord: E/G# / I6 (-3.79) | E/G# / #VII6 (-3.85) | C#m7/G# / vi43 (-5.59) in key: E maj	Chord: E / I (-3.22) | E / #VII (-3.25) | C#m7/E (-5.04) in key: E maj
+ii	corelli__op04n07c	6	7200	62	key	Chord: Gm / iv (-1.50) | Em7b5/G / iiø65 (-1.91) | Em7b5/G / biiiø65 (-1.92) in key: D min	Chord: Gm / i (-1.18) | Em7b5/G / bviiø65 (-1.61) | Gm7 / i7 (-1.65) in key: G min
+ii	corelli__op04n11b	2	81120	53	key	Chord: G / bIV (-5.81) | G / III (-5.82) | G7 / bIV7 (-5.82) in key: Eb maj	Chord: G / V (-5.32) | G7 / V7 (-5.34) | Ddim7/G / biiio7 (-7.10) in key: C min
+ii	corelli__op04n12b	4	67440	73	key	Chord: F#m/A / biv6 (-3.11) | F#m/A / iii6 (-3.04) | F#m7/A / iii65 (-4.88) in key: D maj	Chord: F#m/A / i6 (-2.94) | Ebm7b5/A / bviiø43 (-4.74) | Ebm7b5/A / viø43 (-4.79) in key: F# min
+ii	corelli__op04n12b	6	66960	83	key	Chord: Bm/D / vi6 (-3.52) | G#m7b5/D / bvø43 (-5.20) | GMaj7/D / IV43 (-5.20) in key: D maj	Chord: Bm/D / iv6 (-3.74) | G/D / bII64 (-4.89) | F#/D (-5.35) in key: F# min
+ii	mozart__K279-2	0	79560	46	a chord only after	key: C maj	Chord: Bb/Db / IV (-4.64) | Bbm/Db / iv6 (-4.23) | A+/Db / III+6 (-4.33) in key: F maj
+ii	mozart__K279-2	1	22680	55	a chord only after	key: C maj	Chord: G / V (-3.62) | G7 / V7 (-3.51) | Bdim/G / viio (-4.09) in key: C maj
+ii	mozart__K279-2	2	96440	70	a chord only after	key: C maj	Chord: C7 / V7 (-9.95) | C / V (-10.78) | Edim/C / viio (-10.85) in key: F maj
+ii	mozart__K279-2	3	31800	74	a chord only after	key: C maj	Chord: D / V (-5.00) | D7 / V7 (-4.70) | F#dim7/D / viio7 (-5.00) in key: G min
+ii	mozart__K279-2	4	760	58	a chord only after	key: C maj	Chord: C7/G / V43 (-2.16) | G (-2.08) | Cm7/G / v43 (-2.24) in key: F maj
+ii	mozart__K279-2	5	87480	77	a chord only after	key: C maj	Chord: F / #VII (-1.28) | F / I (-1.28) | G/F (-1.34) in key: F maj
+ii	mozart__K279-2	6	23800	55	a chord only after	key: C maj	Chord: Fm / vi (-3.92) | A/F (-4.08) | Bb/F / bII64 (-4.08) in key: A min
+ii	mozart__K279-2	7	78680	72	a chord only after	key: C maj	Chord: C / V (-2.79) | Am7/C / iii65 (-4.10) | C7 / V7 (-4.19) in key: F maj
+ii	mozart__K280-3	0	126000	48	a chord only after	key: C maj	Chord: C7/A / V7 (-3.89) | Edim/A / viio (-4.22) | Am7 / biv7 (-4.96) in key: F maj
+ii	mozart__K280-3	1	19800	64	a chord only after	key: C maj	Chord: C / #VII (-1.72) | C / I (-1.67) | Am7/C (-3.50) in key: C maj
+ii	mozart__K280-3	2	59160	54	a chord only after	key: C maj	Chord: Edim / vio (-4.72) | Edim / bviio (-4.72) | C7/E (-4.79) in key: G min
+ii	mozart__K280-3	3	30000	64	a chord only after	key: C maj	Chord: C/E / I6 (-2.33) | C/E / #VII6 (-2.40) | Am7/E / vi43 (-4.13) in key: C maj
+ii	mozart__K280-3	4	56160	72	a chord only after	key: C maj	Chord: C / I (-4.69) | C / #VII (-4.04) | E+/C / III+64 (-4.99) in key: C maj
+ii	mozart__K280-3	5	32040	67	a chord only after	key: C maj	Chord: G/B / V6 (-2.26) | Em7/B / iii43 (-4.03) | G7/B / V65 (-4.06) in key: C maj
+ii	mozart__K280-3	6	12480	67	a chord only after	key: C maj	Chord: F / I (-6.85) | F / #VII (-6.84) | Gm7/F / ii42 (-7.92) in key: F maj
+ii	mozart__K280-3	7	134280	53	a chord only after	key: C maj	Chord: FMaj7 / IM7 (-3.75) | F / #VII (-2.31) | G/F (-4.00) in key: F maj
+ii	mozart__K281-1	0	87180	67	a chord only after	key: C maj	Chord: G / V (-1.96) | D/G / bIII (-1.57) | Gm / bvi (-1.95) in key: C min
+ii	mozart__K281-1	1	30780	62	a chord only after	key: C maj	Chord: Gm/Bb / i6 (-2.84) | Em7b5/Bb / bviiø43 (-4.57) | G/Bb (-4.62) in key: G min
+ii	mozart__K281-1	2	23640	60	a chord only after	key: C maj	Chord: Am/E / biv64 (-3.91) | Am/E / iii64 (-3.89) | BbMaj7/E / IVM7 (-5.05) in key: F maj
+ii	mozart__K281-1	3	51960	78	a chord only after	key: C maj	Chord: Gm/Bb / i6 (-6.02) | Bb+ / III+ (-6.61) | G/Bb (-6.87) in key: G min
+ii	mozart__K281-1	4	36720	41	a chord only after	key: C maj	Chord: F / #VII (-7.84) | FMaj7 / IM7 (-7.07) | G/F (-7.17) in key: F maj
+ii	mozart__K281-1	5	45920	57	a chord only after	key: C maj	Chord: Bb / #VII (-3.40) | C/Bb (-3.37) | Cb/Bb / bII (-3.37) in key: Bb maj
+ii	mozart__K281-1	6	10440	63	a chord only after	key: C maj	Chord: Eb/Bb / IV64 (-10.27) | Bb / #VII (-10.64) | C/Bb (-10.88) in key: Bb maj
+ii	mozart__K281-1	7	101820	58	a chord only after	key: C maj	Chord: BbMaj7 / IM7 (-3.90) | Bb / #VII (-3.75) | Bb / I (-4.67) in key: Bb maj
+ii	mozart__K281-3	1	237440	65	chord	Chord: Bb/C / #VII (-2.61) | Bb/C / I (-2.56) | Dm7/C / iii42 (-4.32) in key: Bb maj	Chord: Bb/D / #VII6 (-3.87) | Bb/D / I6 (-3.82) | Bb7/D / #VII65 (-5.66) in key: Bb maj
+ii	mozart__K281-3	5	178560	62	chord and key	Chord: Bb/D / #VII6 (-1.14) | Bb/D / I6 (-1.14) | Bb7/D / #VII65 (-1.60) in key: Bb maj	Chord: Bb7/D / V65 (-4.50) | Bb/D / V6 (-5.05) | Ddim / viio (-5.37) in key: Eb maj
+ii	mozart__K282-1	6	16800	60	chord	Chord: F/C / V64 (-4.04) | F7/C / V43 (-3.55) | Adim/C / viio6 (-3.84) in key: Bb maj	Chord: F7/C / V43 (-4.95) | Adim/C / viio6 (-5.55) | F/C / V64 (-6.24) in key: Bb maj
+ii	mozart__K283-3	0	113760	76	chord and key	Chord: A/C# / V6 (-5.13) | A7/C# / V65 (-4.67) | Bbdim7/C# / bvio65 (-4.81) in key: D maj	Chord: A/Db / V6 (-2.17) | A7/Db / V65 (-3.10) | F#m7/Db / biv43 (-3.14) in key: D min
+ii	mozart__K284-3	0	472800	76	a chord only after	key: C maj	Chord: A / I (-3.00) | AMaj7 / IM7 (-2.98) | A / #VII (-3.00) in key: A maj
+ii	mozart__K284-3	1	32160	74	a chord only after	key: C maj	Chord: D / I (-5.34) | Bm7/D / vi65 (-5.08) | Bm7/D (-5.09) in key: D maj
+ii	mozart__K284-3	2	124200	81	a chord only after	key: C maj	Chord: D/A / #VII64 (-4.91) | DMaj7/A / I43 (-4.84) | D/A / I64 (-4.85) in key: D maj
+ii	mozart__K284-3	3	368640	74	a chord only after	key: C maj	Chord: Dm/F / i6 (-2.08) | Bm7b5/F / bviiø43 (-3.81) | D/F (-3.82) in key: D min
+ii	mozart__K284-3	4	349080	75	a chord only after	key: C maj	Chord: EMaj7/Eb / I42 (-4.74) | E/D# (-3.27) | F#/D# / bIII (-4.23) in key: E min
+ii	mozart__K284-3	5	202200	64	a chord only after	key: C maj	Chord: Em (-3.25) | Em / ii (-3.29) | E (-3.47) in key: D maj
+ii	mozart__K284-3	6	387000	73	a chord only after	key: C maj	Chord: DMaj7 / VIM7 (-4.64) | F#/D (-3.44) | G#/D / bIII (-3.44) in key: F# min
+ii	mozart__K284-3	7	376560	66	a chord only after	key: C maj	Chord: Bm / vi (-5.76) | D/B / #VII (-6.96) | DMaj7/B / IM7 (-7.22) in key: D maj
+ii	mozart__K309-3	0	38560	78	a chord only after	key: C maj	Chord: F#m / ii (-4.01) | E/F# (-2.60) | F# / bIII (-2.63) in key: E min
+ii	mozart__K309-3	1	7920	76	a chord only after	key: C maj	Chord: C / I (-3.45) | C / #VII (-3.47) | Em7/C / iii7 (-4.98) in key: C maj
+ii	mozart__K309-3	4	40800	63	a chord only after	key: C maj	Chord: Cm / iv (-8.03) | Am7b5/C / iiø65 (-8.02) | Am7b5/C / biiiø65 (-8.02) in key: G min
+ii	mozart__K309-3	5	240600	43	a chord only after	key: C maj	Chord: C / I (-7.84) | C / #VII (-7.91) | Am7/C / vi65 (-9.64) in key: C maj
+ii	mozart__K309-3	6	220240	71	a chord only after	key: C maj	Chord: F#m7b5 / viø7 (-3.67) | F#m7b5 / bviiø7 (-3.75) | Am/F# / i (-4.56) in key: A min
+ii	mozart__K309-3	7	122280	65	a chord only after	key: C maj	Chord: F/Bb / #VII (-3.89) | FMaj7/Bb / IM7 (-3.87) | F/Bb / I (-3.89) in key: F maj
+ii	mozart__K310-2	0	29040	57	a chord only after	key: C maj	Chord: F/G / IV (-7.33) | C/G / #VII64 (-8.07) | Db/G / bII (-8.52) in key: C maj
+ii	mozart__K310-2	2	5160	67	a chord only after	key: C maj	Chord: C/G / V64 (-4.34) | Am7/G / iii42 (-4.28) | Am7/G / biv42 (-4.33) in key: F maj
+ii	mozart__K310-2	3	96600	58	a chord only after	key: C maj	Chord: C7 / V7 (-2.42) | F/C / #VII64 (-1.54) | G/C (-1.54) in key: F maj
+ii	mozart__K310-2	4	18000	55	a chord only after	key: C maj	Chord: Gm/Bb (-6.79) | Gm/Bb / ii6 (-6.81) | G/Bb (-8.46) in key: F maj
+ii	mozart__K310-2	5	101400	63	a chord only after	key: C maj	Chord: Cm/Eb / vi6 (-4.74) | Eb / #VII (-3.16) | F/Eb (-3.43) in key: Eb maj
+ii	mozart__K310-2	6	64720	65	a chord only after	key: C maj	Chord: F / I (-7.94) | F / #VII (-6.56) | G/F (-6.79) in key: F maj
+ii	mozart__K310-3	1	115680	69	chord and key	Chord: E/D / V (-3.34) | E7/D / V42 (-2.85) | G#dim/D / viio64 (-3.73) in key: A min	Chord: E7 / bIII7 (-5.41) | E / bIII (-5.89) | G#dim/E / bvo (-6.36) in key: D min
+ii	mozart__K311-1	6	76800	59	chord	Chord: EMaj7 / IM7 (-5.86) | CMaj7/E / VI65 (-6.01) | B/E / V (-6.63) in key: E min	Chord: B / V (-3.86) | G+/B / III+6 (-3.90) | G#m/B / biv6 (-3.97) in key: E min
+ii	mozart__K311-2	2	68640	81	chord and key	Chord: Am/D / i (-5.21) | FMaj7/D / VIM7 (-5.41) | C+/D / III+ (-6.47) in key: A min	Chord: Am/C / vi6 (-2.40) | F#m7b5/C / bvø43 (-3.19) | FMaj7/C / IV43 (-3.26) in key: C maj
+ii	mozart__K330-2	0	81000	77	chord and key	Chord: Edim / iio (-2.52) | Em7b5 / biiiø7 (-2.43) | Em7b5 / iiø7 (-2.46) in key: D min	Chord: Bb/F / IV64 (-4.22) | F / #VII (-5.67) | Gm7/F / ii42 (-5.96) in key: F maj
+ii	mozart__K330-2	2	20880	75	chord	Chord: F7/Eb / V42 (-3.96) | Am7b5/Eb / biø43 (-4.86) | Am7b5/Eb / viiø43 (-4.87) in key: Bb maj	Chord: F/Eb / V (-3.66) | F7/Eb / V42 (-3.19) | Adim/Eb / viio64 (-4.31) in key: Bb maj
+ii	mozart__K331-3	3	65760	83	chord and key	Chord: Em / i (-6.64) | C#m7b5/E / bviiø65 (-8.31) | CMaj7/E / VI65 (-8.43) in key: E min	Chord: Am/C / i6 (-5.08) | CMaj7 / IIIM7 (-6.41) | CMaj7#5 / III+M7 (-6.52) in key: A min
+ii	mozart__K331-3	7	64560	64	chord	Chord: Am/C / i6 (-6.88) | C+ / III+ (-8.03) | F#m7b5/C / bviiø43 (-8.68) in key: A min	Chord: Am / i (-5.68) | A (-5.97) | AMaj7 / IM7 (-6.86) in key: A min
+ii	mozart__K332-1	0	122880	48	chord	Chord: C/E / I6 (-1.82) | C/E / #VII6 (-1.86) | Am7/E (-3.65) in key: C maj	Chord: C/G / I64 (-1.82) | C/G / #VII64 (-1.86) | Am7/G (-3.65) in key: C maj
+ii	mozart__K332-1	3	122760	60	chord	Chord: C/E / I6 (-1.82) | C/E / #VII6 (-1.86) | Am7/E (-3.65) in key: C maj	Chord: C/G / I64 (-1.82) | C/G / #VII64 (-1.86) | Am7/G (-3.65) in key: C maj
+ii	mozart__K333-1	0	129480	82	a chord only after	key: C maj	Chord: Gm/Bb / vi6 (-4.14) | Em7b5/Bb / bvø43 (-5.81) | Bb / #VII (-5.87) in key: Bb maj
+ii	mozart__K333-1	1	23520	70	a chord only after	key: C maj	Chord: C7/Bb / V42 (-4.08) | C/Bb / V (-4.65) | Edim/Bb / viio64 (-4.65) in key: F maj
+ii	mozart__K333-1	2	304440	62	a chord only after	key: C maj	Chord: Bb/D / I6 (-4.16) | Bb/D / #VII6 (-4.18) | Bb7/D / #VII65 (-6.00) in key: Bb maj
+ii	mozart__K333-1	3	59520	67	a chord only after	key: C maj	Chord: F/A / I6 (-3.71) | G/A (-1.96) | Gb/A / bII (-2.31) in key: F maj
+ii	mozart__K333-1	4	159120	72	a chord only after	key: C maj	Chord: Cm/D / ii (-3.51) | C/D (-2.43) | Cb/D / bII (-2.48) in key: Bb maj
+ii	mozart__K333-1	5	86880	65	a chord only after	key: C maj	Chord: F/Bb / #VII (-3.30) | FMaj7/Bb / IM7 (-2.80) | F/Bb / I (-3.31) in key: F maj
+ii	mozart__K333-1	6	69960	74	a chord only after	key: C maj	Chord: Bb/F / IV64 (-3.09) | BbMaj7/F / IV43 (-3.10) | Gb/F / bII (-3.64) in key: F maj
+ii	mozart__K333-1	7	240840	60	a chord only after	key: C maj	Chord: Bbm / i (-4.14) | Cb/Bb / bII (-4.56) | Bb / #VII (-5.14) in key: Bb maj
+ii	mozart__K333-3	1	266080	80	chord	Chord: Eb/Ab / #VII (-4.65) | Ddim/Ab / viio64 (-2.66) | F/Ab (-2.77) in key: Eb maj	Chord: Gm/D / biv64 (-3.01) | Gm7/D / biv43 (-2.98) | Bb7/D / V65 (-2.98) in key: Eb maj
+ii	mozart__K457-2	0	59760	54	a chord only after	key: C maj	Chord: Abm7/Gb / iv42 (-5.04) | Gb / III (-3.85) | Gb / #II (-3.85) in key: Eb min
+ii	mozart__K457-2	1	103320	72	a chord only after	key: C maj	Chord: Fm (-2.52) | Fm / ii (-2.58) | F (-2.91) in key: Eb maj
+ii	mozart__K457-2	2	15780	75	a chord only after	key: C maj	Chord: F#dim7/Eb / bvo42 (-6.55) | Adim7/Eb / bviio43 (-6.56) | D7/Eb / bIII7 (-6.81) in key: C min
+ii	mozart__K457-2	4	19020	81	a chord only after	key: C maj	Chord: Gm/A / vi (-5.29) | Bb/A / #VII (-4.31) | C/A (-4.57) in key: Bb maj
+ii	mozart__K457-2	5	76140	63	a chord only after	key: C maj	Chord: Eb / III (-1.87) | Eb / #II (-1.87) | C/Eb (-2.00) in key: C min
+ii	mozart__K457-2	6	31170	70	a chord only after	key: C maj	Chord: Eb/Bb / I64 (-4.32) | Eb/Bb / #VII64 (-4.39) | Cm7/Bb / vi42 (-6.12) in key: Eb maj
+ii	mozart__K457-2	7	76500	64	a chord only after	key: C maj	Chord: Edim/Ab / bivo (-3.37) | C/Ab (-3.71) | D/Ab / bIII (-3.71) in key: C min
+ii	mozart__K533-1	3	396480	88	chord and key	Chord: Am/E / biv64 (-1.08) | Am/E / iii64 (-1.11) | FMaj7/E / I42 (-1.93) in key: F maj	Chord: A/E / V64 (-3.20) | E / bIII (-3.56) | Am/E / bvi64 (-3.73) in key: D min
+ii	mozart__K570-1	5	186240	67	chord	Chord: Gm7/F / vi42 (-3.51) | Eb/F / IV (-2.63) | Bb/F / #VII64 (-3.05) in key: Bb maj	Chord: Bb/G / I (-3.36) | Eb/G / IV6 (-1.91) | Bb/G / #VII (-2.33) in key: Bb maj
+ii	schumann__n10	0	26400	51	chord	Chord: G#m/D# / vi64 (-3.90) | Fm7b5/D# / bvø42 (-5.18) | EMaj7/D# / IV42 (-5.21) in key: B maj	Chord: G#m / vi (-4.92) | EMaj7/G# / IV65 (-6.70) | Fm7b5/G# / bvø65 (-6.70) in key: B maj
+ii	schumann__n10	2	15480	75	chord	Chord: B/F# / I64 (-10.75) | B/F# / #VII64 (-10.84) | G#m7/F# (-12.46) in key: B maj	Chord: B / I (-10.13) | B / #VII (-10.21) | G#m7/B (-11.83) in key: B maj
+ii	schumann__n13	2	29480	76	chord	Chord: C#dim/E / viio6 (-2.23) | C#dim7/E / viio65 (-2.31) | Bbdim7/E / bvio43 (-2.46) in key: D maj	Chord: Em/F# (-5.11) | F#7 / III7 (-4.92) | F#7 / bIV7 (-4.92) in key: D maj
+ii	tchaikovsky__op37a03	0	13440	81	key	Chord: Gm/Bb / vi6 (-7.75) | BbMaj7 / IM7 (-9.22) | Bb / #VII (-9.37) in key: Bb maj	Chord: Gm/Bb / i6 (-7.45) | G/Bb (-8.70) | A/Bb / bIII (-8.97) in key: G min
+ii	tchaikovsky__op37a04	5	108000	69	chord and key	Chord: D7/F# / bIV65 (-5.76) | D7/Gb / III65 (-5.76) | D7/Gb / bIV65 (-5.76) in key: Bb maj	Chord: F#dim / viio (-2.94) | D7/Gb / V65 (-2.72) | Ab/Gb / bII (-3.89) in key: G min
+ii	tchaikovsky__op37a05	3	95040	69	key	Chord: D / V (-5.75) | D7 / V7 (-7.16) | Bm7/D / iii65 (-7.16) in key: G maj	Chord: D / I (-5.43) | D / #VII (-5.43) | DMaj7 / IM7 (-6.83) in key: D maj
+ii	tchaikovsky__op37a07	0	70560	46	chord and key	Chord: Cm7 / ii7 (-6.59) | Eb/C / IV (-7.65) | Cm (-7.87) in key: Bb maj	Chord: Cm/Bb / vi (-3.84) | Cm7/Bb / vi42 (-3.77) | Cm7/Bb (-3.83) in key: Eb maj
+ii	tchaikovsky__op37a07	5	68320	58	chord and key	Chord: Bb/D / V6 (-2.25) | F/D / bIII (-3.98) | Bb7/D / V65 (-4.04) in key: Eb min	Chord: Bb/F / V64 (-2.13) | F (-3.89) | Gm7/F / iii42 (-3.91) in key: Eb maj
+ii	tchaikovsky__op37a09	0	168720	78	a chord only after	key: C maj	Chord: Am / ii (-4.78) | Am (-4.78) | F#m7b5/A / biø65 (-4.79) in key: G maj
+ii	tchaikovsky__op37a09	1	18000	62	a chord only after	key: C maj	Chord: Am/E / i64 (-7.31) | C+/E / III+6 (-7.72) | CMaj7#5/E / III+65 (-7.83) in key: A min
+ii	tchaikovsky__op37a09	2	61280	70	a chord only after	key: C maj	Chord: BMaj7/Bb / III42 (-9.49) | BMaj7#5/A# / III+42 (-9.58) | G/A# / #VII (-10.03) in key: G maj
+ii	tchaikovsky__op37a09	3	88320	54	a chord only after	key: C maj	Chord: D#m/A# / i64 (-2.52) | Cm7b5/A# / bviiø42 (-4.23) | BMaj7/A# / VI42 (-4.28) in key: D# min
+ii	tchaikovsky__op37a09	4	6480	59	a chord only after	key: C maj	Chord: G/B / I6 (-6.25) | G/B / #VII6 (-6.28) | GMaj7/B / I65 (-7.63) in key: G maj
+ii	tchaikovsky__op37a09	5	4640	47	a chord only after	key: C maj	Chord: G/B / I6 (-1.13) | G/B / #VII6 (-1.11) | A/B (-1.15) in key: G maj
+ii	tchaikovsky__op37a09	6	89440	70	a chord only after	key: C maj	Chord: D#m / i (-2.53) | Cm7b5/D# / bviiø65 (-4.20) | BMaj7/D# / VI65 (-4.33) in key: D# min
+ii	tchaikovsky__op37a09	7	93440	79	a chord only after	key: C maj	Chord: B / V (-4.02) | GMaj7#5 / III+M7 (-3.66) | GMaj7 / IIIM7 (-4.09) in key: E min
+ii	tchaikovsky__op37a12	5	246480	72	chord	Chord: Ab/C / I6 (-1.83) | Ab/C / #VII6 (-1.81) | Ab7/C / #VII65 (-3.22) in key: Ab maj	Chord: Ab / I (-1.18) | Ab / #VII (-1.17) | Ab7 / #VII7 (-2.11) in key: Ab maj
+ii	grieg__op12n01	4	8520	75	chord	Chord: F#dim7/F / viio7 (-4.33) | Adim7/F / biiio7 (-4.27) | F7 / VII7 (-4.37) in key: G min	Chord: F#dim7/Eb / viio42 (-3.14) | Adim7/Eb / biiio43 (-3.08) | Adim/Eb / biiio64 (-3.64) in key: G min
+ii	grieg__op12n01	5	2400	59	chord	Chord: Bdim7 / bvio7 (-5.62) | Ddim7/B / viio42 (-5.77) | Fm7b5/B / iiø43 (-6.12) in key: Eb maj	Chord: Bdim / bvio (-6.15) | Bdim7 / bvio7 (-5.62) | Ddim7/B / viio42 (-5.77) in key: Eb maj
+ii	grieg__op12n05	1	12000	61	chord	Chord: F#m/A / i6 (-2.55) | Ebm7b5/A / viø43 (-3.43) | F#m7/A / i65 (-3.47) in key: F# min	Chord: F#m / i (-6.55) | Ebm7b5/F# / viø65 (-7.91) | Ebm7b5/F# / bviiø65 (-7.91) in key: F# min
+ii	grieg__op38n03	1	66960	60	chord	Chord: Am (-1.83) | Am / ii (-1.82) | A (-2.95) in key: G maj	Chord: Am/C / ii6 (-2.74) | Am/C (-2.79) | F#m7b5/C / biø43 (-4.46) in key: G maj
+ii	grieg__op38n04	3	6960	38	key	Chord: D / V (-7.24) | D7 / V7 (-9.09) | Bm7/D / biv65 (-9.17) in key: G min	Chord: D / I (-7.06) | D / #VII (-7.04) | D7 / #VII7 (-8.92) in key: D maj
+ii	grieg__op38n05	1	7680	67	chord	Chord: G/D / #VII64 (-2.08) | G/D / I64 (-2.03) | Em7/D (-2.88) in key: G maj	Chord: G/B / I6 (-2.65) | GMaj7/B / I65 (-2.64) | G/B / #VII6 (-2.68) in key: G maj
+ii	grieg__op38n05	6	41520	59	chord	Chord: G / I (-5.87) | G / #VII (-5.87) | GMaj7 / IM7 (-7.27) in key: G maj	Chord: G/B / I6 (-5.22) | G/B / #VII6 (-5.26) | Em7/B (-7.05) in key: G maj
+ii	grieg__op38n07	1	23760	72	chord and key	Chord: BMaj7/Eb / III65 (-7.09) | B/D# / bIV6 (-7.92) | B/D# / III6 (-7.92) in key: G maj	Chord: B / V (-3.25) | B7 / V7 (-3.02) | Ebdim7/B / viio7 (-3.16) in key: E min
+ii	grieg__op38n08	3	33120	65	key	Chord: Ddim / biio (-5.31) | Fdim7/D / bivo42 (-6.02) | Bb7/D / VI65 (-6.23) in key: Db maj	Chord: Ddim / viio (-4.70) | Fdim7/D / biiio42 (-5.38) | Dm7b5 / viiø7 (-5.61) in key: Eb min
+ii	grieg__op43n04	0	27600	69	a chord only after	key: C maj	Chord: A/Db / V6 (-2.89) | A7/Db / V65 (-3.34) | F#m7/Db / biv43 (-3.39) in key: D min
+ii	grieg__op43n04	1	26760	82	a chord only after	key: C maj	Chord: E/D / bIII (-6.50) | D (-7.46) | Eb/D / bII (-7.46) in key: D min
+ii	grieg__op43n04	2	22320	45	a chord only after	key: C maj	Chord: A/Db / V6 (-4.29) | F#m7/Db / biv43 (-6.06) | A7/Db / V65 (-6.10) in key: D min
+ii	grieg__op43n04	3	46800	50	a chord only after	key: C maj	Chord: D / I (-3.14) | D / #VII (-3.18) | Bm7/D (-4.97) in key: D maj
+ii	grieg__op43n04	4	15000	46	a chord only after	key: C maj	Chord: E/C / bIII (-5.47) | D/C (-5.89) | Em7b5/C / biiiø7 (-6.27) in key: D min
+ii	grieg__op43n04	5	33984	74	a chord only after	key: C maj	Chord: Dm/F / i6 (-1.73) | D/F (-3.00) | Bm7b5/F / bviiø43 (-3.48) in key: D min
+ii	grieg__op43n04	6	23040	64	a chord only after	key: C maj	Chord: E/D / bIII (-6.56) | D (-7.51) | Eb/D / bII (-7.51) in key: D min
+ii	grieg__op43n04	7	24480	82	a chord only after	key: C maj	Chord: E/D / bIII (-6.56) | D (-7.51) | Eb/D / bII (-7.51) in key: D min
+ii	grieg__op43n05	6	6480	84	key	Chord: F / #VII (-7.10) | F / I (-7.10) | FMaj7 / IM7 (-7.12) in key: F maj	Chord: F / IV (-7.50) | FMaj7 / IVM7 (-7.50) | Dm7/F / ii65 (-7.53) in key: C maj
+ii	grieg__op47n03	4	15840	57	key	Chord: Dm / i (-3.42) | Dm7 / i7 (-3.42) | Bm7b5/D / bviiø65 (-3.85) in key: D min	Chord: Dm / vi (-8.57) | Dm7 / vi7 (-8.35) | Dm7 (-8.46) in key: F maj
+ii	grieg__op47n04	0	1440	45	chord and key	Chord: Dm / i (-4.05) | D / #VII (-3.73) | D / I (-4.06) in key: D maj	Chord: D / I (-3.99) | D (-3.68) | Dm / i (-4.02) in key: D min
+ii	grieg__op47n07	1	50760	41	chord	Chord: Bb/D / VI6 (-10.06) | Bb/D / #V6 (-10.02) | D (-11.15) in key: D min	Chord: Bbm/D / vi (-11.37) | Bbm7/D / vi7 (-13.24) | Bb/D / #V6 (-13.33) in key: D min
+ii	grieg__op47n07	4	73680	75	key	Chord: B/Eb (-5.74) | B/D# (-5.73) | B/D# / VI6 (-5.74) in key: D maj	Chord: B/Eb / V6 (-5.55) | Bm/D# / v (-5.81) | Bm/D# / bvi (-5.81) in key: E min
+ii	grieg__op47n07	7	50640	58	chord	Chord: Bb/D / VI6 (-10.06) | Bb/D / #V6 (-10.02) | D (-11.15) in key: D min	Chord: Bbm/D / vi (-11.37) | Bbm7/D / vi7 (-13.24) | Bb/D / #V6 (-13.33) in key: D min
+ii	grieg__op54n01	0	23040	50	a chord only after	key: C maj	Chord: D / I (-5.90) | DMaj7 / IM7 (-5.48) | D / #VII (-5.90) in key: D maj
+ii	grieg__op54n01	1	83280	74	a chord only after	key: C maj	Chord: G/B / V6 (-14.46) | C/B (-14.64) | Gdim/B / bvio (-14.73) in key: C min
+ii	grieg__op54n01	2	73440	55	a chord only after	key: C maj	Chord: C / IV (-13.78) | C (-13.73) | G/C (-13.92) in key: G min
+ii	grieg__op54n01	4	72900	63	a chord only after	key: C maj	Chord: Dbm7b5/E / biiiø65 (-3.61) | Dbdim/E / biiio6 (-3.61) | C/E (-4.32) in key: Bb maj
+ii	grieg__op54n01	5	35520	64	a chord only after	key: C maj	Chord: A/F / V (-4.58) | FMaj7#5 / III+M7 (-4.55) | F7#5 / III+7 (-4.66) in key: D min
+ii	grieg__op54n01	6	80640	31	a chord only after	key: C maj	Chord: G / V (-10.97) | D/G / bIII (-11.12) | Bdim7/G / viio7 (-11.88) in key: C min
+ii	grieg__op54n01	7	68400	55	a chord only after	key: C maj	Chord: Gdim/Db / bvio64 (-11.32) | Eb7/Db / III42 (-11.38) | Eb7/Db / #II42 (-11.38) in key: C min
+ii	grieg__op54n04	7	21120	56	chord	Chord: Ab / V (-9.22) | Db/Ab / #VII64 (-10.34) | D/Ab / bII (-10.34) in key: Db maj	Chord: Ab/C / V6 (-7.22) | Ab7/C / V65 (-8.63) | Fm7/C / iii43 (-8.63) in key: Db maj
+ii	grieg__op54n05	2	200320	63	chord	Chord: B/G / V (-6.38) | GMaj7#5 / III+M7 (-5.95) | G+ / III+ (-6.74) in key: E min	Chord: B/F# / V64 (-6.27) | GMaj7#5/F# / III+42 (-5.87) | G+/F# / III+ (-6.66) in key: E min
+ii	grieg__op54n05	5	12240	55	chord	Chord: CMaj7/G / VI43 (-5.18) | F/G / bII (-4.46) | E/G (-4.69) in key: E min	Chord: C/F# / VI (-6.61) | F# / bIII (-6.44) | C/F# / #V (-6.60) in key: E min
+ii	grieg__op54n05	7	212480	47	chord	Chord: B/G / V (-2.95) | GMaj7#5 / III+M7 (-2.64) | G+ / III+ (-3.04) in key: E min	Chord: B / V (-1.76) | B7 / V7 (-3.15) | G#m7/B / biv65 (-3.19) in key: E min
+ii	grieg__op54n06	0	74880	40	key	Chord: Em / biv (-3.02) | Em / iii (-3.03) | Em7 / biv7 (-3.48) in key: C maj	Chord: Em / i (-2.64) | C#m7b5/E / bviiø65 (-3.07) | Em7 / i7 (-3.10) in key: E min
+ii	grieg__op54n06	7	77280	29	chord	Chord: C/F / #VII (-13.85) | C/F / I (-13.85) | Am7/F (-15.58) in key: C maj	Chord: F / IV (-1.31) | Fm / iv (-1.30) | Db/F / bII6 (-1.41) in key: C maj
+ii	grieg__op57n03	4	85560	69	chord and key	Chord: AMaj7/G# / IV42 (-1.24) | A/G# / IV (-1.27) | E/G# / #VII6 (-1.34) in key: E maj	Chord: A / V (-4.28) | A7 / V7 (-4.01) | F+/A / III+6 (-4.03) in key: D min
+ii	grieg__op57n06	4	9360	67	chord	Chord: B7/F# / V43 (-4.27) | GMaj7#5/F# / III+42 (-5.77) | B/F# / V64 (-5.82) in key: E min	Chord: Em/G / i6 (-2.20) | Ebdim/G / viio (-1.85) | GMaj7#5 / III+M7 (-1.93) in key: E min
+ii	grieg__op62n05	3	7440	54	chord	Chord: G#m (-5.30) | G#7 / V7 (-4.55) | G#m7 / v7 (-4.59) in key: C# maj	Chord: D#m/F# (-4.30) | D#m7/F# / ii65 (-3.46) | F# / IV (-4.13) in key: C# maj
+ii	grieg__op62n06	2	142320	59	chord	Chord: B / V (-11.82) | B7 / V7 (-11.31) | Bm7 / v7 (-12.94) in key: E maj	Chord: B/E / V (-13.61) | B7/E / V7 (-13.10) | EMaj7 / IM7 (-14.52) in key: E maj
+ii	grieg__op65n01	2	4080	69	chord and key	Chord: A/E / V64 (-1.91) | E / bIII (-1.37) | D/E (-1.88) in key: D min	Chord: Am/E / vi64 (-4.13) | FMaj7/E / IV42 (-5.87) | Am7/E / vi43 (-5.97) in key: C maj
+ii	grieg__op65n03	5	81120	64	key	Chord: Em/G (-7.40) | Em/G / ii6 (-7.38) | C#m7b5/G / viiø43 (-8.98) in key: D maj	Chord: Em/G / i6 (-6.61) | C#m7b5/G / bviiø43 (-8.36) | C#m7b5/G / viø43 (-8.46) in key: E min
+ii	grieg__op65n04	0	96720	66	chord and key	Chord: Ebm7b5 / bvø7 (-4.75) | Ebdim / bvo (-5.79) | F#m/D# / vi (-6.69) in key: A maj	Chord: F#m/A / i6 (-1.80) | Ebm7b5/A / bviiø43 (-2.68) | Ebm7b5/A / viø43 (-2.73) in key: F# min
+ii	grieg__op65n06	5	141840	55	chord and key	Chord: D7/A / #VII43 (-6.72) | GMaj7/A / IVM7 (-7.39) | Bm7/A / vi42 (-7.59) in key: D maj	Chord: GMaj7 / IM7 (-3.93) | Bm7/G / biv7 (-4.55) | Bm7/G / iii7 (-4.57) in key: G maj
+ii	grieg__op68n03	0	13680	59	chord	Chord: Bbdim/C# / viio6 (-4.92) | C# / bIII (-5.62) | C#m7 / ii7 (-5.85) in key: B min	Chord: C#dim7 / biiio7 (-6.07) | C#m7b5 / biiiø7 (-6.11) | C#m7b5 / iiø7 (-6.15) in key: B min
+ii	grieg__op68n03	7	18960	42	chord	Chord: F#m/C# / i64 (-1.91) | DMaj7/C# / VI42 (-2.10) | D/C# / #V (-3.19) in key: F# min	Chord: DMaj7/C# / VI42 (-4.50) | F#m/C# / i64 (-5.28) | D/C# / #V (-5.60) in key: F# min
+ii	grieg__op68n04	4	8160	69	chord and key	Chord: Em/A / i (-2.54) | E/A (-3.56) | F/A / bII6 (-3.78) in key: E min	Chord: B7 / bIV7 (-2.42) | A/B (-1.92) | G/B / #VII6 (-2.27) in key: G maj
+ii	grieg__op68n06	2	102240	72	key	Chord: Fm / vi (-2.61) | Fm7 (-2.58) | Fm7 / vi7 (-2.60) in key: Ab maj	Chord: Fm / ii (-2.67) | Fm7 / ii7 (-2.66) | Fm (-2.70) in key: Eb maj
+ii	grieg__op71n03	3	139920	59	chord	Chord: Ebm/Db / v (-8.82) | CbMaj7/Db / IIIM7 (-8.58) | Ebm7/Db / bvi42 (-8.76) in key: Ab min	Chord: Ebm/B / v (-7.91) | CbMaj7 / IIIM7 (-7.67) | Ebm/B / bvi (-7.91) in key: Ab min
+ii	grieg__op71n03	4	147840	51	chord	Chord: Fb/Ab / bII6 (-9.94) | Bbm7b5/Ab / bviø42 (-11.31) | Dbm/Ab (-11.99) in key: Eb min	Chord: Eb / I (-7.31) | Eb (-6.23) | Ebm / i (-7.29) in key: Eb min
+ii	grieg__op71n03	5	117840	65	chord	Chord: Ebm/F / i (-5.21) | Eb/F (-6.24) | Fb/F / bII (-6.45) in key: Eb min	Chord: Ebm/Bb / i64 (-5.07) | Eb/Bb (-6.10) | Fb/Bb / bII (-6.31) in key: Eb min
+ii	grieg__op71n03	7	138480	73	chord	Chord: B/C# / VII (-4.41) | B/C# (-4.40) | D/C# / bII (-6.00) in key: C# min	Chord: B / VII (-4.18) | B (-4.17) | D/B / bII (-5.77) in key: C# min
+ii	beethoven__n01op18-1_01	7	180960	73	chord	Chord: Dbdim / viio (-3.91) | Dbdim7 / viio7 (-3.87) | Edim7/Db / biiio42 (-3.97) in key: D min	Chord: Dbdim/E / viio6 (-2.49) | Dbdim7/E / viio65 (-2.50) | Edim7 / biiio7 (-2.53) in key: D min
+ii	beethoven__n01op18-1_02	0	88440	67	a chord only after	key: C maj	Chord: C/G / V64 (-5.30) | C7/G / V43 (-4.76) | Am7/G / iii42 (-5.37) in key: F maj
+ii	beethoven__n01op18-1_02	1	61800	84	a chord only after	key: C maj	Chord: C7 / V7 (-4.05) | Em7b5/C / viiø7 (-4.87) | Em7b5/C / biø7 (-4.87) in key: F maj
+ii	beethoven__n01op18-1_02	2	98400	80	a chord only after	key: C maj	Chord: Adim/C / bivo6 (-4.00) | Fm7/C / i43 (-3.34) | Fm/C / i64 (-3.37) in key: F maj
+ii	beethoven__n01op18-1_02	3	195120	69	a chord only after	key: C maj	Chord: D#/A / bII (-3.48) | Am7b5 (-4.37) | D/A / #VII64 (-4.44) in key: D maj
+ii	beethoven__n01op18-1_02	4	100320	80	a chord only after	key: C maj	Chord: G#m7b5 / biiiø7 (-11.39) | G#dim / biiio (-11.52) | F / #VII (-12.28) in key: F maj
+ii	beethoven__n01op18-1_02	5	57960	81	a chord only after	key: C maj	Chord: F/A / I6 (-4.00) | FMaj7/A / I65 (-3.97) | F/A / #VII6 (-4.07) in key: F maj
+ii	beethoven__n01op18-1_02	6	49320	60	a chord only after	key: C maj	Chord: C/E / I6 (-4.18) | CMaj7/E / I65 (-3.86) | C7/E / #VII65 (-4.18) in key: C maj
+ii	beethoven__n01op18-1_02	7	138480	58	a chord only after	key: C maj	Chord: Dm / i (-3.99) | BbMaj7/D / VI65 (-4.24) | Bb/D / #V6 (-4.74) in key: D min
+ii	beethoven__n01op18-1_03	0	80640	45	a chord only after	key: C maj	Chord: Adim7 / biiio7 (-4.40) | F#dim7/A / viio65 (-4.49) | Adim / biiio (-5.34) in key: G min
+ii	beethoven__n01op18-1_03	1	57600	64	a chord only after	key: C maj	Chord: Am/C / i6 (-6.24) | CMaj7#5 / III+M7 (-6.94) | C+ / III+ (-6.95) in key: A min
+ii	beethoven__n01op18-1_03	2	205200	77	a chord only after	key: C maj	Chord: C7 / #VII7 (-4.45) | Am7/C (-5.22) | Am7/C / vi65 (-5.25) in key: C maj
+ii	beethoven__n01op18-1_03	3	24000	66	a chord only after	key: C maj	Chord: Db / I (-4.68) | Db / #VII (-4.71) | Bbm7/Db (-6.50) in key: Db maj
+ii	beethoven__n01op18-1_03	4	198240	79	a chord only after	key: C maj	Chord: C/E / I6 (-1.87) | C/E / #VII6 (-1.89) | C7/E / #VII65 (-3.72) in key: C maj
+ii	beethoven__n01op18-1_03	5	118560	67	a chord only after	key: C maj	Chord: C/E / V6 (-2.69) | C7/E / V65 (-3.62) | Am7/E / iii43 (-3.66) in key: F maj
+ii	beethoven__n01op18-1_03	6	99840	78	a chord only after	key: C maj	Chord: F#dim/C / viio64 (-2.68) | Adim7/C / biiio65 (-2.17) | F#dim7/C / viio43 (-2.17) in key: G min
+ii	beethoven__n01op18-1_03	7	92640	76	a chord only after	key: C maj	Chord: C / V (-2.45) | C7 / V7 (-3.39) | Am7/C / iii65 (-3.43) in key: F maj
+ii	beethoven__n01op18-1_04	0	67440	67	a chord only after	key: C maj	Chord: C / #VII (-4.11) | C / I (-4.06) | Am7/C (-5.78) in key: C maj
+ii	beethoven__n01op18-1_04	1	65520	81	a chord only after	key: C maj	Chord: Dm / i (-4.54) | Bm7b5/D / viø65 (-6.33) | Bm7b5/D / bviiø65 (-6.33) in key: D min
+ii	beethoven__n01op18-1_04	2	224160	72	a chord only after	key: C maj	Chord: Am/C / biv6 (-4.74) | Am/C / iii6 (-4.71) | F/C / #VII64 (-5.55) in key: F maj
+ii	beethoven__n01op18-1_04	3	82960	71	a chord only after	key: C maj	Chord: Bdim/D / viio6 (-3.48) | Db/D / bII (-2.05) | C/D / #VII (-2.07) in key: C maj
+ii	beethoven__n01op18-1_04	4	169200	80	a chord only after	key: C maj	Chord: C/G# / #VII (-4.06) | E+/G# / III+6 (-3.49) | Fm/G# / iv6 (-3.78) in key: C maj
+ii	beethoven__n01op18-1_04	5	119360	79	a chord only after	key: C maj	Chord: C/G / V64 (-3.41) | Gb/G / bII (-4.17) | F/G (-4.20) in key: F min
+ii	beethoven__n01op18-1_04	6	46080	62	a chord only after	key: C maj	Chord: G/B / I6 (-4.52) | G/B / #VII6 (-4.52) | GMaj7/B / I65 (-4.58) in key: G maj
+ii	beethoven__n01op18-1_04	7	315760	72	a chord only after	key: C maj	Chord: Ddim7 / biiio7 (-5.89) | Bdim7/D / viio65 (-5.97) | Bdim/D / viio6 (-6.53) in key: C min
+ii	beethoven__n02op18-2_02	5	96720	79	key	Chord: C / #VII (-2.14) | C / I (-2.09) | C7 / #VII7 (-2.11) in key: C maj	Chord: C / V (-2.44) | C7 / V7 (-2.40) | Edim/C / viio (-3.50) in key: F maj
+ii	beethoven__n02op18-2_03	0	65040	60	a chord only after	key: C maj	Chord: G7/B / V65 (-6.30) | Bdim / viio (-7.58) | G/B / V6 (-7.61) in key: C maj
+ii	beethoven__n02op18-2_03	1	52320	71	a chord only after	key: C maj	Chord: G/D / #VII64 (-1.67) | G/D / I64 (-1.62) | Em7/D / vi42 (-2.02) in key: G maj
+ii	beethoven__n02op18-2_03	2	115200	48	a chord only after	key: C maj	Chord: C/G / I64 (-2.68) | C/G / #VII64 (-2.75) | Am7/G / vi42 (-4.48) in key: C maj
+ii	beethoven__n02op18-2_03	3	86560	79	a chord only after	key: C maj	Chord: C / IV (-3.37) | C7 / IV7 (-4.72) | C7 / #III7 (-4.72) in key: G maj
+ii	beethoven__n02op18-2_03	4	121320	81	a chord only after	key: C maj	Chord: F#dim / viio (-3.81) | D7/F# / V65 (-5.50) | F#m7b5 / biø7 (-5.53) in key: G maj
+ii	beethoven__n02op18-2_03	5	89920	72	a chord only after	key: C maj	Chord: C / I (-4.60) | CMaj7 / IM7 (-4.56) | C / #VII (-4.65) in key: C maj
+ii	beethoven__n02op18-2_03	6	59400	62	a chord only after	key: C maj	Chord: D / V (-3.51) | D7 / V7 (-3.07) | Dm7 / v7 (-4.54) in key: G maj
+ii	beethoven__n02op18-2_03	7	94400	55	a chord only after	key: C maj	Chord: F / I (-3.00) | F / #VII (-3.00) | Dm7/F (-4.85) in key: F maj
+ii	beethoven__n02op18-2_04	4	381120	78	chord	Chord: D7/C / V42 (-5.84) | Bm7/C / biv7 (-6.24) | Bm7/C / iii7 (-6.27) in key: G maj	Chord: D/C / V (-2.34) | D7/C / V42 (-1.84) | F#dim/C / viio64 (-2.32) in key: G maj
+ii	beethoven__n03op18-3_01	7	157440	64	chord	Chord: A/E / V64 (-5.72) | F#m7/E / iii42 (-7.05) | A7/E / V43 (-7.05) in key: D maj	Chord: A/C# / V6 (-7.72) | A7/C# / V65 (-9.52) | F#m7/C# / biv43 (-9.58) in key: D maj
+ii	beethoven__n03op18-3_03	0	129600	81	key	Chord: A/G# / I (-3.63) | AMaj7/G# / I42 (-3.58) | A/G# / #VII (-3.63) in key: A maj	Chord: A/G# / IV (-3.90) | AMaj7/G# / IV42 (-3.85) | F#m7/G# / ii7 (-5.62) in key: E maj
+ii	beethoven__n03op18-3_04	3	412920	79	chord	Chord: D/G / I (-2.15) | D/G / #VII (-2.18) | E/G (-3.82) in key: D maj	Chord: D/A / I64 (-7.46) | D/A / #VII64 (-7.48) | E/A (-8.33) in key: D maj
+ii	beethoven__n04op18-4_02	0	19080	55	a chord only after	key: C maj	Chord: C/G / I64 (-3.94) | C/G / #VII64 (-4.05) | Am7/G / vi42 (-5.64) in key: C maj
+ii	beethoven__n04op18-4_02	1	180720	48	a chord only after	key: C maj	Chord: C / I (-4.77) | C / #VII (-4.76) | C7 / #VII7 (-6.64) in key: C maj
+ii	beethoven__n04op18-4_02	2	109380	74	a chord only after	key: C maj	Chord: Dm / ii (-4.30) | Dm (-4.33) | G7/D / V43 (-4.42) in key: C maj
+ii	beethoven__n04op18-4_02	3	158160	76	a chord only after	key: C maj	Chord: Em/G / biv6 (-6.64) | G7 / V7 (-6.13) | Em7/G / iii65 (-6.51) in key: C maj
+ii	beethoven__n04op18-4_02	4	107640	59	a chord only after	key: C maj	Chord: C / I (-3.05) | CMaj7 / IM7 (-3.00) | C / #VII (-3.09) in key: C maj
+ii	beethoven__n04op18-4_02	5	22080	52	a chord only after	key: C maj	Chord: C/E / I6 (-3.16) | C/E / #VII6 (-3.15) | C7/E / #VII65 (-4.09) in key: C maj
+ii	beethoven__n04op18-4_02	6	117360	84	a chord only after	key: C maj	Chord: C/G / I64 (-2.36) | C/G / #VII64 (-2.39) | Am7/G / vi42 (-3.18) in key: C maj
+ii	beethoven__n04op18-4_02	7	37920	69	a chord only after	key: C maj	Chord: G/B / I6 (-4.04) | Ab/B / bII (-3.75) | A/B (-3.75) in key: G maj
+ii	beethoven__n04op18-4_03	3	110400	58	key	Chord: Bb/F / V64 (-3.23) | Bb7/F / V43 (-2.79) | Ddim/F / viio6 (-3.23) in key: Eb maj	Chord: Bb/F / V64 (-2.53) | Bb7/F / V43 (-2.51) | Ddim/F / viio6 (-3.13) in key: Eb min
+ii	beethoven__n05op18-5_01	0	265920	66	a chord only after	key: C maj	Chord: Bm/F# / i64 (-5.55) | B/F# (-6.07) | D+/F# / III+6 (-6.57) in key: B min
+ii	beethoven__n05op18-5_01	1	107520	81	a chord only after	key: C maj	Chord: D#dim/B / viio (-5.10) | B7 / V7 (-5.14) | B / V (-6.25) in key: E maj
+ii	beethoven__n05op18-5_01	2	24240	55	a chord only after	key: C maj	Chord: A7/C# / V65 (-7.58) | C#dim / viio (-9.21) | D#/C# / bII (-9.80) in key: D maj
+ii	beethoven__n05op18-5_01	3	109560	68	a chord only after	key: C maj	Chord: E/A / I (-7.10) | E/A / #VII (-7.10) | G#m7/A / biv7 (-8.56) in key: E maj
+ii	beethoven__n05op18-5_01	4	187920	59	a chord only after	key: C maj	Chord: Bm/C# / i (-5.94) | B/C# (-7.56) | G#m7b5/C# / bviiø7 (-7.71) in key: B min
+ii	beethoven__n05op18-5_01	5	202320	45	a chord only after	key: C maj	Chord: F#m / vi (-2.31) | DMaj7/F# / IV65 (-2.10) | D/F# / IV6 (-2.62) in key: A maj
+ii	beethoven__n05op18-5_01	6	17280	81	a chord only after	key: C maj	Chord: AMaj7/B / IM7 (-4.71) | C#7#5/B / III+42 (-5.10) | A/B / #VII (-5.36) in key: A maj
+ii	beethoven__n05op18-5_01	7	77520	61	a chord only after	key: C maj	Chord: C#m7/E / ii65 (-6.32) | C#m/E / ii6 (-7.23) | C#m/E (-7.26) in key: B maj
+ii	beethoven__n05op18-5_02	3	61680	60	key	Chord: C#m / biv (-5.44) | C#m / iii (-5.47) | C#Maj7 / IIIM7 (-6.78) in key: A maj	Chord: C#m / vi (-5.81) | C#Maj7 / VIM7 (-7.15) | AMaj7/C# / IV65 (-7.62) in key: E maj
+ii	beethoven__n05op18-5_02	4	54240	56	chord	Chord: G#7 / bI7 (-6.39) | G#7 / VII7 (-6.39) | G# / VII (-6.85) in key: A maj	Chord: G#7/Eb / bI43 (-5.56) | G#7/D# / VII43 (-5.56) | G#/D# / VII64 (-6.45) in key: A maj
+ii	beethoven__n05op18-5_04	0	558240	78	a chord only after	key: C maj	Chord: A / I (-6.28) | F#m7/A (-6.20) | F#m7/A / vi65 (-6.20) in key: A maj
+ii	beethoven__n05op18-5_04	1	76560	62	a chord only after	key: C maj	Chord: D/F# / IV6 (-1.72) | DMaj7/F# / IV65 (-2.18) | D7/F# / IV65 (-2.19) in key: A maj
+ii	beethoven__n05op18-5_04	2	133200	64	a chord only after	key: C maj	Chord: E/B / I64 (-1.69) | E/B / #VII64 (-1.73) | C#m7/B / vi42 (-2.08) in key: E maj
+ii	beethoven__n05op18-5_04	3	55440	67	a chord only after	key: C maj	Chord: Em/G / i6 (-5.65) | E/G (-4.74) | A7/G / IV42 (-5.17) in key: E min
+ii	beethoven__n05op18-5_04	4	46080	63	a chord only after	key: C maj	Chord: B/D# / V6 (-3.63) | F#/D# (-4.69) | E/D# / #VII (-4.71) in key: E maj
+ii	beethoven__n05op18-5_04	5	266880	79	a chord only after	key: C maj	Chord: F/C / IV64 (-5.85) | Db/C / bII (-6.24) | Bm7b5/C / viiø7 (-6.61) in key: C maj
+ii	beethoven__n05op18-5_04	6	31440	57	a chord only after	key: C maj	Chord: A/E / I64 (-2.97) | A/E / #VII64 (-3.09) | F#m7/E (-4.65) in key: A maj
+ii	beethoven__n05op18-5_04	7	354000	69	a chord only after	key: C maj	Chord: A/B / I (-2.53) | A/B / #VII (-2.52) | A#/B / bII (-4.23) in key: A maj
+ii	beethoven__n06op18-6_02	1	5280	65	chord	Chord: Bb/D / V6 (-6.46) | Bb7/D / V65 (-6.12) | Gm7/D / biv43 (-6.59) in key: Eb maj	Chord: Bb7/D / V65 (-5.22) | Bb/D / V6 (-6.00) | Ddim / viio (-6.26) in key: Eb maj
+ii	beethoven__n06op18-6_03	0	7200	54	a chord only after	key: C maj	Chord: F#dim7/C / bvio43 (-6.56) | Adim7/C / viio65 (-6.80) | F#dim/C / bvio64 (-7.01) in key: Bb maj
+ii	beethoven__n06op18-6_03	2	79920	75	a chord only after	key: C maj	Chord: Cm/Eb (-3.20) | Cm/Eb / ii6 (-3.13) | Am7b5/Eb / biø43 (-4.47) in key: Bb maj
+ii	beethoven__n06op18-6_03	3	10080	65	a chord only after	key: C maj	Chord: F / V (-2.83) | F7 / V7 (-2.89) | Fm7 / v7 (-4.00) in key: Bb maj
+ii	beethoven__n06op18-6_03	4	75120	64	a chord only after	key: C maj	Chord: FMaj7/E / I42 (-4.81) | F/E / #VII (-5.87) | F/E / I (-5.88) in key: F maj
+ii	beethoven__n06op18-6_03	5	83040	59	a chord only after	key: C maj	Chord: Em / iii (-3.19) | Em7 / iii7 (-3.21) | Em / biv (-3.22) in key: C maj
+ii	beethoven__n06op18-6_03	6	74400	74	a chord only after	key: C maj	Chord: Bb/E / IV (-3.89) | BbMaj7/E / IVM7 (-3.89) | FMaj7/E / I42 (-4.02) in key: F maj
+ii	beethoven__n06op18-6_03	7	20400	67	a chord only after	key: C maj	Chord: Cm / i (-6.06) | Eb+/C / III+ (-6.43) | EbMaj7#5/C / III+M7 (-6.46) in key: C min
+ii	beethoven__n07op59-1_02	0	235440	57	a chord only after	key: C maj	Chord: A / V (-7.18) | F#m7/A / biv65 (-9.04) | A7 / V7 (-9.06) in key: D min
+ii	beethoven__n07op59-1_02	1	142800	67	a chord only after	key: C maj	Chord: Gm/D / i64 (-6.41) | G/D / I64 (-7.90) | G/D (-7.95) in key: G min
+ii	beethoven__n07op59-1_02	2	267120	77	a chord only after	key: C maj	Chord: Bbm/F / i64 (-6.45) | Gm7b5/F / bviiø42 (-8.19) | Bb/F (-8.22) in key: Bb min
+ii	beethoven__n07op59-1_02	3	198720	70	a chord only after	key: C maj	Chord: Gm/A / i (-5.01) | Bb+/A / III+ (-5.45) | BbMaj7#5/A / III+42 (-5.59) in key: G min
+ii	beethoven__n07op59-1_02	4	280320	58	a chord only after	key: C maj	Chord: Gb/Bb / VI6 (-4.17) | GbMaj7/Bb / VI65 (-3.89) | Gb/Bb / #V6 (-4.15) in key: Bb min
+ii	beethoven__n07op59-1_02	5	335880	82	a chord only after	key: C maj	Chord: Bb / I (-2.05) | Bb / #VII (-2.09) | Gm7/Bb (-3.88) in key: Bb maj
+ii	beethoven__n07op59-1_02	6	339360	53	a chord only after	key: C maj	Chord: Bb/F / I64 (-5.53) | Bb/F / #VII64 (-5.61) | Gm7/F (-7.23) in key: Bb maj
+ii	beethoven__n07op59-1_02	7	78360	62	a chord only after	key: C maj	Chord: Dm / i (-3.28) | D (-2.80) | Bdim/D / vio6 (-3.33) in key: D min
+ii	beethoven__n09op59-3_01	0	226920	63	a chord only after	key: C maj	Chord: Adim / vio (-3.13) | Adim / bviio (-3.13) | F#dim7 / bvo7 (-4.46) in key: C min
+ii	beethoven__n09op59-3_01	1	456240	71	a chord only after	key: C maj	Chord: CMaj7/B / I42 (-1.26) | C/B / #VII (-1.29) | C/B / I (-1.29) in key: C maj
+ii	beethoven__n09op59-3_01	2	409920	68	a chord only after	key: C maj	Chord: Dm7b5 / iiø7 (-2.46) | Dm7b5 (-2.46) | Fm/D / iv (-2.99) in key: C maj
+ii	beethoven__n09op59-3_01	3	260640	48	a chord only after	key: C maj	Chord: C / #VII (-4.46) | D/C (-5.22) | Db/C / bII (-5.22) in key: C maj
+ii	beethoven__n09op59-3_01	4	80400	88	a chord only after	key: C maj	Chord: C/G / I64 (-4.82) | C/G / #VII64 (-4.85) | CMaj7/G / I43 (-6.19) in key: C maj
+ii	beethoven__n09op59-3_01	5	94080	64	a chord only after	key: C maj	Chord: C / #VII (-7.28) | C / I (-7.23) | C#dim/C / biio (-7.30) in key: C maj
+ii	beethoven__n09op59-3_01	6	190560	56	a chord only after	key: C maj	Chord: AbMaj7#5/G / III+42 (-3.40) | G / bIII (-3.13) | F/G (-3.87) in key: F min
+ii	beethoven__n09op59-3_01	7	372120	55	a chord only after	key: C maj	Chord: C / I (-6.12) | C / #VII (-6.21) | Am7/C (-7.83) in key: C maj
+ii	beethoven__n09op59-3_02	4	120240	53	chord	Chord: Db7/F / VI65 (-6.38) | F (-7.20) | Db/F / #V6 (-7.28) in key: F min	Chord: Fm/C / i64 (-5.07) | DbMaj7/C / VI42 (-5.44) | Db/C / #V (-6.07) in key: F min
+ii	beethoven__n10op74_03	0	489600	48	a chord only after	key: C maj	Chord: Cm/Eb / i6 (-9.33) | EbMaj7 / IIIM7 (-9.94) | D/Eb / bIII (-10.01) in key: C min
+ii	beethoven__n10op74_03	1	515520	43	a chord only after	key: C maj	Chord: Gdim / viio (-10.68) | A/G / bII (-9.94) | Eb7/G / V65 (-11.61) in key: Ab maj
+ii	beethoven__n10op74_03	2	338160	60	a chord only after	key: C maj	Chord: Fm/Ab / iv6 (-4.51) | Fm7/Ab / iv65 (-4.53) | Ab / #V (-5.04) in key: C min
+ii	beethoven__n10op74_03	3	29040	51	a chord only after	key: C maj	Chord: Ebm/Gb / i6 (-5.65) | Ebm7/Gb / i65 (-5.71) | Gb / #II (-7.06) in key: Eb min
+ii	beethoven__n10op74_03	4	90720	68	a chord only after	key: C maj	Chord: Ab/C / IV6 (-4.79) | AbMaj7/C / IV65 (-4.83) | Cm / vi (-6.07) in key: Eb maj
+ii	beethoven__n10op74_03	5	73200	63	a chord only after	key: C maj	Chord: Cm/Eb / i6 (-4.21) | C/Eb (-3.10) | Adim/Eb / vio64 (-4.36) in key: C min
+ii	beethoven__n10op74_03	6	538320	70	a chord only after	key: C maj	Chord: Gdim/Bb / viio6 (-2.19) | Bb (-3.53) | A/Bb / bII (-3.97) in key: Ab maj
+ii	beethoven__n10op74_03	7	281040	61	a chord only after	key: C maj	Chord: Db/F / I6 (-9.30) | Db/F / #VII6 (-9.27) | Db7/F / #VII65 (-11.15) in key: Db maj
+ii	beethoven__n10op74_04	0	61920	51	a chord only after	key: C maj	Chord: Eb/G / #VII6 (-8.35) | Eb/G / I6 (-8.35) | F/G (-9.43) in key: Eb maj
+ii	beethoven__n10op74_04	1	127680	53	a chord only after	key: C maj	Chord: Db / I (-4.05) | Db / #VII (-3.19) | Eb/Db (-4.20) in key: Db maj
+ii	beethoven__n10op74_04	2	31680	50	a chord only after	key: C maj	Chord: Bb/D / V6 (-4.12) | Bb7/D / V65 (-5.04) | Gm7/D / biv43 (-5.05) in key: Eb maj
+ii	beethoven__n10op74_04	3	171680	70	a chord only after	key: C maj	Chord: Eb / I (-4.74) | Eb / #VII (-4.74) | EbMaj7 / IM7 (-6.14) in key: Eb maj
+ii	beethoven__n10op74_04	4	1920	60	a chord only after	key: C maj	Chord: Fm / ii (-4.59) | Fm (-4.58) | DbMaj7/F / bVII65 (-5.94) in key: Eb maj
+ii	beethoven__n10op74_04	5	150240	65	a chord only after	key: C maj	Chord: Fm/Ab / i6 (-3.94) | Dm7b5/Ab / bviiø43 (-5.65) | DbMaj7/Ab / VI43 (-5.70) in key: F min
+ii	beethoven__n10op74_04	6	67560	53	a chord only after	key: C maj	Chord: Db/Ab / bVII64 (-9.60) | F/Ab (-9.65) | Eb/Ab / #VII (-10.06) in key: Eb maj
+ii	beethoven__n10op74_04	7	131680	37	a chord only after	key: C maj	Chord: Db / I (-4.52) | Db / #VII (-4.51) | Bbm7/Db (-6.25) in key: Db maj
+ii	beethoven__n11op95_01	0	112320	56	a chord only after	key: C maj	Chord: Ab/Bb / V (-8.45) | Db/Bb / #VII (-9.45) | Eb/Bb (-9.45) in key: Db maj
+ii	beethoven__n11op95_01	1	66880	56	a chord only after	key: C maj	Chord: Fm / biv (-1.06) | Fm7 / iii7 (-1.03) | Fm / iii (-1.03) in key: Db maj
+ii	beethoven__n11op95_01	2	68320	56	a chord only after	key: C maj	Chord: Ab7/Gb / V42 (-2.96) | Cdim/Gb / viio64 (-3.90) | Ab/Gb / V (-4.06) in key: Db maj
+ii	beethoven__n11op95_01	3	270120	55	a chord only after	key: C maj	Chord: Fm/G / i (-3.82) | Ab+/G / III+ (-4.23) | AbMaj7#5/G / III+42 (-4.25) in key: F min
+ii	beethoven__n11op95_01	4	275160	55	a chord only after	key: C maj	Chord: Fm/Ab / i6 (-3.62) | F/Ab (-4.73) | Dm7b5/Ab / bviiø43 (-5.38) in key: F min
+ii	beethoven__n11op95_01	5	103440	65	a chord only after	key: C maj	Chord: Db/F / I6 (-3.88) | Db/F / #VII6 (-3.89) | GbMaj7/F / IV42 (-5.59) in key: Db maj
+ii	beethoven__n11op95_01	6	284160	53	a chord only after	key: C maj	Chord: Db/F / VI6 (-2.49) | Db/F / #V6 (-2.42) | F (-3.52) in key: F min
+ii	beethoven__n11op95_01	7	69600	66	a chord only after	key: C maj	Chord: Ebm (-1.45) | Cdim/Eb / viio6 (-0.93) | Ab7/Eb / V43 (-1.03) in key: Db maj
+ii	beethoven__n11op95_02	2	66720	49	chord	Chord: B/C# / VI (-5.57) | B/C# / #V (-5.60) | D#/C# (-6.12) in key: D# min	Chord: B / VI (-5.71) | B / #V (-5.74) | D# (-6.26) in key: D# min
+ii	beethoven__n11op95_03	2	205920	64	chord	Chord: Gm7/F / ii42 (-10.10) | G7/F / bIII42 (-11.20) | Bb7/F (-11.52) in key: F min	Chord: Edim/G / viio6 (-3.80) | Gdim7 / biiio7 (-4.47) | Em7b5/G / viiø65 (-4.74) in key: F min
+ii	beethoven__n11op95_04	0	49320	59	a chord only after	key: C maj	Chord: Ddim7/Ab / biiio43 (-11.64) | Bdim7/Ab / viio42 (-11.64) | Ddim/Ab / biiio64 (-12.16) in key: C min
+ii	beethoven__n11op95_04	1	23760	68	a chord only after	key: C maj	Chord: Fm / iv (-3.96) | C/F (-3.30) | D/F / bIII (-4.12) in key: C min
+ii	beethoven__n11op95_04	2	27120	67	a chord only after	key: C maj	Chord: Edim7/C / viio7 (-7.04) | Gdim7/C / biiio7 (-7.04) | Gdim/C / biiio (-7.57) in key: F min
+ii	beethoven__n11op95_04	3	135960	72	a chord only after	key: C maj	Chord: C / V (-2.59) | Am7/C / biv65 (-3.98) | C7 / V7 (-4.00) in key: F min
+ii	beethoven__n11op95_04	4	54600	71	a chord only after	key: C maj	Chord: G/B / V6 (-4.79) | G7/B / V65 (-4.41) | Bdim / viio (-5.46) in key: C min
+ii	beethoven__n11op95_04	5	54360	87	a chord only after	key: C maj	Chord: Cm / i (-1.89) | C (-2.52) | Am7b5/C / bviiø65 (-2.79) in key: C min
+ii	beethoven__n11op95_04	6	45240	57	a chord only after	key: C maj	Chord: F#dim/A / viio6 (-10.28) | Adim7 / biiio7 (-11.59) | A / bIII (-11.88) in key: G min
+ii	beethoven__n11op95_04	7	144720	68	a chord only after	key: C maj	Chord: Fm / i (-2.00) | Dm7b5/F / bviiø65 (-2.85) | F (-2.88) in key: F min
+ii	beethoven__n12op127_01	7	298560	72	key	Chord: Adim7 / bvo7 (-7.37) | F#dim7/A / biiio65 (-7.54) | F#dim/A / biiio6 (-7.88) in key: Eb maj	Chord: Adim7 / bviio7 (-6.95) | F#dim7/A / bvo65 (-7.01) | F#dim/A / bvo6 (-7.46) in key: C min
+ii	beethoven__n12op127_02	0	60000	68	a chord only after	key: C maj	Chord: Ab/C / I6 (-2.52) | AbMaj7/C / I65 (-2.51) | Ab/C / #VII6 (-2.51) in key: Ab maj
+ii	beethoven__n12op127_02	1	135900	56	a chord only after	key: C maj	Chord: Ab/Eb / I64 (-3.96) | Ab/Eb / #VII64 (-3.99) | AbMaj7/Eb / I43 (-5.34) in key: Ab maj
+ii	beethoven__n12op127_02	2	221040	63	a chord only after	key: C maj	Chord: Cm/Eb / ii6 (-2.98) | Cm/Eb / biii6 (-2.98) | Cm7/Eb / ii65 (-2.99) in key: Bb min
+ii	beethoven__n12op127_02	3	126480	75	a chord only after	key: C maj	Chord: Eb7 / V7 (-5.41) | Eb / V (-6.46) | Ebm7 / v7 (-7.21) in key: Ab maj
+ii	beethoven__n12op127_02	4	133680	65	a chord only after	key: C maj	Chord: Db/Ab / IV64 (-5.11) | Bbm7/Ab / ii42 (-5.07) | Bbm/Ab (-5.89) in key: Ab maj
+ii	beethoven__n12op127_02	5	196560	75	a chord only after	key: C maj	Chord: Cm/Eb / biv6 (-8.88) | Cm/Eb / iii6 (-8.75) | Am7b5/Eb / biiø43 (-10.48) in key: Ab maj
+ii	beethoven__n12op127_02	6	81840	75	a chord only after	key: C maj	Chord: F/A (-2.96) | F7/A / VI65 (-2.92) | F7/A (-2.92) in key: Ab maj
+ii	beethoven__n12op127_02	7	124740	67	a chord only after	key: C maj	Chord: Ab/Bb / #VII (-4.89) | AbMaj7/Bb / IM7 (-4.79) | Ab/Bb / I (-4.84) in key: Ab maj
+ii	beethoven__n12op127_03	0	298560	54	chord	Chord: Gb/Bb / III6 (-9.15) | Gb/Bb / #II6 (-9.14) | Gb7/Bb / #II65 (-11.00) in key: Eb min	Chord: Gb / III (-5.37) | Gb / #II (-5.37) | GbMaj7 / IIIM7 (-7.20) in key: Eb min
+ii	beethoven__n12op127_04	0	244320	76	a chord only after	key: C maj	Chord: Edim/G / bivo6 (-2.35) | C7/G / #VII43 (-2.43) | C/G / I64 (-2.43) in key: C maj
+ii	beethoven__n12op127_04	1	362160	78	a chord only after	key: C maj	Chord: Adim7/F / bvo7 (-6.78) | F#dim7/F / biiio7 (-6.84) | F7 (-7.02) in key: Eb maj
+ii	beethoven__n12op127_04	2	519520	51	a chord only after	key: C maj	Chord: Eb / I (-2.79) | Eb / #VII (-2.78) | Cm7/Eb (-4.63) in key: Eb maj
+ii	beethoven__n12op127_04	3	504880	78	a chord only after	key: C maj	Chord: F#m/A / i6 (-1.42) | F#m7/A / i65 (-1.23) | F#/A (-1.46) in key: F# min
+ii	beethoven__n12op127_04	4	529320	87	a chord only after	key: C maj	Chord: Ddim/F / viio6 (-8.58) | Bb7/F / V43 (-8.57) | Eb/F / #VII (-8.83) in key: Eb maj
+ii	beethoven__n12op127_04	5	175200	78	a chord only after	key: C maj	Chord: Eb / #VII (-6.90) | GMaj7#5/Eb / III+43 (-6.17) | EbMaj7 / IM7 (-6.32) in key: Eb maj
+ii	beethoven__n12op127_04	6	539200	56	a chord only after	key: C maj	Chord: Gm/Bb / biv6 (-7.72) | Eb/Bb / #VII64 (-7.64) | F/Bb (-7.64) in key: Eb maj
+ii	beethoven__n12op127_04	7	533400	65	a chord only after	key: C maj	Chord: Eb/F / #VII (-2.28) | Eb/F / I (-2.23) | Gm7/F / iii42 (-2.80) in key: Eb maj
+ii	beethoven__n13op130_05	0	78240	55	a chord only after	key: C maj	Chord: C/E (-3.01) | C/E / VI6 (-2.97) | C7/E / VI65 (-2.98) in key: Eb maj
+ii	beethoven__n13op130_05	1	0	55	a chord only after	key: C maj	Chord: Eb / I (-1.67) | Eb / #VII (-1.72) | Cm7/Eb (-2.52) in key: Eb maj
+ii	beethoven__n13op130_05	2	86640	55	a chord only after	key: C maj	Chord: Eb/G / I6 (-2.49) | Eb/G / #VII6 (-2.46) | Eb7/G / #VII65 (-3.41) in key: Eb maj
+ii	beethoven__n13op130_05	3	53760	55	a chord only after	key: C maj	Chord: Eb/Bb / #VII64 (-2.95) | Eb/Bb / I64 (-2.89) | Cm7/Bb (-3.75) in key: Eb maj
+ii	beethoven__n13op130_05	4	55680	58	a chord only after	key: C maj	Chord: Bb/D / V6 (-2.20) | Bb7/D / V65 (-1.85) | Ddim / viio (-2.62) in key: Eb maj
+ii	beethoven__n13op130_05	5	2400	70	a chord only after	key: C maj	Chord: Eb/G / I6 (-2.85) | Eb/G / #VII6 (-2.83) | Eb7/G / #VII65 (-4.23) in key: Eb maj
+ii	beethoven__n13op130_05	6	61120	59	a chord only after	key: C maj	Chord: C#m/E / i6 (-6.74) | D/E / bII (-6.45) | E / III (-6.63) in key: C# min
+ii	beethoven__n13op130_05	7	92640	63	a chord only after	key: C maj	Chord: Eb / I (-5.36) | Eb / #VII (-5.36) | Fm7b5/Eb / iiø42 (-6.73) in key: Eb maj
+ii	beethoven__n13op130_06	0	274560	56	a chord only after	key: C maj	Chord: Fm/C / ii64 (-6.21) | Fm/C (-6.22) | Dm7b5/C / biø42 (-7.50) in key: Eb maj
+ii	beethoven__n13op130_06	2	191880	62	a chord only after	key: C maj	Chord: Bb / #VII (-5.51) | Bb / I (-5.52) | BbMaj7 / IM7 (-5.57) in key: Bb maj
+ii	beethoven__n13op130_06	3	79080	61	a chord only after	key: C maj	Chord: Gdim/Db / vio64 (-7.77) | Gdim/Db / bviio64 (-7.76) | Eb7/Db / IV42 (-9.37) in key: Bb min
+ii	beethoven__n13op130_06	4	354000	77	a chord only after	key: C maj	Chord: Dbdim7 / biiio7 (-7.46) | Dbdim / biiio (-7.56) | Edim7/Db / bvo42 (-7.59) in key: Bb maj
+ii	beethoven__n13op130_06	5	277920	63	a chord only after	key: C maj	Chord: Eb/G / I6 (-4.89) | Eb/G / #VII6 (-4.88) | Eb7/G / #VII65 (-6.28) in key: Eb maj
+ii	beethoven__n13op130_06	6	288360	84	a chord only after	key: C maj	Chord: Bb / I (-8.01) | BbMaj7 / IM7 (-7.98) | Bb / #VII (-8.01) in key: Bb maj
+ii	beethoven__n13op130_06	7	265680	67	a chord only after	key: C maj	Chord: Bb/D / V6 (-6.25) | Bb7/D / V65 (-5.77) | Gm7/D / biv43 (-6.30) in key: Eb maj
+ii	beethoven__n14op131_01	6	132480	86	key	Chord: C#/F / bIV6 (-4.44) | C#7/F / III65 (-4.34) | C#7/F / bIV65 (-4.35) in key: A maj	Chord: C#/F / V6 (-3.87) | C#7/F / V65 (-3.78) | Fdim7 / viio7 (-4.17) in key: F# min
+ii	beethoven__n14op131_02	3	232800	61	chord	Chord: D/E / I (-3.67) | DMaj7/E / IM7 (-3.65) | D/E / #VII (-3.66) in key: D maj	Chord: D / #VII (-3.17) | DMaj7 / IM7 (-3.16) | D / I (-3.17) in key: D maj
+ii	beethoven__n14op131_02	5	162000	67	chord	Chord: Em/G / i6 (-1.92) | E/G (-2.05) | F#/G / bIII (-2.07) in key: E min	Chord: Em/A / i (-6.62) | G+/A / III+ (-6.66) | B7/A / V42 (-8.34) in key: E min
+ii	beethoven__n14op131_05	1	62400	83	chord	Chord: G#dim / bivo (-4.24) | G#m / iii (-4.27) | E/G# / #VII6 (-4.31) in key: E maj	Chord: G#dim/B / bivo6 (-4.01) | G#m/B / iii6 (-4.04) | E/B / #VII64 (-4.08) in key: E maj
+ii	beethoven__n14op131_05	7	393600	56	chord	Chord: G#m/D# / biv64 (-3.97) | G#m/D# / iii64 (-3.95) | Fm7b5/D# / biiø42 (-4.76) in key: E maj	Chord: G#m/B / biv6 (-4.94) | G#m/B / iii6 (-4.88) | Fm7b5/B / biiø43 (-6.12) in key: E maj
+ii	beethoven__n14op131_06	2	35520	73	chord	Chord: Gdim/D# / bvio (-3.03) | D#7 / bIV7 (-2.42) | D#7 / III7 (-2.42) in key: B maj	Chord: D#7 / bIV7 (-2.42) | D#7 / III7 (-2.42) | D# / bIV (-2.76) in key: B maj
+ii	beethoven__n15op132_01	0	469680	57	a chord only after	key: C maj	Chord: Dm/A / i64 (-4.44) | Bm7b5/A / bviiø42 (-6.22) | Bm7b5/A / viø42 (-6.29) in key: D min
+ii	beethoven__n15op132_01	1	426000	52	a chord only after	key: C maj	Chord: Am/F / i (-6.19) | FMaj7 / VIM7 (-5.63) | F / VI (-6.92) in key: A min
+ii	beethoven__n15op132_01	2	190560	45	a chord only after	key: C maj	Chord: Am/B / vi (-4.14) | C/B / #VII (-5.22) | CMaj7/B / I42 (-5.31) in key: C maj
+ii	beethoven__n15op132_01	3	94400	48	a chord only after	key: C maj	Chord: Dm/C (-3.10) | Dm7/C / ii42 (-2.57) | Dm/C / ii (-3.11) in key: C maj
+ii	beethoven__n15op132_01	4	189000	50	a chord only after	key: C maj	Chord: C/G / I64 (-3.69) | CMaj7/G / I43 (-3.30) | C/G / #VII64 (-3.73) in key: C maj
+ii	beethoven__n15op132_01	5	102400	55	a chord only after	key: C maj	Chord: Gm/Bb / ii6 (-2.37) | Gm7/Bb / ii65 (-2.10) | Gm/Bb (-2.40) in key: F maj
+ii	beethoven__n15op132_01	6	20160	84	a chord only after	key: C maj	Chord: Am/E / i64 (-2.22) | A/E (-3.26) | Bb/E / bII (-3.65) in key: A min
+ii	beethoven__n15op132_01	7	100160	65	a chord only after	key: C maj	Chord: Cm/F (-2.37) | Am7b5/F / bviø7 (-2.30) | F7 / #II7 (-2.54) in key: D min
+ii	beethoven__n16op135_02	0	238800	64	a chord only after	key: C maj	Chord: F#m/A / vi6 (-4.97) | F#m7/A (-4.99) | F#m7/A / vi65 (-5.01) in key: A maj
+ii	beethoven__n16op135_02	1	117120	60	a chord only after	key: C maj	Chord: C7 / #VII7 (-9.70) | Am7/C (-10.98) | Am7/C / vi65 (-11.27) in key: C maj
+ii	beethoven__n16op135_02	2	131040	80	a chord only after	key: C maj	Chord: Am/E / i64 (-3.50) | CMaj7#5/E / III+65 (-3.20) | C+/E / III+6 (-3.50) in key: A min
+ii	beethoven__n16op135_02	3	57120	57	a chord only after	key: C maj	Chord: F7/A / #VII65 (-3.02) | Adim / bivo (-3.70) | F/A / #VII6 (-3.74) in key: F maj
+ii	beethoven__n16op135_02	4	172320	52	a chord only after	key: C maj	Chord: E / I (-6.51) | EMaj7 / IM7 (-6.48) | E / #VII (-6.50) in key: E maj
+ii	beethoven__n16op135_02	5	276000	54	a chord only after	key: C maj	Chord: F#m7/G / ii7 (-9.55) | F#m7b5/G / biiiø7 (-9.57) | F#m7b5/G / iiø7 (-9.57) in key: E min
+ii	beethoven__n16op135_02	6	97680	40	a chord only after	key: C maj	Chord: F / #VII (-6.40) | F / I (-6.40) | FMaj7 / IM7 (-6.41) in key: F maj
+ii	beethoven__n16op135_02	7	237120	71	a chord only after	key: C maj	Chord: F#m / vi (-8.76) | DMaj7/F# / IV65 (-8.41) | Bm7/F# / ii43 (-8.54) in key: A maj
+ii	beethoven__n16op135_03	6	66600	65	chord	Chord: F/A / V6 (-6.17) | F7/A / V65 (-5.69) | DbMaj7#5/A / III+43 (-6.16) in key: Bb min	Chord: F / V (-5.15) | C/F / bIII (-6.53) | Bb/F (-6.80) in key: Bb min
+ii	beethoven__n16op135_04	0	157440	52	a chord only after	key: C maj	Chord: E7 / V7 (-6.36) | E / V (-7.30) | G#dim/E / viio (-7.39) in key: A maj
+ii	beethoven__n16op135_04	1	528000	65	a chord only after	key: C maj	Chord: F / I (-13.28) | F / #VII (-13.28) | Dm7/F (-15.13) in key: F maj
+ii	beethoven__n16op135_04	2	516480	76	a chord only after	key: C maj	Chord: C / I (-1.52) | C / #VII (-1.52) | Am7/C (-1.95) in key: C maj
+ii	beethoven__n16op135_04	3	114720	73	a chord only after	key: C maj	Chord: A/E / IV64 (-6.27) | F#m7/E / ii42 (-6.25) | F#m/E / ii (-6.82) in key: E maj
+ii	beethoven__n16op135_04	4	172320	61	a chord only after	key: C maj	Chord: A / I (-5.09) | F#m7/A (-4.61) | F#m7/A / vi65 (-4.63) in key: A maj
+ii	beethoven__n16op135_04	5	503040	52	a chord only after	key: C maj	Chord: Dbdim7 / viio7 (-5.68) | Edim7/Db / biiio42 (-5.78) | Edim/Db / biiio (-6.41) in key: D min
+ii	beethoven__n16op135_04	6	546720	86	a chord only after	key: C maj	Chord: F/C / I64 (-7.38) | Dm7/C / vi42 (-7.24) | Dm7/C (-7.32) in key: F maj
+ii	beethoven__n16op135_04	7	549600	81	a chord only after	key: C maj	Chord: F/C / I64 (-8.94) | F/C / #VII64 (-9.10) | Dm7/C / vi42 (-10.53) in key: F maj
+ii	cpe_bach__wq112n15	5	21480	72	chord and key	Chord: F/B / IV (-6.80) | Dm7/B / ii7 (-8.42) | F7/B / IV7 (-8.56) in key: C maj	Chord: CMaj7/B / I42 (-3.77) | C/B (-3.20) | D/B / bIII (-3.67) in key: C min
+ii	cpe_bach__wq117n11	6	6480	55	chord and key	Chord: G7/D / #VII43 (-3.90) | Bdim/D / bivo6 (-3.96) | G/D / I64 (-4.67) in key: G maj	Chord: G/B / V6 (-4.87) | G7/B / V65 (-4.44) | Bdim / viio (-5.07) in key: C maj
+ii	cpe_bach__wq117n13	6	50640	67	key	Chord: Cm / i (-5.41) | C (-5.93) | D/C / bIII (-6.42) in key: C min	Chord: Cm / vi (-4.48) | Eb/C / #VII (-4.82) | F/C (-4.82) in key: Eb maj
+ii	cpe_bach__wq119n07	1	195600	63	key	Chord: Cdim/Gb / vio64 (-3.10) | Fb/Gb / bII (-4.00) | Eb/Gb / #VII (-4.02) in key: Eb maj	Chord: Cdim/Gb / viio64 (-2.69) | Db/Gb / #VII (-3.01) | Eb/Gb (-3.04) in key: Db maj
+ii	cpe_bach__wq50n01b	2	29280	56	chord	Chord: Fm/Ab / i6 (-1.19) | Dm7b5/Ab / viø43 (-1.64) | Fm7/Ab / i65 (-1.65) in key: F min	Chord: Fm/Bb / i (-3.70) | Ab+/Bb / III+ (-3.81) | C7/Bb / V42 (-4.30) in key: F min
+ii	cpe_bach__wq50n01c	0	116880	48	chord	Chord: F / I (-1.84) | F / #VII (-1.88) | Dm7/F (-3.67) in key: F maj	Chord: F/C / I64 (-1.91) | F/C / #VII64 (-1.98) | Dm7/C / vi42 (-3.72) in key: F maj
+ii	cpe_bach__wq50n02c	4	121440	52	key	Chord: Em (-5.11) | D/E / #VII (-4.25) | E (-4.25) in key: D maj	Chord: Em / i (-4.97) | E (-4.13) | F#/E / bIII (-4.13) in key: E min
+ii	cpe_bach__wq50n02c	6	44160	38	chord	Chord: D/C / V (-3.71) | D7/C / V42 (-3.07) | Dm7/C / v42 (-3.12) in key: G maj	Chord: G/D / I64 (-2.36) | G/D / #VII64 (-2.43) | Em7/D / vi42 (-4.16) in key: G maj
+ii	cpe_bach__wq50n03a	0	51600	47	a chord only after	key: C maj	Chord: E/G# / V6 (-2.66) | C#m7/G# / biv43 (-4.31) | E7/G# / V65 (-4.42) in key: A min
+ii	cpe_bach__wq50n03a	1	80160	67	a chord only after	key: C maj	Chord: D/F# / V6 (-5.16) | G/F# / #VII (-5.62) | A/F# (-5.82) in key: G maj
+ii	cpe_bach__wq50n03a	2	127680	66	a chord only after	key: C maj	Chord: E/B (-4.89) | Em/B / i64 (-4.83) | E/B / I64 (-4.84) in key: E min
+ii	cpe_bach__wq50n03a	3	204240	71	a chord only after	key: C maj	Chord: Em/G / i6 (-3.72) | GMaj7 / IIIM7 (-5.49) | C#m7b5/G / viø43 (-5.51) in key: E min
+ii	cpe_bach__wq50n03a	4	27600	74	a chord only after	key: C maj	Chord: C / I (-1.83) | C / #VII (-1.82) | Db/C / bII (-1.96) in key: C maj
+ii	cpe_bach__wq50n03a	5	219600	52	a chord only after	key: C maj	Chord: Bm/E / vi (-2.09) | E7 (-1.87) | Em7 / ii7 (-1.88) in key: D maj
+ii	cpe_bach__wq50n03a	6	105840	74	a chord only after	key: C maj	Chord: G#dim/D / bvio64 (-2.85) | D (-3.46) | Bdim7/D / viio65 (-3.85) in key: C maj
+ii	cpe_bach__wq50n03a	7	190080	55	a chord only after	key: C maj	Chord: G/B / V6 (-2.69) | Em7/B / iii43 (-4.38) | Em7/B / biv43 (-4.39) in key: C maj
+ii	cpe_bach__wq50n03c	5	33120	79	chord	Chord: G7/B / V65 (-4.07) | Bdim / viio (-4.40) | G/B / V6 (-5.15) in key: C maj	Chord: G/D / V64 (-4.19) | G7/D / V43 (-4.09) | Bdim/D / viio6 (-4.27) in key: C maj
+ii	cpe_bach__wq50n05c	5	240000	82	chord	Chord: Bb / V (-3.26) | Gm7/Bb / iii65 (-5.04) | Bb7 / V7 (-5.07) in key: Eb maj	Chord: Bb/D / V6 (-2.72) | Gm7/D / iii43 (-4.05) | Bb7/D / V65 (-4.06) in key: Eb maj
+ii	cpe_bach__wq50n05c	7	311520	41	chord	Chord: F7/A / V65 (-4.06) | Bb/A / #VII (-4.73) | C/A (-4.73) in key: Bb maj	Chord: Dm7/F / iii65 (-5.93) | C/F (-5.56) | Dm7/F / biv65 (-5.96) in key: Bb maj
+ii	cpe_bach__wq50n06	1	154080	63	chord	Chord: Ab/C / IV6 (-2.23) | Eb/C / #VII (-3.37) | Fb/C / bII (-3.37) in key: Eb maj	Chord: Bb / V (-2.39) | Eb/Bb / #VII64 (-3.04) | F/Bb (-3.04) in key: Eb maj
+ii	cpe_bach__wq50n06	3	130560	43	key	Chord: C/G / V64 (-4.04) | Am7/G / iii42 (-5.65) | Am7/G / biv42 (-5.75) in key: F maj	Chord: C/G / I64 (-3.59) | C/G / #VII64 (-3.68) | Am7/G (-5.29) in key: C maj
+ii	cpe_bach__wq55n02b	5	90720	56	chord	Chord: Fm/Db / i (-2.83) | DbMaj7 / VIM7 (-2.94) | Ab+/Db / III+ (-3.36) in key: F min	Chord: Fm/C / i64 (-2.29) | Ab+/C / III+6 (-3.26) | AbMaj7#5/C / III+65 (-3.31) in key: F min
+ii	cpe_bach__wq55n02c	1	128520	67	chord and key	Chord: C7/G / V43 (-8.00) | Edim/G / viio6 (-8.47) | C/G / V64 (-8.80) in key: F maj	Chord: C/E / I6 (-6.01) | C7/E / #VII65 (-5.79) | C/E / #VII6 (-6.04) in key: C maj
+ii	cpe_bach__wq55n03a	0	32400	76	a chord only after	key: C maj	Chord: Bbdim/C# / viio6 (-2.66) | F#7/C# / V43 (-2.71) | DMaj7#5/C# / III+42 (-3.02) in key: B min
+ii	cpe_bach__wq55n03a	1	22880	84	a chord only after	key: C maj	Chord: Bdim/C / viio (-3.65) | C / #VII (-2.38) | D/C (-2.53) in key: C maj
+ii	cpe_bach__wq55n03a	2	8880	52	a chord only after	key: C maj	Chord: Em / i (-2.51) | E (-3.43) | C#m7b5/E / bviiø65 (-4.20) in key: E min
+ii	cpe_bach__wq55n03a	3	36960	50	a chord only after	key: C maj	Chord: Bm/C# / vi (-6.16) | D/C# / #VII (-5.13) | E/C# (-5.13) in key: D maj
+ii	cpe_bach__wq55n03a	4	20880	71	a chord only after	key: C maj	Chord: Em / i (-5.33) | E (-6.56) | F#/E / bIII (-6.83) in key: E min
+ii	cpe_bach__wq55n03a	5	33680	59	a chord only after	key: C maj	Chord: Em/B (-4.69) | Em/B / ii64 (-4.73) | E/B (-5.39) in key: D maj
+ii	cpe_bach__wq55n03a	7	13680	69	a chord only after	key: C maj	Chord: F#m/F / i (-4.85) | Bm7/F / iv7 (-4.50) | DMaj7/F / VIM7 (-4.60) in key: F# min
+ii	cpe_bach__wq55n03b	4	6720	62	chord	Chord: Gm/Ab / biv (-2.31) | Gm/Ab / iii (-2.30) | Eb/Ab / #VII (-3.74) in key: Eb maj	Chord: Gm/Bb / biv6 (-2.25) | Gm/Bb / iii6 (-2.23) | Eb/Bb / #VII64 (-3.63) in key: Eb maj
+ii	cpe_bach__wq55n03c	0	18840	61	a chord only after	key: C maj	Chord: D/C# / I (-2.89) | Bm7/C# (-2.82) | DMaj7/C# / I42 (-2.84) in key: D maj
+ii	cpe_bach__wq55n03c	1	50280	78	a chord only after	key: C maj	Chord: Em (-1.77) | Em / ii (-1.74) | D#/E / bII (-2.19) in key: D maj
+ii	cpe_bach__wq55n03c	2	41160	79	a chord only after	key: C maj	Chord: Em/A / i (-2.91) | E/A (-3.22) | F#/A / bIII (-3.60) in key: E min
+ii	cpe_bach__wq55n03c	3	36120	76	a chord only after	key: C maj	Chord: C/G / IV64 (-3.35) | Ab/G / bII (-4.22) | G / #VII (-4.73) in key: G maj
+ii	cpe_bach__wq55n03c	4	1560	71	a chord only after	key: C maj	Chord: E/G# / I6 (-1.88) | E/G# / #VII6 (-1.94) | C#m7/G# / vi43 (-3.17) in key: E maj
+ii	cpe_bach__wq55n03c	5	56400	81	a chord only after	key: C maj	Chord: Em/B / iv64 (-4.87) | C/B / bII (-5.03) | B (-5.06) in key: B min
+ii	cpe_bach__wq55n03c	6	37080	75	a chord only after	key: C maj	Chord: Ebdim / viio (-1.74) | B7/D# / V65 (-1.78) | B/D# / V6 (-2.21) in key: E min
+ii	cpe_bach__wq55n03c	7	2760	73	a chord only after	key: C maj	Chord: Bm/F# / vi64 (-2.69) | GMaj7/F# / IV42 (-4.40) | G#m7b5/F# / bvø42 (-4.51) in key: D maj
+ii	cpe_bach__wq55n04a	4	237960	51	chord	Chord: B7/D# / V65 (-9.16) | B/D# / V6 (-9.99) | D#dim / viio (-10.49) in key: E maj	Chord: B/D# / V6 (-6.85) | B7/D# / V65 (-6.45) | D#dim / viio (-6.98) in key: E maj
+ii	cpe_bach__wq55n04c	0	85440	64	a chord only after	key: C maj	Chord: B/E / V (-3.47) | E / #VII (-3.36) | EMaj7 / IM7 (-4.01) in key: E maj
+ii	cpe_bach__wq55n04c	1	49760	66	a chord only after	key: C maj	Chord: D#dim / viio (-2.07) | B7/D# / V65 (-2.99) | D#m7b5 / biø7 (-2.99) in key: E maj
+ii	cpe_bach__wq55n04c	2	54000	71	a chord only after	key: C maj	Chord: C# / V (-2.63) | A+/C# / III+6 (-2.56) | C#7 / V7 (-2.57) in key: F# min
+ii	cpe_bach__wq55n04c	3	43200	40	a chord only after	key: C maj	Chord: E / I (-2.10) | E / #VII (-2.13) | C#m7/E (-3.92) in key: E maj
+ii	cpe_bach__wq55n04c	4	68040	62	a chord only after	key: C maj	Chord: A/D / I (-2.97) | A/D / #VII (-2.97) | DMaj7 / IVM7 (-3.36) in key: A maj
+ii	cpe_bach__wq55n04c	5	72780	79	a chord only after	key: C maj	Chord: A7/G / V42 (-2.47) | D#/G / bII6 (-2.21) | D/G / #VII (-3.16) in key: D maj
+ii	cpe_bach__wq55n04c	6	31440	80	a chord only after	key: C maj	Chord: F#m/A / i6 (-2.18) | F#/A (-2.85) | G/A / bII (-3.11) in key: F# min
+ii	cpe_bach__wq55n04c	7	66960	78	a chord only after	key: C maj	Chord: B7 (-3.05) | Ebdim/B / bvo (-3.37) | B (-3.46) in key: A maj
+ii	cpe_bach__wq55n05c	3	31200	51	chord	Chord: F7/Eb / #VII42 (-2.88) | G/Eb (-1.94) | F/Eb / #VII (-2.37) in key: F maj	Chord: F7 / #VII7 (-3.60) | F / #VII (-3.82) | G/F (-4.19) in key: F maj
+ii	cpe_bach__wq55n06c	5	114840	66	key	Chord: F#m/A / ii6 (-2.83) | F#m/A / biii6 (-2.83) | Ebm7b5/A / viiø43 (-2.87) in key: E min	Chord: F#m/A / iii6 (-2.72) | F#m/A / biv6 (-2.76) | Ebdim/A / biio64 (-2.78) in key: D maj
+ii	cpe_bach__wq56n03	1	215920	69	chord	Chord: D / I (-2.91) | D / #VII (-2.94) | E/D (-4.07) in key: D maj	Chord: D/A / I64 (-3.38) | D/A / #VII64 (-3.45) | E/A (-5.03) in key: D maj
+ii	cpe_bach__wq56n03	5	118240	71	chord	Chord: Bm/F# / vi64 (-2.08) | D/F# / #VII6 (-3.71) | G#m7b5/F# / bvø42 (-3.76) in key: D maj	Chord: Bm / vi (-2.10) | D/B / #VII (-3.79) | GMaj7/B / IV65 (-3.87) in key: D maj
+ii	cpe_bach__wq56n04b	3	49440	84	chord	Chord: C/D / I (-2.29) | C/D / #VII (-2.32) | Db/D / bII (-4.06) in key: C maj	Chord: C / I (-4.11) | C7 / #VII7 (-4.05) | C / #VII (-4.14) in key: C maj
+ii	cpe_bach__wq56n06b	0	14280	79	chord	Chord: G / V (-3.79) | D/G / bIII (-3.63) | Gm / bvi (-3.78) in key: C min	Chord: Cm / i (-5.17) | C (-4.91) | D/C / bIII (-4.91) in key: C min
+ii	cpe_bach__wq56n06b	1	14880	49	chord	Chord: G / bIII (-2.84) | F/G (-4.27) | Gb/G / bII (-4.27) in key: F min	Chord: G/Db / bIII (-2.70) | F/Db (-4.13) | Gb/Db / bII64 (-4.13) in key: F min
+ii	cpe_bach__wq56n06b	3	13320	79	chord	Chord: G / IV (-5.48) | D#/G / bII6 (-3.87) | Em7/G / ii65 (-4.83) in key: D maj	Chord: G/D / IV64 (-5.48) | D#/D / bII (-3.87) | D / #VII (-5.30) in key: D maj
+ii	cpe_bach__wq57n02b	3	17865	77	key	Chord: Bb / VI (-2.55) | Bb / #V (-2.51) | D/Bb (-2.65) in key: D min	Chord: Bb / IV (-2.48) | Gb/Bb / bII6 (-2.94) | G/Bb (-3.41) in key: F maj
+ii	cpe_bach__wq57n02b	4	17880	76	chord and key	Chord: E / bIII (-3.64) | Eb/E / bII (-4.34) | D/E (-4.37) in key: D min	Chord: C7/E / V65 (-4.25) | Gb/E / bII (-3.88) | F/E / #VII (-4.89) in key: F maj
+ii	cpe_bach__wq57n02c	0	92560	76	a chord only after	key: C maj	Chord: Am / vi (-2.29) | C/A / #VII (-3.77) | FMaj7/A / IV65 (-4.06) in key: C maj
+ii	cpe_bach__wq57n02c	1	42360	76	a chord only after	key: C maj	Chord: Db/E / bII (-2.45) | C/E / #VII6 (-3.42) | D/E (-3.42) in key: C maj
+ii	cpe_bach__wq57n02c	2	44240	59	a chord only after	key: C maj	Chord: Bdim/D / viio6 (-4.27) | D (-2.46) | Db/D / bII (-3.73) in key: C maj
+ii	cpe_bach__wq57n02c	3	42400	77	a chord only after	key: C maj	Chord: Db/E / bII (-2.45) | C/E / #VII6 (-3.42) | D/E (-3.42) in key: C maj
+ii	cpe_bach__wq57n02c	4	22320	83	a chord only after	key: C maj	Chord: E/B / V64 (-3.04) | CMaj7#5/B / III+42 (-2.83) | C+/B / III+ (-3.23) in key: A min
+ii	cpe_bach__wq57n02c	5	69600	83	a chord only after	key: C maj	Chord: Abm/Eb / vi64 (-3.64) | C/Eb (-5.28) | D/Eb / bIII (-5.28) in key: C min
+ii	cpe_bach__wq57n02c	6	78720	59	a chord only after	key: C maj	Chord: Am/E / vi64 (-2.75) | C/E / #VII6 (-3.95) | D/E (-4.21) in key: C maj
+ii	cpe_bach__wq57n02c	7	50000	67	a chord only after	key: C maj	Chord: C / I (-4.39) | CMaj7 / IM7 (-3.85) | Am7/C (-4.33) in key: C maj
+ii	cpe_bach__wq57n03	0	7920	43	a chord only after	key: C maj	Chord: G / I (-4.27) | G / #VII (-4.27) | Em7/G (-6.02) in key: G maj
+ii	cpe_bach__wq57n03	1	123120	66	a chord only after	key: C maj	Chord: Ebdim/A / bvio64 (-4.28) | A (-5.04) | G/A / #VII (-5.52) in key: G maj
+ii	cpe_bach__wq57n03	2	75960	57	a chord only after	key: C maj	Chord: E (-3.36) | E / VI (-3.36) | Ab/E / bII (-4.61) in key: G maj
+ii	cpe_bach__wq57n03	3	115680	74	a chord only after	key: C maj	Chord: Dm/C / vi (-2.09) | D7/C / VI42 (-1.67) | D7/C (-1.67) in key: F maj
+ii	cpe_bach__wq57n03	5	26820	62	a chord only after	key: C maj	Chord: G/D / IV64 (-3.53) | D#/D / bII (-3.65) | A7/D / V7 (-4.37) in key: D maj
+ii	cpe_bach__wq57n03	6	63360	76	a chord only after	key: C maj	Chord: A / V (-1.33) | F#m7/A / biv65 (-1.80) | A7 / V7 (-1.81) in key: D min
+ii	cpe_bach__wq57n03	7	111240	55	a chord only after	key: C maj	Chord: C/G / IV64 (-2.05) | G / #VII (-3.15) | Ab/G / bII (-3.53) in key: G maj
+ii	cpe_bach__wq57n04c	2	47280	73	chord	Chord: Gm/Db / iv (-2.15) | D/Db (-2.48) | Eb/Db / bII (-2.51) in key: D min	Chord: Gm/F / iv (-3.22) | Gm7/F / iv42 (-2.70) | Bbm/F / vi64 (-2.90) in key: D min
+ii	cpe_bach__wq57n05	6	100320	62	chord	Chord: Dm/A / i64 (-1.96) | D/A (-3.68) | Bm7b5/A / bviiø42 (-3.74) in key: D min	Chord: Dm/F / i6 (-1.96) | D/F (-3.68) | Bm7b5/F / bviiø43 (-3.74) in key: D min
+ii	bach_suites__BWV806_08_Bouree_I	3	86880	69	chord	Chord: AMaj7/G# / I42 (-2.38) | A/G# / #VII (-1.78) | Am/G# / i (-2.62) in key: A maj	Chord: E/A / V (-5.46) | A / #VII (-4.81) | F#m7/A (-5.61) in key: A maj
+ii	bach_suites__BWV806_09_Bouree_II	6	44400	65	chord	Chord: C/G / I64 (-4.82) | C/G / #VII64 (-4.86) | FMaj7/G / IVM7 (-6.26) in key: C maj	Chord: C/A / I (-4.99) | Am7 (-4.93) | Am7 / vi7 (-4.95) in key: C maj
+ii	bach_suites__BWV807_06_Bourree_II	1	5280	56	chord	Chord: C#m/G# / biv64 (-4.98) | E7/G# / V65 (-4.77) | E/G# / V6 (-4.86) in key: A maj	Chord: E/G# / V6 (-4.86) | E7/G# / V65 (-4.77) | C#m7/G# / iii43 (-4.92) in key: A maj
+ii	bach_suites__BWV807_07_Gigue	0	80880	63	a chord only after	key: C maj	Chord: Ebdim / viio (-4.37) | F#/D# / bIII (-5.41) | F#dim7/D# / biiio42 (-5.71) in key: E min
+ii	bach_suites__BWV807_07_Gigue	1	18960	64	a chord only after	key: C maj	Chord: C / I (-3.28) | C / #VII (-3.27) | Em7/C / biv7 (-4.27) in key: C maj
+ii	bach_suites__BWV807_07_Gigue	2	108960	48	a chord only after	key: C maj	Chord: C/G / I64 (-2.83) | C/G / #VII64 (-2.86) | Db/G / bII (-4.47) in key: C maj
+ii	bach_suites__BWV807_07_Gigue	3	109920	65	a chord only after	key: C maj	Chord: F/A / I6 (-4.23) | F/A / #VII6 (-4.25) | F7/A / #VII65 (-6.08) in key: F maj
+ii	bach_suites__BWV807_07_Gigue	4	33360	67	a chord only after	key: C maj	Chord: Edim / bivo (-4.55) | C/E / #VII6 (-4.33) | D/E (-4.33) in key: C maj
+ii	bach_suites__BWV807_07_Gigue	5	54240	62	a chord only after	key: C maj	Chord: Dm/E (-2.92) | D/E (-2.17) | Db/E / bII (-2.29) in key: C maj
+ii	bach_suites__BWV807_07_Gigue	6	99600	72	a chord only after	key: C maj	Chord: Am / i (-3.02) | A (-4.17) | F#m7b5/A / bviiø65 (-4.35) in key: A min
+ii	bach_suites__BWV807_07_Gigue	7	7200	57	a chord only after	key: C maj	Chord: G / V (-4.83) | G7 / V7 (-4.52) | Bm7b5/G / viiø7 (-4.57) in key: C maj
+ii	bach_suites__BWV808_06_Gavotte_II	7	22080	59	chord	Chord: G/E / #VII (-5.40) | G/E / I (-5.40) | Em7 (-5.46) in key: G maj	Chord: G / I (-4.44) | G / #VII (-4.43) | G7 / #VII7 (-5.83) in key: G maj
+ii	bach_suites__BWV809_05_Menuett_I	4	18000	76	chord	Chord: Dm/E (-3.09) | Dm/E / ii (-3.01) | Db/E / bII (-3.64) in key: C maj	Chord: Dm/F (-3.44) | Dm/F / ii6 (-3.36) | Db/F / bII6 (-4.95) in key: C maj
+ii	bach_suites__BWV810_04_Sarabande	0	10440	74	chord and key	Chord: Bm / vi (-1.78) | D/B / #VII (-2.40) | F#+/B / III+ (-2.41) in key: D maj	Chord: Bm/C# / i (-2.47) | D+/C# / III+ (-2.99) | DMaj7#5/C# / III+42 (-3.06) in key: B min
+ii	bach_suites__BWV810_04_Sarabande	5	11040	54	chord	Chord: B / V (-2.50) | F#/B / bIII (-3.56) | G#m7/B / biv65 (-3.65) in key: E min	Chord: B/F# / V64 (-5.78) | B7/F# / V43 (-5.79) | GMaj7#5/F# / III+42 (-5.84) in key: E min
+ii	bach_suites__BWV810_05_Passepied_I	0	15840	47	chord	Chord: Bm/E / vi (-3.03) | D/E / #VII (-3.77) | D#/E / bII (-4.12) in key: D maj	Chord: Em/B (-4.46) | Em/B / ii64 (-4.45) | E/B (-5.42) in key: D maj
+ii	bach_suites__BWV810_05_Passepied_I	5	26040	83	chord	Chord: F#dim/E / iio (-4.67) | F#m7b5/E / biiiø42 (-4.62) | F#m7b5/E / iiø42 (-4.62) in key: E min	Chord: F#dim / iio (-3.41) | F#dim / biiio (-3.39) | F/F# / bII (-3.91) in key: E min
+ii	bach_suites__BWV811_04_Sarabande	1	39600	82	chord	Chord: Edim/A / viio (-4.18) | C7/A / V7 (-4.19) | Am7 / biv7 (-4.36) in key: F maj	Chord: Edim/G / viio6 (-3.45) | Gb/G / bII (-4.40) | G (-4.43) in key: F maj
+ii	bach_suites__BWV811_06_Gavotte_I	0	29760	82	a chord only after	key: C maj	Chord: F#dim/C / viio64 (-5.36) | D7/C / V42 (-5.30) | Ab/C / bII6 (-5.51) in key: G min
+ii	bach_suites__BWV811_06_Gavotte_I	1	20640	55	a chord only after	key: C maj	Chord: Em/F / iii (-5.64) | Em7/F / iii7 (-5.64) | Em/F / biv (-5.68) in key: C maj
+ii	bach_suites__BWV811_06_Gavotte_I	2	15120	52	a chord only after	key: C maj	Chord: A / V (-3.55) | A7 / V7 (-3.14) | FMaj7#5/A / III+65 (-3.54) in key: D min
+ii	bach_suites__BWV811_06_Gavotte_I	3	42960	74	a chord only after	key: C maj	Chord: Dm/F / i6 (-6.23) | D/F (-7.52) | Bm7b5/F / bviiø43 (-8.00) in key: D min
+ii	bach_suites__BWV811_06_Gavotte_I	4	43680	79	a chord only after	key: C maj	Chord: Dbdim / viio (-4.78) | A7/Db / V65 (-4.75) | A/Db / V6 (-5.06) in key: D min
+ii	bach_suites__BWV811_06_Gavotte_I	5	54960	79	a chord only after	key: C maj	Chord: Dm / i (-4.32) | D (-5.49) | Bm7b5/D / bviiø65 (-6.04) in key: D min
+ii	bach_suites__BWV811_06_Gavotte_I	6	26640	42	a chord only after	key: C maj	Chord: Gm/Bb / i6 (-7.03) | BbMaj7#5 / III+M7 (-7.98) | Bb+ / III+ (-7.99) in key: G min
+ii	bach_suites__BWV811_06_Gavotte_I	7	12000	48	a chord only after	key: C maj	Chord: Am / iii (-4.62) | Am / biv (-4.64) | Am7 / iii7 (-4.66) in key: F maj
+ii	bach_suites__BWV811_07_Gavotte_II	0	39120	76	a chord only after	key: C maj	Chord: D/F# / I6 (-3.71) | D/F# / #VII6 (-3.69) | D7/F# / #VII65 (-5.56) in key: D maj
+ii	bach_suites__BWV811_07_Gavotte_II	1	18720	69	a chord only after	key: C maj	Chord: D/A / V64 (-2.06) | A (-2.58) | Bm7/A / iii42 (-2.87) in key: G maj
+ii	bach_suites__BWV811_07_Gavotte_II	2	43920	62	a chord only after	key: C maj	Chord: G#dim/B / viio6 (-4.23) | E7/B / V43 (-5.90) | G#m7b5/B / biø65 (-5.95) in key: A maj
+ii	bach_suites__BWV811_07_Gavotte_II	3	34800	62	a chord only after	key: C maj	Chord: D/A / I64 (-5.14) | D/A / #VII64 (-5.19) | Em7/A / ii7 (-6.20) in key: D maj
+ii	bach_suites__BWV811_07_Gavotte_II	4	22320	78	a chord only after	key: C maj	Chord: G/B / I6 (-4.34) | GMaj7/B / I65 (-4.34) | Em7/B / vi43 (-4.37) in key: G maj
+ii	bach_suites__BWV811_07_Gavotte_II	5	24240	62	a chord only after	key: C maj	Chord: D / I (-4.88) | D / #VII (-4.11) | F#7#5/D / III+43 (-4.72) in key: D maj
+ii	bach_suites__BWV811_07_Gavotte_II	6	15120	67	a chord only after	key: C maj	Chord: D/F# / I6 (-4.50) | D/F# / #VII6 (-3.61) | GMaj7/F# / IV42 (-4.01) in key: D maj
+ii	bach_suites__BWV811_07_Gavotte_II	7	8640	78	a chord only after	key: C maj	Chord: D/F# / #VII6 (-4.28) | D/F# / I6 (-4.23) | Bm7/F# (-6.05) in key: D maj
+ii	bach_suites__BWV813_04_Air	4	3840	48	chord	Chord: Cm/D / i (-2.72) | EbMaj7#5/D / III+42 (-3.03) | Eb+/D / III+ (-3.38) in key: C min	Chord: Cm/G / i64 (-5.45) | EbMaj7#5/G / III+65 (-5.74) | Eb+/G / III+6 (-6.02) in key: C min
+ii	bach_suites__BWV813_05_Menuett	5	37680	56	chord	Chord: Fm/C / i64 (-4.34) | G/C / bIII (-5.06) | AbMaj7/C / III65 (-5.32) in key: F min	Chord: Fm/E / i (-4.45) | Ab+/E / III+64 (-4.44) | F/E (-5.56) in key: F min
+ii	bach_suites__BWV813_06_Gigue	0	23160	74	key	Chord: G / V (-3.00) | D/G / bIII (-4.72) | Em7/G / biv65 (-4.77) in key: C min	Chord: G / I (-2.39) | G / #VII (-2.42) | Em7/G (-4.21) in key: G maj
+ii	bach_suites__BWV814_01_Allemande	0	37680	71	a chord only after	key: C maj	Chord: Em (-5.25) | C#m7b5/E / biø65 (-4.73) | C#m7b5/E / viiø65 (-4.73) in key: D maj
+ii	bach_suites__BWV814_01_Allemande	1	12120	80	a chord only after	key: C maj	Chord: Bm / i (-6.50) | G#m7b5/B / bviiø65 (-6.21) | G#dim/B / bviio6 (-6.23) in key: B min
+ii	bach_suites__BWV814_01_Allemande	2	29520	81	a chord only after	key: C maj	Chord: Ebdim/A / viio64 (-4.93) | F/A / bII6 (-5.82) | F#m7b5/A / iiø65 (-6.02) in key: E min
+ii	bach_suites__BWV814_01_Allemande	3	15960	68	a chord only after	key: C maj	Chord: G#dim/D / iio64 (-6.36) | G#dim/D / biiio64 (-6.36) | G/D / bII64 (-6.88) in key: F# min
+ii	bach_suites__BWV814_01_Allemande	4	19920	71	a chord only after	key: C maj	Chord: G#dim/B / iio6 (-3.04) | G#dim/B / biiio6 (-3.02) | G/B / bII6 (-3.78) in key: F# min
+ii	bach_suites__BWV814_01_Allemande	5	13680	57	a chord only after	key: C maj	Chord: Fdim7/B / viio43 (-4.27) | G#dim7/B / biiio65 (-4.23) | Fdim/B / viio64 (-4.69) in key: F# min
+ii	bach_suites__BWV814_01_Allemande	6	24480	59	a chord only after	key: C maj	Chord: Bm/D / v6 (-3.08) | Bm7/D / bvi65 (-2.68) | Bm7/D / v65 (-2.68) in key: E min
+ii	bach_suites__BWV814_01_Allemande	7	18120	64	a chord only after	key: C maj	Chord: F#7#5/E / III+42 (-3.86) | E (-2.92) | D#/E / bII (-3.76) in key: D maj
+ii	bach_suites__BWV814_04_Gavotte	0	57600	83	chord	Chord: E/A# / IV (-5.69) | E/A# (-5.64) | B/A# (-6.32) in key: B min	Chord: Bm/E / i (-5.07) | B/E (-5.22) | C#m7/E / ii65 (-5.80) in key: B min
+ii	bach_suites__BWV814_04_Gavotte	5	58320	59	chord	Chord: Bm/D / i6 (-3.70) | B/D (-3.85) | C/D / bII (-4.12) in key: B min	Chord: Bm/E / i (-5.07) | B/E (-5.22) | C#m7/E / ii65 (-5.80) in key: B min
+ii	bach_suites__BWV814_07_Gigue	1	38880	62	chord	Chord: D / I (-4.98) | D / #VII (-5.01) | D#/D / bII (-5.89) in key: D maj	Chord: D/E / I (-4.80) | D/E / #VII (-4.11) | F#7#5/E / III+42 (-4.12) in key: D maj
+ii	bach_suites__BWV814_07_Gigue	7	45120	78	chord	Chord: Bm / vi (-1.95) | GMaj7/B / IV65 (-2.06) | G/B / IV6 (-2.29) in key: D maj	Chord: Bm/D / vi6 (-3.88) | C#m7b5/D / viiø7 (-5.29) | C#m7b5/D / biø7 (-5.29) in key: D maj
+ii	bach_suites__BWV815_04_Gavotte	0	39600	41	a chord only after	key: C maj	Chord: Eb7/Bb / #VII43 (-3.63) | Eb/Bb / I64 (-4.52) | Eb/Bb / #VII64 (-4.55) in key: Eb maj
+ii	bach_suites__BWV815_04_Gavotte	1	24480	69	a chord only after	key: C maj	Chord: F/G / IV (-6.37) | F/G (-6.35) | Am7/G / bvii42 (-6.40) in key: C min
+ii	bach_suites__BWV815_04_Gavotte	2	24960	51	a chord only after	key: C maj	Chord: Cm/Eb / i6 (-4.56) | C/Eb (-5.89) | D/Eb / bIII (-6.04) in key: C min
+ii	bach_suites__BWV815_04_Gavotte	3	14160	69	a chord only after	key: C maj	Chord: Bb/F / I64 (-5.50) | Bb/F / #VII64 (-4.21) | BbMaj7/F / I43 (-5.13) in key: Bb maj
+ii	bach_suites__BWV815_04_Gavotte	4	3360	60	a chord only after	key: C maj	Chord: Eb/G / I6 (-2.10) | Cm7/G (-1.89) | Cm7/G / vi43 (-1.92) in key: Eb maj
+ii	bach_suites__BWV815_04_Gavotte	5	14880	43	a chord only after	key: C maj	Chord: Eb/Ab / I (-2.97) | Eb/Ab / #VII (-2.96) | Fm7/Ab / ii65 (-4.26) in key: Eb maj
+ii	bach_suites__BWV815_04_Gavotte	6	35040	46	a chord only after	key: C maj	Chord: Bb/F / V64 (-5.58) | EbMaj7/F / IM7 (-7.14) | F (-7.24) in key: Eb maj
+ii	bach_suites__BWV815_04_Gavotte	7	17760	74	a chord only after	key: C maj	Chord: Bb / V (-3.14) | F/Bb (-4.59) | Gm7/Bb / iii65 (-4.91) in key: Eb maj
+ii	bach_suites__BWV815_05_Air	0	34800	51	a chord only after	key: C maj	Chord: Ab / I (-4.71) | Ab / #VII (-4.75) | Bb/Ab (-6.08) in key: Ab maj
+ii	bach_suites__BWV815_05_Air	1	24480	57	a chord only after	key: C maj	Chord: Adim/C / iio6 (-5.27) | Adim/C / biiio6 (-5.23) | Ab/C / bII6 (-5.67) in key: G min
+ii	bach_suites__BWV815_05_Air	2	7560	74	a chord only after	key: C maj	Chord: Cm / vi (-2.61) | Eb/C / #VII (-3.05) | F/C (-3.53) in key: Eb maj
+ii	bach_suites__BWV815_05_Air	3	5880	74	a chord only after	key: C maj	Chord: Dm/A / v64 (-4.22) | Dm/A / bvi64 (-4.22) | Dm7/A / bvi43 (-4.24) in key: G min
+ii	bach_suites__BWV815_05_Air	4	7200	67	a chord only after	key: C maj	Chord: Gm/Bb / i6 (-4.38) | G/Bb (-2.88) | Ab/Bb / bII (-3.39) in key: G min
+ii	bach_suites__BWV815_05_Air	5	14760	72	a chord only after	key: C maj	Chord: Ab/C / VI6 (-4.56) | Ab/C / #V6 (-4.44) | C (-5.42) in key: C min
+ii	bach_suites__BWV815_05_Air	6	34680	61	a chord only after	key: C maj	Chord: Ab / I (-4.71) | Ab / #VII (-4.75) | Bb/Ab (-6.08) in key: Ab maj
+ii	bach_suites__BWV815_05_Air	7	33480	53	a chord only after	key: C maj	Chord: Cm/G / vi64 (-4.94) | Eb/G / #VII6 (-5.96) | Am7b5/G / bvø42 (-6.66) in key: Eb maj
+ii	bach_suites__BWV816_07_Gigue	0	57240	79	chord	Chord: Em / i (-5.58) | C#m7b5/E / bviiø65 (-5.07) | C#m7b5/E / viø65 (-5.16) in key: E min	Chord: Em/G / i6 (-1.87) | C#m7b5/G / bviiø43 (-2.75) | C#m7b5/G / viø43 (-2.80) in key: E min
+ii	bach_suites__BWV817_02_Courante	7	20280	47	chord and key	Chord: B/E / I (-4.66) | B/E / #VII (-4.71) | G#m7/E (-6.38) in key: B maj	Chord: B / V (-4.31) | G#m7/B / iii65 (-6.09) | B7 / V7 (-6.12) in key: E maj
+ii	bach_suites__BWV817_06_Bourree	7	75120	69	chord	Chord: E / #VII (-4.81) | C#m7/E (-4.41) | C#m/E / vi6 (-4.48) in key: E maj	Chord: C#m / vi (-4.81) | AMaj7/C# / IV65 (-4.66) | C#m7 (-4.81) in key: E maj
+ii	bach_suites__BWV817_08_Menuett	3	18480	73	chord	Chord: A / IV (-3.81) | E/A / #VII (-2.41) | F#/A (-2.41) in key: E maj	Chord: Bm7 (-4.54) | F#/B (-4.46) | Bm7 / v7 (-4.54) in key: E maj
+ii	bach_suites__BWV817_08_Menuett	4	17520	73	chord	Chord: C#m/D# / vi (-2.57) | E/D# / #VII (-3.67) | F#/D# (-4.13) in key: E maj	Chord: C#m/E / vi6 (-2.29) | AMaj7/E / IV43 (-2.25) | A/E / IV64 (-2.78) in key: E maj
+ii	bach_suites__BWV817_08_Menuett	6	22320	59	chord	Chord: B7/D# / V65 (-2.41) | B/D# / V6 (-2.81) | D#dim / viio (-3.42) in key: E maj	Chord: B/D# / V6 (-2.81) | B7/D# / V65 (-2.41) | D#dim / viio (-3.42) in key: E maj
+iii	beethoven_sym7_i	0	767200	57	a chord only after	key: C maj	Chord: A / V (-4.31) | DMaj7/A / I43 (-4.16) | F+/A / III+6 (-4.48) in key: D min
+iii	beethoven_sym7_i	1	225600	31	a chord only after	key: C maj	Chord: C/E / I6 (-8.10) | C/E / #VII6 (-8.17) | Am7/E / vi43 (-9.90) in key: C maj
+iii	beethoven_sym7_i	2	336480	52	a chord only after	key: C maj	Chord: E/B / I64 (-12.85) | E/B / #VII64 (-12.87) | E7/B / #VII43 (-14.23) in key: E maj
+iii	beethoven_sym7_i	3	702720	64	a chord only after	key: C maj	Chord: Am/E / i64 (-8.64) | F#m7b5/E / bviiø42 (-10.40) | Am7/E / i43 (-10.52) in key: A min
+iii	beethoven_sym7_i	4	839880	60	a chord only after	key: C maj	Chord: Am / vi (-5.28) | F#m7b5/A / bvø65 (-7.05) | Am7 (-7.06) in key: C maj
+iii	beethoven_sym7_i	5	883680	69	a chord only after	key: C maj	Chord: E/A / V (-22.58) | CMaj7#5/A / III+M7 (-22.50) | E7/A / V7 (-22.75) in key: A min
+iii	beethoven_sym7_i	6	890640	57	a chord only after	key: C maj	Chord: Bm7/D / ii65 (-11.10) | F#m7b5/D / bviiø7 (-11.76) | D7 (-11.82) in key: A min
+iii	beethoven_sym7_i	7	433800	76	a chord only after	key: C maj	Chord: Em7 (-6.97) | E7 / V7 (-6.90) | Em7 / v7 (-6.95) in key: A maj
+iii	beethoven_sym9	1	3209280	71	a chord only after	key: C maj	Chord: Bm7/A / vi42 (-32.44) | Bm7/A (-32.52) | Bm7b5/A (-33.79) in key: D maj
+iii	beethoven_sym9	2	223440	53	a chord only after	key: C maj	Chord: F / V (-6.82) | Dm7/F / iii65 (-6.96) | Dm7/F / biv65 (-7.00) in key: Bb maj
+iii	beethoven_sym9	3	484440	73	a chord only after	key: C maj	Chord: Edim/G / iio6 (-10.02) | Edim7/G / biiio65 (-9.95) | Dbdim7/G / viio43 (-9.97) in key: D min
+iii	beethoven_sym9	4	2088480	58	a chord only after	key: C maj	Chord: Bb / I (-18.70) | Bb / #VII (-18.75) | Gm7/Bb (-20.42) in key: Bb maj
+iii	beethoven_sym9	5	2146720	54	a chord only after	key: C maj	Chord: B/F# / VII64 (-6.18) | B/F# (-6.20) | D/F# / bII6 (-7.19) in key: C# min
+iii	beethoven_sym9	6	471960	79	a chord only after	key: C maj	Chord: Eb/Bb / I64 (-7.52) | Eb/Bb / #VII64 (-7.54) | Eb7/Bb / #VII43 (-9.37) in key: Eb maj
+iii	beethoven_sym9	7	2182800	63	a chord only after	key: C maj	Chord: Bb / I (-7.72) | Bb / #VII (-7.72) | Gm7/Bb (-9.57) in key: Bb maj
+iii	butterworth_green_willow	0	114240	89	a chord only after	key: C maj	Chord: Fm / i (-2.46) | Bb7 (-1.67) | Bb7 / IV7 (-1.75) in key: F min
+iii	butterworth_green_willow	1	120560	61	a chord only after	key: C maj	Chord: Bbm7/Db / ii65 (-6.42) | Bbm7b5/Db / iiø65 (-6.71) | Bbm7b5/Db (-6.71) in key: Ab maj
+iii	butterworth_green_willow	2	126640	69	a chord only after	key: C maj	Chord: Dm / vi (-2.67) | BbMaj7/D / IV65 (-3.49) | Bm7b5/D / bvø65 (-3.56) in key: F maj
+iii	butterworth_green_willow	3	148080	45	a chord only after	key: C maj	Chord: A7 / V7 (-7.46) | A / V (-8.51) | Am7 / v7 (-8.89) in key: D maj
+iii	butterworth_green_willow	4	172080	60	a chord only after	key: C maj	Chord: Am/C / iv6 (-1.73) | F/C / bII64 (-1.81) | F#/C / bIII (-2.16) in key: E min
+iii	butterworth_green_willow	5	185760	69	a chord only after	key: C maj	Chord: Em/B / i64 (-8.02) | CMaj7/B / VI42 (-8.26) | C/B / #V (-8.97) in key: E min
+iii	butterworth_green_willow	6	132600	73	a chord only after	key: C maj	Chord: Bm/F# / i64 (-9.82) | G#m7b5/F# / bviiø42 (-11.56) | G#m7b5/F# / viø42 (-11.61) in key: B min
+iii	butterworth_green_willow	7	211920	67	a chord only after	key: C maj	Chord: Em / i (-4.37) | C#m7b5/E / bviiø65 (-5.24) | Em7 / i7 (-5.30) in key: E min
+iii	dvorak_cello_concerto_mvt3	0	377040	64	a chord only after	key: C maj	Chord: Em/B (-2.43) | Em/B / ii64 (-2.43) | D#/B / bII (-3.25) in key: D maj
+iii	dvorak_cello_concerto_mvt3	1	50160	57	a chord only after	key: C maj	Chord: D/A / #VII64 (-2.73) | D/A / I64 (-2.68) | Bm7/A (-4.41) in key: D maj
+iii	dvorak_cello_concerto_mvt3	2	316800	73	a chord only after	key: C maj	Chord: A/E / IV64 (-13.24) | F#m7/E / ii42 (-14.86) | A7/E / IV43 (-15.01) in key: E maj
+iii	dvorak_cello_concerto_mvt3	3	252672	78	a chord only after	key: C maj	Chord: Bm / iv (-2.85) | G/B / bII6 (-3.58) | F#/B (-3.74) in key: F# min
+iii	dvorak_cello_concerto_mvt3	4	328440	62	a chord only after	key: C maj	Chord: Bb7/Ab / V42 (-7.92) | Bb/Ab / V (-9.64) | Ddim/Ab / viio64 (-10.38) in key: Eb maj
+iii	dvorak_cello_concerto_mvt3	5	313080	60	a chord only after	key: C maj	Chord: G#7/F# / V42 (-5.75) | G#/F# / V (-6.81) | Cm7b5/F# / viiø43 (-7.46) in key: C# maj
+iii	dvorak_cello_concerto_mvt3	6	217680	54	a chord only after	key: C maj	Chord: F#/C# / V64 (-3.78) | C# / bIII (-5.15) | Ebm7/C# / biv42 (-5.39) in key: B min
+iii	dvorak_cello_concerto_mvt3	7	87840	55	a chord only after	key: C maj	Chord: Em / i (-25.78) | C#m7b5/E / bviiø65 (-26.65) | C#m7b5/E / viø65 (-26.69) in key: E min
+iii	dvorak_cello_concerto_mvt1	0	75120	61	a chord only after	key: C maj	Chord: DMaj7/C# / I42 (-6.38) | E/C# (-3.73) | D#/C# / bII (-3.73) in key: D maj
+iii	dvorak_cello_concerto_mvt1	1	510840	59	a chord only after	key: C maj	Chord: B / V (-2.95) | G#m7/B / iii65 (-4.29) | B7 / V7 (-4.29) in key: E maj
+iii	dvorak_cello_concerto_mvt1	2	460680	63	a chord only after	key: C maj	Chord: EMaj7/Eb / I42 (-4.53) | G#m/D# / biv64 (-4.56) | E/D# / I (-5.44) in key: E min
+iii	dvorak_cello_concerto_mvt1	3	574080	52	a chord only after	key: C maj	Chord: Edim7 / biiio7 (-35.20) | Dbdim7/E / viio65 (-35.29) | Dbm7b5/E / viiø65 (-35.60) in key: D min
+iii	dvorak_cello_concerto_mvt1	4	417240	61	a chord only after	key: C maj	Chord: Gdim/A# / viio6 (-5.80) | D#7/A# / V43 (-5.82) | BMaj7#5/A# / III+42 (-6.07) in key: G# min
+iii	dvorak_cello_concerto_mvt1	5	274560	66	a chord only after	key: C maj	Chord: F#Maj7#5/B / III+M7 (-5.79) | Bm7 (-6.47) | Bm7 / vi7 (-6.52) in key: D maj
+iii	dvorak_cello_concerto_mvt1	6	160320	57	a chord only after	key: C maj	Chord: D/F# / #VII6 (-1.18) | D/F# / I6 (-1.18) | D7/F# / #VII65 (-1.64) in key: D maj
+iii	dvorak_cello_concerto_mvt1	7	653760	78	a chord only after	key: C maj	Chord: Bm/D / vi6 (-5.37) | Bdim/D / vio6 (-4.83) | Fdim7/D / biiio42 (-5.33) in key: D maj
+iii	dvorak_sym9_i	3	317400	59	key	Chord: G#m (-8.91) | G#m / ii (-8.93) | EMaj7/G# / bVII65 (-10.59) in key: F# maj	Chord: G#m / iii (-7.73) | G#m / biv (-7.73) | EMaj7/G# / I65 (-9.37) in key: E maj
+iii	dvorak_sym9_i	4	342000	70	chord and key	Chord: Gdim / bivo (-2.19) | Eb/G / #VII6 (-2.08) | Eb7/G / #VII65 (-2.11) in key: Eb maj	Chord: Eb/G / V6 (-5.66) | Eb7/G / V65 (-5.70) | Gm7b5 / viiø7 (-5.76) in key: Ab maj
+iii	faure_piano_quintet2	1	1562160	61	key	Chord: Bbm/Db (-3.67) | Bbm/Db / ii6 (-3.67) | Bbm7/Db / ii65 (-3.69) in key: Ab maj	Chord: Bbm/Db / vi6 (-3.73) | Bbm7/Db / vi65 (-3.73) | Bbm7/Db (-3.75) in key: Db maj
+iii	gluck_iphigenie	0	5087040	72	a chord only after	key: C maj	Chord: FMaj7/C / IV43 (-9.23) | CMaj7 / IM7 (-9.42) | C7 (-9.43) in key: C min
+iii	gluck_iphigenie	1	6231360	65	a chord only after	key: C maj	Chord: Bb/D / #VII6 (-15.93) | Bb/D / I6 (-15.93) | BbMaj7/D / I65 (-16.02) in key: Bb maj
+iii	gluck_iphigenie	2	4330080	47	a chord only after	key: C maj	Chord: Bm/F# / vi64 (-5.02) | GMaj7/F# / IV42 (-6.30) | Bm7/F# / vi43 (-6.39) in key: D maj
+iii	gluck_iphigenie	3	2311440	66	a chord only after	key: C maj	Chord: D / I (-4.68) | D / #VII (-4.77) | Bm7/D (-6.38) in key: D maj
+iii	gluck_iphigenie	4	5708280	66	a chord only after	key: C maj	Chord: D/F# / I6 (-10.34) | D/F# / #VII6 (-10.34) | D7/F# / #VII65 (-12.17) in key: D maj
+iii	gluck_iphigenie	5	3997920	50	a chord only after	key: C maj	Chord: Dm / i (-2.78) | Bm7b5/D / bviiø65 (-3.63) | Dm7 / i7 (-3.73) in key: D min
+iii	gluck_iphigenie	6	438000	83	a chord only after	key: C maj	Chord: B / V (-6.03) | B7 / V7 (-7.90) | G#m7/B / biv65 (-7.93) in key: E min
+iii	gluck_iphigenie	7	7107840	57	a chord only after	key: C maj	Chord: D/A / I64 (-7.79) | DMaj7/A / I43 (-7.79) | D/A / #VII64 (-7.88) in key: D maj
+iii	haydn_sym8_le_soir	0	247680	68	a chord only after	key: C maj	Chord: E7/G# / V65 (-4.29) | E/G# / V6 (-5.07) | G#dim / viio (-5.52) in key: A min
+iii	haydn_sym8_le_soir	1	243840	68	a chord only after	key: C maj	Chord: Am/B / i (-6.26) | F#m7b5/B / bviiø7 (-7.99) | F#m7b5/B / viø7 (-8.08) in key: A min
+iii	haydn_sym8_le_soir	2	337680	71	a chord only after	key: C maj	Chord: G/B / I6 (-10.09) | GMaj7/B / I65 (-9.34) | G/B / #VII6 (-10.09) in key: G maj
+iii	haydn_sym8_le_soir	3	541680	76	a chord only after	key: C maj	Chord: Am/E / vi64 (-2.25) | C/E / #VII6 (-3.82) | F#m7b5/E / bvø42 (-3.93) in key: C maj
+iii	haydn_sym8_le_soir	4	60480	57	a chord only after	key: C maj	Chord: A / V (-6.96) | F#m/A / iii6 (-7.15) | F#m/A / biv6 (-7.17) in key: D maj
+iii	haydn_sym8_le_soir	5	567240	66	a chord only after	key: C maj	Chord: D / I (-4.21) | D / #VII (-4.21) | E/D (-5.42) in key: D maj
+iii	haydn_sym8_le_soir	7	446400	57	a chord only after	key: C maj	Chord: A / I (-13.13) | A / #VII (-13.16) | Am / i (-14.93) in key: A maj
+iii	haydn_sym6	0	465000	52	a chord only after	key: C maj	Chord: A/C# / I6 (-14.25) | AMaj7/C# / I65 (-14.25) | A/C# / #VII6 (-14.28) in key: A maj
+iii	haydn_sym6	1	391200	79	a chord only after	key: C maj	Chord: A7/C# / V65 (-6.52) | C#dim / viio (-7.17) | C#m7b5 / viiø7 (-7.97) in key: D maj
+iii	haydn_sym6	2	386080	85	a chord only after	key: C maj	Chord: DMaj7/F# / I65 (-10.93) | D/F# / #VII6 (-12.24) | D/F# / I6 (-12.25) in key: D maj
+iii	haydn_sym6	3	178560	64	a chord only after	key: C maj	Chord: Em7b5/D (-2.49) | Em7b5/D / iiø42 (-2.49) | Edim/D / iio (-2.68) in key: D maj
+iii	haydn_sym6	4	559320	73	a chord only after	key: C maj	Chord: C#dim/A / viio (-17.87) | A7 / V7 (-17.77) | A / V (-18.94) in key: D maj
+iii	haydn_sym6	5	105840	64	a chord only after	key: C maj	Chord: Bm/D / i6 (-5.60) | B/D (-6.50) | C#/D / bIII (-6.95) in key: B min
+iii	haydn_sym6	6	195360	72	a chord only after	key: C maj	Chord: D7/C / V42 (-26.99) | Dm7/C / v42 (-28.53) | Dm7/C (-28.55) in key: G maj
+iii	haydn_sym6	7	471120	57	a chord only after	key: C maj	Chord: A/E / I64 (-5.26) | AMaj7/E / I43 (-4.89) | F#m7/E (-5.28) in key: A maj
+iii	holst_mercury	0	1680	58	a chord only after	key: C maj	Chord: Bb / VI (-36.58) | Bb / #V (-36.59) | BbMaj7 / VIM7 (-36.66) in key: D min
+iii	holst_mercury	1	150480	68	a chord only after	key: C maj	Chord: G#dim/E / bvio (-3.01) | Ddim/E / iio (-2.64) | Bdim7/E / viio7 (-2.65) in key: C maj
+iii	holst_mercury	2	183060	70	a chord only after	key: C maj	Chord: Gm7/Bb / ii65 (-16.31) | Gm/Bb / ii6 (-19.17) | Gm/Bb (-19.18) in key: F maj
+iii	holst_mercury	3	70320	64	a chord only after	key: C maj	Chord: C/E / I6 (-1.78) | C/E / #VII6 (-1.76) | C7/E / #VII65 (-2.70) in key: C maj
+iii	holst_mercury	4	321600	58	a chord only after	key: C maj	Chord: F#/E / V (-2.58) | C/E / bII6 (-2.23) | Bbdim/E / viio64 (-2.25) in key: B min
+iii	holst_mercury	5	160320	72	a chord only after	key: C maj	Chord: BbMaj7/F / IV43 (-6.96) | Bb/F / IV64 (-7.66) | Dm7/F (-7.73) in key: F maj
+iii	holst_mercury	6	33840	47	a chord only after	key: C maj	Chord: F#m / i (-17.73) | B7/F# (-19.02) | Ebm7b5/F# / bviiø65 (-19.06) in key: F# min
+iii	holst_mercury	7	49680	83	a chord only after	key: C maj	Chord: E/D# / #VII (-11.57) | EMaj7/D# / I42 (-11.55) | E/D# / I (-11.57) in key: E maj
+iii	holst_planets	0	1581024	78	a chord only after	key: C maj	Chord: B/F# / V64 (-7.42) | G#m7/F# / iii42 (-7.39) | G#m7/F# / biv42 (-7.40) in key: E maj
+iii	holst_planets	1	1563120	96	a chord only after	key: C maj	Chord: C / I (-14.40) | C / #VII (-14.40) | Am7/C (-14.83) in key: C maj
+iii	holst_planets	2	1302240	84	a chord only after	key: C maj	Chord: C/G / I64 (-18.77) | C/G / #VII64 (-18.80) | Am7/G / vi42 (-19.67) in key: C maj
+iii	holst_planets	3	2457600	63	a chord only after	key: C maj	Chord: Eb+/G / III+6 (-14.30) | Bm7b5/G / viiø7 (-15.93) | G7 / V7 (-15.98) in key: C min
+iii	holst_planets	4	273920	71	a chord only after	key: C maj	Chord: Bm / i (-15.49) | B / #VII (-15.62) | B / I (-15.62) in key: B maj
+iii	holst_planets	5	564720	62	a chord only after	key: C maj	Chord: Fm / vi (-12.51) | A/F (-13.02) | B/F / bIII (-13.02) in key: A min
+iii	holst_planets	6	1576740	92	a chord only after	key: C maj	Chord: G#m7 / iii7 (-13.92) | G#m7 / biv7 (-14.01) | G#m / iii (-15.38) in key: E maj
+iii	holst_planets	7	2370720	59	a chord only after	key: C maj	Chord: E/G# / V6 (-24.34) | E7/G# / V65 (-23.84) | C#m7/G# / biv43 (-26.14) in key: A maj
+iii	schubert_d810_death_maiden	0	864960	67	a chord only after	key: C maj	Chord: G / I (-5.14) | G / #VII (-5.14) | B7#5/G / III+43 (-6.86) in key: G maj
+iii	schubert_d810_death_maiden	1	1406400	76	a chord only after	key: C maj	Chord: Am / vi (-3.50) | F#m7b5/A / bvø65 (-5.21) | FMaj7/A / IV65 (-5.25) in key: C maj
+iii	schubert_d810_death_maiden	2	338400	60	a chord only after	key: C maj	Chord: F#dim/A / vio6 (-5.88) | F#dim/A / bviio6 (-5.88) | F#dim7/A / bviio65 (-6.00) in key: A min
+iii	schubert_d810_death_maiden	3	1276800	76	a chord only after	key: C maj	Chord: D/Bb (-9.86) | E/Bb / bIII (-10.69) | Em7b5/Bb / biiiø43 (-10.73) in key: D min
+iii	schubert_d810_death_maiden	4	211680	62	a chord only after	key: C maj	Chord: E / V (-3.70) | E7 / V7 (-3.30) | C#m7/E / iii65 (-3.82) in key: A maj
+iii	schubert_d810_death_maiden	5	1718640	48	a chord only after	key: C maj	Chord: F/C / I64 (-1.81) | F/C / #VII64 (-1.86) | Dm7/C (-2.67) in key: F maj
+iii	schubert_d810_death_maiden	6	1174320	74	a chord only after	key: C maj	Chord: D/F# / #VII6 (-2.56) | D/F# / I6 (-2.57) | DMaj7/F# / I65 (-3.97) in key: D maj
+iii	schubert_d810_death_maiden	7	1628640	64	a chord only after	key: C maj	Chord: A/E / I64 (-6.00) | A#/E / bII (-5.95) | A/E / #VII64 (-6.04) in key: A maj
+iii	beethoven_sym9_openscore	0	70320	41	a chord only after	key: C maj	Chord: F7 / V7 (-17.19) | Fm7 / v7 (-19.05) | Fm7 (-19.06) in key: Bb maj
+iii	beethoven_sym9_openscore	1	1548960	55	a chord only after	key: C maj	Chord: C/E / I6 (-12.83) | C/E / #VII6 (-12.81) | C7/E / #VII65 (-14.22) in key: C maj
+iii	beethoven_sym9_openscore	2	160260	81	a chord only after	key: C maj	Chord: A / V (-7.00) | Am / bvi (-6.99) | Am / v (-7.00) in key: D min
+iii	beethoven_sym9_openscore	3	438240	46	a chord only after	key: C maj	Chord: Bbm7/A / vi7 (-13.92) | D/A (-14.58) | F+/A / III+6 (-14.64) in key: D min
+iii	beethoven_sym9_openscore	4	1952160	57	a chord only after	key: C maj	Chord: Dm/A / i64 (-19.32) | Bm7b5/A / bviiø42 (-20.99) | BbMaj7/A / VI42 (-21.11) in key: D min
+iii	beethoven_sym9_openscore	5	3904800	63	a chord only after	key: C maj	Chord: B/F# / V64 (-5.26) | G#m7/F# / iii42 (-6.96) | G#m7/F# / biv42 (-6.96) in key: E maj
+iii	beethoven_sym9_openscore	6	136740	58	a chord only after	key: C maj	Chord: Eb/Ab / I (-7.01) | Cm7/Ab / vi7 (-6.50) | Cm7/Ab (-6.54) in key: Eb maj
+iii	beethoven_sym9_openscore	7	3078240	86	a chord only after	key: C maj	Chord: Bb/F / V64 (-6.23) | Gm7/F / biv42 (-6.58) | Gm7/F / iii42 (-6.60) in key: Eb maj
+iii	tchaikovsky_1812	0	596640	79	a chord only after	key: C maj	Chord: EbMaj7/Bb / I43 (-17.68) | Eb/Bb / I64 (-19.27) | Eb/Bb / #VII64 (-19.35) in key: Eb maj
+iii	tchaikovsky_1812	1	223200	74	a chord only after	key: C maj	Chord: Dm/E / i (-20.99) | G7/E (-21.38) | Gm7/E / iv7 (-21.39) in key: D min
+iii	tchaikovsky_1812	2	641280	56	a chord only after	key: C maj	Chord: Fm7b5/Ab (-29.00) | Fm7/Ab / ii65 (-28.96) | Fm7b5/Ab / iiø65 (-29.00) in key: Eb maj
+iii	tchaikovsky_1812	3	268800	42	a chord only after	key: C maj	Chord: Bm / vi (-12.38) | D/B / #VII (-13.25) | E/B (-14.12) in key: D maj
+iii	tchaikovsky_1812	4	641040	55	a chord only after	key: C maj	Chord: Eb / #VII (-6.49) | Eb / I (-6.49) | G+/Eb / III+64 (-6.57) in key: Eb maj
+iii	tchaikovsky_1812	5	16320	60	a chord only after	key: C maj	Chord: Ab / I (-10.28) | AbMaj7 / IM7 (-10.30) | Ab / #VII (-10.33) in key: Ab maj
+iii	tchaikovsky_1812	6	119280	63	a chord only after	key: C maj	Chord: Eb/Bb / I64 (-7.27) | Eb/Bb / #VII64 (-7.37) | Cm7/Bb / vi42 (-8.96) in key: Eb maj
+iii	tchaikovsky_1812	7	397680	53	a chord only after	key: C maj	Chord: Bdim/F / viio64 (-1.61) | Bm7b5/F / viiø43 (-1.60) | Ddim7/F / biiio65 (-1.89) in key: C min

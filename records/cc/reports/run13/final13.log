@@ -1,0 +1,23 @@
+af57ada27ca4d72d2533742a5ea89c05663062af
+2026-12-26T00:23:28+01:00
+a8 exit:0
+diff exit:0
+end joint: rc 0 wall 782.5s; moved 1
+2026-12-26T00:36:31+01:00
+A: C:/Users/vince/AppData/Local/Temp/claude/s/598156513910/scratchpad/F/start/joint
+B: C:/Users/vince/AppData/Local/Temp/claude/s/598156513910/scratchpad/F/end/joint
+committed mode: False
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+joint cmp exit:0
+A: C:/Users/vince/AppData/Local/Temp/claude/s/598156513910/scratchpad/G0/a8_start
+B: C:/Users/vince/AppData/Local/Temp/claude/s/598156513910/scratchpad/G0/a8_end
+files: 16 vs 16; only A 0; only B 0; differing 0; identical 16
+RESULT: IDENTICAL
+a8 cmp exit:0
+hashed 17644 .ours.json files
+corpus fingerprints equal True
+goldens 11 equal True
+['runs: reference=3100 candidate=3100  (+0 / -0)', 'runs: reference=3100 candidate=3100  (+0 / -0)', 'runs: reference=3100 candidate=3100  (+0 / -0)', 'OVERALL: PASS (hard stop = class-(b) duration non-increase + WiR coverage non-shrink, all presets)']
+FINAL_DONE

@@ -1,0 +1,81 @@
+Note: Google Test filter = JointPassageGuardTests.*
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from JointPassageGuardTests
+[ RUN      ] JointPassageGuardTests.TheFixture
+[       OK ] JointPassageGuardTests.TheFixture (58 ms)
+[ RUN      ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly
+[       OK ] JointPassageGuardTests.ATickRangeReadsItsPassageOnly (757 ms)
+[ RUN      ] JointPassageGuardTests.ASectionOfAPassageReadsItsPassageOnly
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+two bars in the middle, a tied chain sounding in, the section: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 13 14 15 16 17 18 19 20 outside 9 to 12
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+two bars in the middle, a tied chain sounding in, the section: place 'note walk' read or made 78 entries in one pass
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+starting and ending inside a bar, the section: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 14 15 16 17 18 19 20 outside 10 to 13
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 16
+starting and ending inside a bar, the section: place 'note walk' read or made 78 entries in one pass
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the start, the section: place 'note walk' touched bar(s) 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 outside 1 to 3
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the start, the section: place 'note walk' read or made 78 entries in one pass
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+at the end, the section: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 outside 18 to 20
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+at the end, the section: place 'note walk' read or made 78 entries in one pass
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+a click on one note, the section: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 14 15 16 17 18 19 20 outside 11 to 13
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+a click on one note, the section: place 'note walk' read or made 78 entries in one pass
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(148): error: Value of: outside.empty()
+  Actual: false
+Expected: true
+over the change of meter, the section: place 'note walk' touched bar(s) 1 2 3 4 5 6 7 8 9 10 11 12 13 17 18 19 20 outside 14 to 16
+
+C:\w13\W2\src\composing\tests\joint_passage_guard_tests.cpp(151): error: Expected: (static_cast<int>(p.largestPass)) <= (bound), actual: 78 vs 12
+over the change of meter, the section: place 'note walk' read or made 78 entries in one pass
+
+[  FAILED  ] JointPassageGuardTests.ASectionOfAPassageReadsItsPassageOnly (826 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthReadsItsOwnSpanOnly (5668 ms)
+[ RUN      ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly
+[       OK ] JointPassageGuardTests.EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly (12076 ms)
+[ RUN      ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly
+[       OK ] JointPassageGuardTests.TheNoteModelReadsItsLoadedSpanOnly (23 ms)
+[ RUN      ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies
+[       OK ] JointPassageGuardTests.AChainSoundingInIsReachedByItsTies (25 ms)
+[ RUN      ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests
+[       OK ] JointPassageGuardTests.NothingOfTheWholeScoreIsKeptBetweenRequests (2718 ms)
+[ RUN      ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+[       OK ] JointPassageGuardTests.WhetherAPassageStartsInTheFirstMeasureIsAPointTest (24 ms)
+[ RUN      ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar
+[       OK ] JointPassageGuardTests.AWholeScoreRequestReadsEveryBar (1793 ms)
+[----------] 10 tests from JointPassageGuardTests (23976 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (23976 ms total)
+[  PASSED  ] 9 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] JointPassageGuardTests.ASectionOfAPassageReadsItsPassageOnly
+
+ 1 FAILED TEST

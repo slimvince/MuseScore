@@ -1,0 +1,51 @@
+.F.FFF.
+======================================================================
+FAIL: test_dump_mode_and_timeout_reach_the_launcher (tools.tests.test_check_parity_launcher.CheckParityUsesTheSharedLauncher.test_dump_mode_and_timeout_reach_the_launcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_check_parity_launcher.py", line 61, in test_dump_mode_and_timeout_reach_the_launcher
+    self.assertEqual(calls, [(Path("x.exe"), "Standard", "--legacy-analysis --dump-regions notation", 180)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [(Win[18 chars] 'Standard', '--dump-regions notation', 180)] != [(Win[18 chars] 'Standard', '--legacy-analysis --dump-regions notation', 180)]
+
+First differing element 0:
+(Wind[16 chars], 'Standard', '--dump-regions notation', 180)
+(Wind[16 chars], 'Standard', '--legacy-analysis --dump-regions notation', 180)
+
+- [(WindowsPath('x.exe'), 'Standard', '--dump-regions notation', 180)]
++ [(WindowsPath('x.exe'),
++   'Standard',
++   '--legacy-analysis --dump-regions notation',
++   180)]
+
+======================================================================
+FAIL: test_check_parity_is_not_refused (tools.tests.test_check_parity_launcher.TheRealProgramAcceptsTheLaunch.test_check_parity_is_not_refused) (mode='batch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_check_parity_launcher.py", line 127, in test_check_parity_is_not_refused
+    self.assertNotIn(self.REFUSED, str(cm.exception))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'belongs to the old analysis' unexpectedly found in "batch_analyze failed for mode 'batch': ERROR: --dump-regions belongs to the old analysis; give --legacy-analysis with it"
+
+======================================================================
+FAIL: test_check_parity_is_not_refused (tools.tests.test_check_parity_launcher.TheRealProgramAcceptsTheLaunch.test_check_parity_is_not_refused) (mode='notation')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_check_parity_launcher.py", line 127, in test_check_parity_is_not_refused
+    self.assertNotIn(self.REFUSED, str(cm.exception))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'belongs to the old analysis' unexpectedly found in "batch_analyze failed for mode 'notation': ERROR: --dump-regions belongs to the old analysis; give --legacy-analysis with it"
+
+======================================================================
+FAIL: test_check_parity_is_not_refused (tools.tests.test_check_parity_launcher.TheRealProgramAcceptsTheLaunch.test_check_parity_is_not_refused) (mode='notation-premerge')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_check_parity_launcher.py", line 127, in test_check_parity_is_not_refused
+    self.assertNotIn(self.REFUSED, str(cm.exception))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'belongs to the old analysis' unexpectedly found in "batch_analyze failed for mode 'notation-premerge': ERROR: --dump-regions belongs to the old analysis; give --legacy-analysis with it"
+
+----------------------------------------------------------------------
+Ran 5 tests in 9.113s
+
+FAILED (failures=4)

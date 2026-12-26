@@ -1,0 +1,80 @@
+== mutant 0: none (the switch built in, not used)
+   composing: exit 0, failed 0: 
+      first: 
+   notation: exit 0, failed 0: 
+      first: 
+== mutant 1: a walk of every measure, in scoreFactsOf, listed nowhere
+   composing: exit 1, failed 8: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, ATickRangeReadsItsPassageOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly, TheExceptionsCounted, WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+      first: two bars in the middle, a tied chain sounding in: walked measure in bar 2 (tick 1920), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 1, step 0: walked measure in bar 3 (tick 3840), outside bars 1 to 1 and the next downbeat
+== mutant 2: a walk of every segment, in scoreFactsOf, listed nowhere
+   composing: exit 1, failed 8: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, ATickRangeReadsItsPassageOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly, TheExceptionsCounted, WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+      first: two bars in the middle, a tied chain sounding in: walked segment in bar 1 (tick 0), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 1, step 0: walked segment in bar 2 (tick 2400), outside bars 1 to 1 and the next downbeat
+== mutant 3: a measure lookup per bar of the score, in the producer, listed nowhere
+   composing: exit 1, failed 2: ATickRangeReadsItsPassageOnly, TheExceptionsCounted
+      first: two bars in the middle, a tied chain sounding in: measure lookup in bar 2 (tick 1920), outside bars 9 to 11 and the next downbeat
+   notation: exit 0, failed 0: 
+      first: 
+== mutant 4: a note read before a tied chain's start
+   composing: exit 1, failed 8: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, ATickRangeReadsItsPassageOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly, TheExceptionsCounted, TheMarksOfARangeReadItOnly, TheNoteModelReadsItsLoadedSpanOnly
+      first: two bars in the middle, a tied chain sounding in: tie followed back in bar 7 (tick 11520), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 12, step 1: tie followed back in bar 7 (tick 11520), outside bars 10 to 13 and the next downbeat
+== mutant 5: the pedal followed back without the limit of 4 whole notes
+   composing: exit 1, failed 2: APassageUnderAPedalReadsBackToItsStartOnly, TheExceptionsCounted
+      first: data/rt_sounding.mscx bars 8 to 8: read back under a pedal in bar 3 (tick 2400), outside bars 7 to 8 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: read back under a pedal in bar 3 (tick 2400), outside bars 7 to 8 and the next downbeat
+== mutant 6: under a pedal, the notes from the score's start
+   composing: exit 1, failed 4: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, TheExceptionsCounted
+      first: data/rt_sounding.mscx bar 5, step 0: read back under a pedal in bar 1 (tick 0), outside bars 4 to 5 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: read back under a pedal in bar 1 (tick 0), outside bars 5 to 6 and the next downbeat
+== mutant 7: the note after a tied chain's last one read too
+   composing: exit 1, failed 4: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, TheExceptionsCounted, TheMarksOfARangeReadItOnly
+      first: data/jp_passage.mscx bar 1, step 6: tie followed ahead in bar 10 (tick 17760), outside bars 1 to 7 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 8, step 0: tie followed ahead in bar 10 (tick 17760), outside bars 7 to 8 and the next downbeat
+== mutant 8: every line of the score read
+   composing: exit 1, failed 2: APassageUnderAPedalReadsBackToItsStartOnly, TheMarksOfARangeReadItOnly
+      first: marks of data/nm_marks.mscx bars 1 to 1: line end in bar 3 (tick 4800), outside bars 1 to 1 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/rt_sounding.mscx bar 1, step 0: line end in bar 3 (tick 2400), outside bars 1 to 1 and the next downbeat
+== mutant 10: a growth by sounding-set changes: one measure too many
+   composing: exit 1, failed 1: EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly
+      first: two bars in the middle, a tied chain sounding in by 1, step 1: walked segment in bar 13 (tick 23520), outside bars 8 to 12 and the next downbeat
+   notation: exit 0, failed 0: 
+      first: 
+== mutant 12: the start commit's behavior: a whole-score note model for the regions' tones
+   composing: exit 1, failed 1: ASectionOfAPassageReadsItsPassageOnly
+      first: C:\w13\G2\src\composing\tests\passageguard.h(358): error: Expected equality of these values: a.at(place).ticks
+   notation: exit 1, failed 1: TheChordTrackReadsTheNotesOnce
+      first: C:\w13\G2\src\notation\tests\notationimplode_sounding_tests.cpp(117): error: Expected equality of these values: read.at(place).entries
+== mutant 13: a sounding note's beat looked up 4 bars before it
+   composing: exit 1, failed 4: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, TheExceptionsCounted
+      first: data/rt_sounding.mscx bar 5, step 0: sounding note's onset in bar 1 (tick 0), outside bars 4 to 5 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: sounding note's onset in bar 1 (tick 0), outside bars 5 to 6 and the next downbeat
+== mutant 14: a time-signature entry read where there is none
+   composing: exit 1, failed 8: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, ATickRangeReadsItsPassageOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly, TheExceptionsCounted, WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+      first: two bars in the middle, a tied chain sounding in: meter change in bar 2 (tick 1920), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 1, step 0: meter change in bar 3 (tick 3840), outside bars 1 to 1 and the next downbeat
+== mutant 15: the start of run 11's behavior: the adapter builds the whole score's note model
+   composing: exit 1, failed 8: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, APedalFromInsideABarIsReadFromThatBar, ATickRangeReadsItsPassageOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly, TheExceptionsCounted, WhetherAPassageStartsInTheFirstMeasureIsAPointTest
+      first: two bars in the middle, a tied chain sounding in: walked segment in bar 12 (tick 21600), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 1, step 0: walked segment in bar 2 (tick 2400), outside bars 1 to 1 and the next downbeat
+== mutant 16: every growth step's facts one bar too wide
+   composing: exit 1, failed 3: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, EveryStepOfAGrowthByBoundariesReadsItsOwnSpanOnly, EveryStepOfAGrowthReadsItsOwnSpanOnly
+      first: two bars in the middle, a tied chain sounding in, the selection's record: place 'modal reading' in bar 12 (tick 21600), outside bars 9 to 11 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 8, step 0: walked segment in bar 9 (tick 15840), outside bars 7 to 8 and the next downbeat
+== mutant 17: a second note at a tied chain's last tick read too
+   composing: exit 1, failed 4: AGrowthToTheLimitReadsEachStepsOwnSpanOnly, APassageUnderAPedalReadsBackToItsStartOnly, TheExceptionsCounted, TheMarksOfARangeReadItOnly
+      first: data/jp_passage.mscx bar 1, step 6: 3 notes read ahead, the tied chains account for 2, outside bars 1 to 7 and the next downbeat
+   notation: exit 1, failed 1: EachStepOfAReadingReadsItsOwnBarsOnly
+      first: ../../../composing/tests/data/jp_passage.mscx bar 8, step 0: 2 notes read ahead, the tied chains account for 1, outside bars 7 to 8 and the next downbeat

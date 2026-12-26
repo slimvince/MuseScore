@@ -1,0 +1,72 @@
+Note: Google Test filter = NotationStatusBarPassage.*:NotationNoteSeam*
+[==========] Running 22 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from NotationNoteSeamRecordArm
+[ RUN      ] NotationNoteSeamRecordArm.CarriageEqualsRecordCommittedFacts
+[       OK ] NotationNoteSeamRecordArm.CarriageEqualsRecordCommittedFacts (159 ms)
+[ RUN      ] NotationNoteSeamRecordArm.CarriageOrderingCommittedThenDescendingScore
+[       OK ] NotationNoteSeamRecordArm.CarriageOrderingCommittedThenDescendingScore (138 ms)
+[ RUN      ] NotationNoteSeamRecordArm.StatusBarRendersRecordCommittedSymbol
+[       OK ] NotationNoteSeamRecordArm.StatusBarRendersRecordCommittedSymbol (1073 ms)
+[ RUN      ] NotationNoteSeamRecordArm.HarmonyWriteUsesRecordCarriage
+[       OK ] NotationNoteSeamRecordArm.HarmonyWriteUsesRecordCarriage (92 ms)
+[ RUN      ] NotationNoteSeamRecordArm.ContextMenuScoreSuffixIsRecordContentScore
+[       OK ] NotationNoteSeamRecordArm.ContextMenuScoreSuffixIsRecordContentScore (92 ms)
+[ RUN      ] NotationNoteSeamRecordArm.EdgesYieldNothingNoPartial
+[       OK ] NotationNoteSeamRecordArm.EdgesYieldNothingNoPartial (47 ms)
+[----------] 6 tests from NotationNoteSeamRecordArm (1604 ms total)
+
+[----------] 6 tests from NotationNoteSeamRecordCache
+[ RUN      ] NotationNoteSeamRecordCache.TwoTicksOfOneScoreProduceOnce
+[       OK ] NotationNoteSeamRecordCache.TwoTicksOfOneScoreProduceOnce (48 ms)
+[ RUN      ] NotationNoteSeamRecordCache.EditBetweenQueriesProducesAgain
+[       OK ] NotationNoteSeamRecordCache.EditBetweenQueriesProducesAgain (137 ms)
+[ RUN      ] NotationNoteSeamRecordCache.UndoThenNewEditAndRedoProduceAgain
+[       OK ] NotationNoteSeamRecordCache.UndoThenNewEditAndRedoProduceAgain (275 ms)
+[ RUN      ] NotationNoteSeamRecordCache.OpenCommandProducesOnEveryQueryAndStoresNothing
+[       OK ] NotationNoteSeamRecordCache.OpenCommandProducesOnEveryQueryAndStoresNothing (316 ms)
+[ RUN      ] NotationNoteSeamRecordCache.CachedContextEqualsFreshProduce
+[       OK ] NotationNoteSeamRecordCache.CachedContextEqualsFreshProduce (226 ms)
+[ RUN      ] NotationNoteSeamRecordCache.DeletedScoreNeverServesItsRecord
+[ NOTE     ] note seam record cache: the deleted score's address was REUSED by a later load
+[       OK ] NotationNoteSeamRecordCache.DeletedScoreNeverServesItsRecord (185 ms)
+[----------] 6 tests from NotationNoteSeamRecordCache (1189 ms total)
+
+[----------] 3 tests from NotationNoteSeamSkipDecode
+[ RUN      ] NotationNoteSeamSkipDecode.NothingShownDoesNotDecode
+[       OK ] NotationNoteSeamSkipDecode.NothingShownDoesNotDecode (3 ms)
+[ RUN      ] NotationNoteSeamSkipDecode.SomethingShownDecodesAsBefore
+[       OK ] NotationNoteSeamSkipDecode.SomethingShownDecodesAsBefore (738 ms)
+[ RUN      ] NotationNoteSeamSkipDecode.ShownResultUnchangedBySkippedCall
+[ NOTE     ] status bar skip decode: shown text at tick 3840: Chord: G / V (-1.33) | Em7/G / iii65 (-1.77) | G7 / V7 (-1.80) in key: C maj
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 67: 2
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 71: -11.699999999999999
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 0 pitch 74: 4
+[ NOTE     ] status bar skip decode: tuning at tick 3840 track 4 pitch 67: 0
+[       OK ] NotationNoteSeamSkipDecode.ShownResultUnchangedBySkippedCall (274 ms)
+[ DISABLED ] NotationNoteSeamSkipDecode.DISABLED_StatusBarQueryTimingOnLargeScore
+[----------] 3 tests from NotationNoteSeamSkipDecode (1016 ms total)
+
+[----------] 7 tests from NotationStatusBarPassage
+[ RUN      ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage
+[       OK ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage (528 ms)
+[ RUN      ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed
+[       OK ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed (302 ms)
+[ RUN      ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd (322 ms)
+[ RUN      ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd (224 ms)
+[ RUN      ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd (187 ms)
+[ RUN      ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd (268 ms)
+[ RUN      ] NotationStatusBarPassage.EachFinishedStepIsReadOnce
+[       OK ] NotationStatusBarPassage.EachFinishedStepIsReadOnce (531 ms)
+[----------] 7 tests from NotationStatusBarPassage (2364 ms total)
+
+[----------] Global test environment tear-down
+[==========] 22 tests from 4 test suites ran. (6175 ms total)
+[  PASSED  ] 22 tests.
+
+  YOU HAVE 1 DISABLED TEST
+

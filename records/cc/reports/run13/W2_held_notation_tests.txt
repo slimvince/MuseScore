@@ -1,0 +1,36 @@
+Note: Google Test filter = Notation_ImplodeSounding*
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Notation_ImplodeSoundingTests
+[ RUN      ] Notation_ImplodeSoundingTests.TheChordTrackWritesWhatSounds
+C:\w13\W2\src\notation\tests\notationimplode_sounding_tests.cpp(91): error: Expected equality of these values:
+  writtenAt(score, 0)
+    Which is: { 45, 48, 64, 65 }
+  (std::set<int> { 48, 55, 62, 64 })
+    Which is: { 48, 55, 62, 64 }
+the upbeat's G3 and D4 too
+
+C:\w13\W2\src\notation\tests\notationimplode_sounding_tests.cpp(92): error: Expected equality of these values:
+  writtenAt(score, 8160).count(45)
+    Which is: 0
+  1u
+    Which is: 1
+A2, struck three bars before, held by the pedal
+
+C:\w13\W2\src\notation\tests\notationimplode_sounding_tests.cpp(93): error: Expected equality of these values:
+  writtenAt(score, 14880).count(59)
+    Which is: 0
+  1u
+    Which is: 1
+B3, tied over a gap in its voice
+
+[  FAILED  ] Notation_ImplodeSoundingTests.TheChordTrackWritesWhatSounds (417 ms)
+[----------] 1 test from Notation_ImplodeSoundingTests (417 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (417 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Notation_ImplodeSoundingTests.TheChordTrackWritesWhatSounds
+
+ 1 FAILED TEST

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" disabled="0" errors="0" time="12.431" timestamp="2026-12-26T00:06:47.809" name="AllTests">
+  <testsuite name="NotationStatusBarPassage" tests="1" failures="0" disabled="0" skipped="0" errors="0" time="12.431" timestamp="2026-12-26T00:06:47.809">
+    <testcase name="EachStepOfAReadingReadsItsOwnBarsOnly" file="C:\w13\G2\src\notation\tests\notationstatusbar_passage_tests.cpp" line="378" status="run" result="completed" time="12.431" timestamp="2026-12-26T00:06:47.809" classname="NotationStatusBarPassage">
+      <properties>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 0: an entry of the time-signature map" value="2 in bars 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 0: the score&apos;s first or last bar" value="1 in bars 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 1: an entry of the time-signature map" value="2 in bars 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 1: the score&apos;s first or last bar" value="1 in bars 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 2: an entry of the time-signature map" value="2 in bars 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 2: the score&apos;s first or last bar" value="1 in bars 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 3: an entry of the time-signature map" value="2 in bars 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 1, step 3: the score&apos;s first or last bar" value="1 in bars 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 0: a tied chain followed ahead from a note in the bound" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 0: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 0: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 1: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 1: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 2: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 8, step 2: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 0: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 0: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 1: a tied chain followed back from a note in the bound" value="2 in bars 8 9"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 1: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 1: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 2: a tied chain followed back from a note in the bound" value="1 in bars 8"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 2: an entry of the time-signature map" value="2 in bars 1 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 12, step 2: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 0: an entry of the time-signature map" value="2 in bars 1 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 0: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 1: an entry of the time-signature map" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 1: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 2: an entry of the time-signature map" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 15, step 2: the score&apos;s first or last bar" value="2 in bars 1 20"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 0: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 0: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 1: an entry of the time-signature map" value="3 in bars 1 15 17"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 1: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 2: an entry of the time-signature map" value="2 in bars 1 15"/>
+        <property name="../../../composing/tests/data/jp_passage.mscx bar 20, step 2: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 0: the score&apos;s first or last bar" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 1: the end stored in a line that overlaps the bound" value="1 in bars 9"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 1: the score&apos;s first or last bar" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 2: the end stored in a line that overlaps the bound" value="1 in bars 9"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 2: the score&apos;s first or last bar" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 3: the end stored in a line that overlaps the bound" value="1 in bars 9"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 1, step 3: the score&apos;s first or last bar" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: the bars back to the start of a sustain pedal that sounds in" value="5 in bars 3 4"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: the beat of a note that sounds in by a tie or a pedal" value="5 in bars 3 4"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: the end stored in a line that overlaps the bound" value="1 in bars 3 9"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 0: the score&apos;s first or last bar" value="2 in bars 1 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 1: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 1: the bars back to the start of a sustain pedal that sounds in" value="3 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 1: the beat of a note that sounds in by a tie or a pedal" value="3 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 1: the end stored in a line that overlaps the bound" value="1 in bars 3 9"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 1: the score&apos;s first or last bar" value="2 in bars 1 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 2: a tied chain followed ahead from a note in the bound" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 2: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 6, step 2: the score&apos;s first or last bar" value="2 in bars 1 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: a tied chain followed ahead from a note in the bound" value="1 in bars 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: the bars back to the start of a sustain pedal that sounds in" value="6 in bars 4 5 6"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: the beat of a note that sounds in by a tie or a pedal" value="6 in bars 4 5 6"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: the end stored in a line that overlaps the bound" value="1 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 0: the score&apos;s first or last bar" value="2 in bars 1 10"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 1: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 1: the bars back to the start of a sustain pedal that sounds in" value="7 in bars 3 4 5"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 1: the beat of a note that sounds in by a tie or a pedal" value="7 in bars 3 4 5"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 1: the end stored in a line that overlaps the bound" value="1 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 1: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 2: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 2: the bars back to the start of a sustain pedal that sounds in" value="5 in bars 3 4"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 2: the beat of a note that sounds in by a tie or a pedal" value="5 in bars 3 4"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 2: the end stored in a line that overlaps the bound" value="1 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 2: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 3: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 3: the bars back to the start of a sustain pedal that sounds in" value="3 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 3: the beat of a note that sounds in by a tie or a pedal" value="3 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 3: the end stored in a line that overlaps the bound" value="1 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 3: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 4: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 4: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 5: an entry of the time-signature map" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 8, step 5: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 10, step 0: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 10, step 0: the score&apos;s first or last bar" value="1 in bars 1"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 10, step 1: an entry of the time-signature map" value="2 in bars 1 2"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 10, step 1: the end stored in a line that overlaps the bound" value="1 in bars 3"/>
+        <property name="../../../composing/tests/data/rt_sounding.mscx bar 10, step 1: the score&apos;s first or last bar" value="1 in bars 1"/>
+      </properties>
+    </testcase>
+  </testsuite>
+</testsuites>

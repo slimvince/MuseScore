@@ -1,0 +1,40 @@
+2026-12-26T00:47:01+01:00
+build C:/w13/G2: exit 0, 62 s
+ * OPUS_ASSERTIONS, additional software error checking.
+fb6dfb69b9d9eeb8a1cba17e499c6471cab66b5c rc 0
+final exit:0
+2026-12-26T00:58:46+01:00
+before bach_chorale_001 exit 0 complete 16 s
+after bach_chorale_001 exit 0 complete 7 s
+before bach_chorale_003 exit 0 complete 10 s
+after bach_chorale_003 exit 0 complete 2 s
+before bach_bwv806_prelude exit 0 complete 62 s
+after bach_bwv806_prelude exit 0 complete 9 s
+before bach_bwv806_gigue exit 0 complete 51 s
+after bach_bwv806_gigue exit 0 complete 8 s
+before mozart_k279_1 exit 0 complete 77 s
+after mozart_k279_1 exit 0 complete 7 s
+before mozart_k280_1 exit 0 complete 70 s
+after mozart_k280_1 exit 0 complete 4 s
+before chopin_bi105_op30_1 exit 0 complete 24 s
+after chopin_bi105_op30_1 exit 0 complete 4 s
+before chopin_bi105_op30_2 exit 0 complete 30 s
+after chopin_bi105_op30_2 exit 0 complete 2 s
+before corelli_op01n08a exit 0 complete 7 s
+after corelli_op01n08a exit 0 complete 4 s
+before schumann_kinderszenen_n01 exit 0 complete 8 s
+after schumann_kinderszenen_n01 exit 0 complete 4 s
+before bach_chorale_137 exit 0 complete 14 s
+after bach_chorale_137 exit 0 complete 9 s
+before bach_suites_BWV813_04_Air exit 0 complete 26 s
+after bach_suites_BWV813_04_Air exit 0 complete 11 s
+before cpe_bach_wq56n01 exit 0 complete 103 s
+after cpe_bach_wq56n01 exit 0 complete 6 s
+before dvorak_op08n04 exit 0 complete 41 s
+after dvorak_op08n04 exit 0 complete 3 s
+before bach_mass_bwv232_part1 exit 0 complete 905 s
+after bach_mass_bwv232_part1 exit 0 complete 28 s
+timing done, not complete: 0
+timing exit:0
+2026-12-26T01:25:25+01:00
+CLOSE_DONE

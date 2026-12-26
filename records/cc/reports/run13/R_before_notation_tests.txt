@@ -1,0 +1,41 @@
+Note: Google Test filter = NotationStatusBarPassage.*
+[==========] Running 9 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 9 tests from NotationStatusBarPassage
+[ RUN      ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage
+[       OK ] NotationStatusBarPassage.ASelectedNoteIsReadFromItsPassage (869 ms)
+[ RUN      ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed
+[       OK ] NotationStatusBarPassage.TheConfiguredSettingsAreUsed (502 ms)
+[ RUN      ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.ADragIsReadOnceAtItsEnd (515 ms)
+[ RUN      ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.NoteInputIsReadOnceAtItsEnd (379 ms)
+[ RUN      ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.TextEditingIsReadOnceAtItsEnd (301 ms)
+[ RUN      ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd
+[       OK ] NotationStatusBarPassage.MovingAGripIsReadOnceAtItsEnd (437 ms)
+[ RUN      ] NotationStatusBarPassage.EachFinishedStepIsReadOnce
+[       OK ] NotationStatusBarPassage.EachFinishedStepIsReadOnce (884 ms)
+[ RUN      ] NotationStatusBarPassage.AChangeThatSignalsBeforeItEndsIsReadOnceAtItsEnd
+C:\s\MS\src\notation\tests\notationstatusbar_passage_tests.cpp(217): error: Expected equality of these values:
+  d.span
+    Which is: 0
+  one.span
+    Which is: 3
+the command closed
+
+C:\s\MS\src\notation\tests\notationstatusbar_passage_tests.cpp(219): error: Expected: (text().find(reading)) != (std::string::npos), actual: 18446744073709551615 vs 18446744073709551615
+the command closed: Note; Pitch: F4; Duration: Whole; Voice: 1; Measure: 2; Beat: 1; Staff 1
+
+[  FAILED  ] NotationStatusBarPassage.AChangeThatSignalsBeforeItEndsIsReadOnceAtItsEnd (289 ms)
+[ RUN      ] NotationStatusBarPassage.EachStepOfAReadingReadsItsOwnBarsOnly
+[       OK ] NotationStatusBarPassage.EachStepOfAReadingReadsItsOwnBarsOnly (12098 ms)
+[----------] 9 tests from NotationStatusBarPassage (16286 ms total)
+
+[----------] Global test environment tear-down
+[==========] 9 tests from 1 test suite ran. (16286 ms total)
+[  PASSED  ] 8 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] NotationStatusBarPassage.AChangeThatSignalsBeforeItEndsIsReadOnceAtItsEnd
+
+ 1 FAILED TEST

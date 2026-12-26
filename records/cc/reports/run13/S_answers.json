@@ -1,0 +1,595 @@
+{
+ "_about": "answers.py - piece S, item 6: the status bar's text on run 11's clicks before (the whole score) and after (the passage).\nusage: answers.py <before dir> <after dir> <out prefix> [procs]     -> <out prefix>.json, .md, .differ.tsv\nTexts: S/P/drive.py --clicks (one line a click). Graders: run 11's, unchanged (records/cc/reports/run11/M_scripts), modules from C:/w13/S/tools.\nText graded: the root of the first chord shown and the key shown, at the click's tick (one tick: right, wrong or not graded) and\nover the clicked note's range (run 11's measure of ticks). Numerals: the text's are written in another notation than the graders\nread, so they come from run 11's stored readings, joined on the click, and only where root and key are the text's.\nIntervals: 95 %, percentile, 2,000 resamplings of pieces, seed 20261224.",
+ "files_missing": [],
+ "i": {
+  "pieces": 316,
+  "clicks": 2528,
+  "no chord shown before": {
+   "count": 0,
+   "of": 2528,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "no chord shown after": {
+   "count": 0,
+   "of": 2528,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "a chord before, none after": {
+   "count": 0,
+   "of": 2528,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "a chord after, none before": {
+   "count": 0,
+   "of": 2528,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "text changed (scores included)": {
+   "count": 41,
+   "of": 2528,
+   "share": [
+    0.016218354430379747,
+    0.011075949367088608,
+    0.022151898734177215
+   ]
+  },
+  "first chord or key changed, of all clicks": {
+   "count": 33,
+   "of": 2528,
+   "share": [
+    0.01305379746835443,
+    0.00870253164556962,
+    0.01819620253164557
+   ]
+  },
+  "first chord or key changed, of clicks with a chord in both": {
+   "count": 33,
+   "of": 2528,
+   "share": [
+    0.01305379746835443,
+    0.00870253164556962,
+    0.01819620253164557
+   ]
+  },
+  "first chord changed, of clicks with a chord in both": {
+   "count": 17,
+   "of": 2528,
+   "share": [
+    0.006724683544303798,
+    0.003560126582278481,
+    0.010680379746835443
+   ]
+  },
+  "root changed, of clicks with a chord in both": {
+   "count": 4,
+   "of": 2528,
+   "share": [
+    0.0015822784810126582,
+    0.0,
+    0.003955696202531646
+   ]
+  },
+  "key changed, of clicks with a chord in both": {
+   "count": 25,
+   "of": 2528,
+   "share": [
+    0.009889240506329115,
+    0.006329113924050633,
+    0.014240506329113924
+   ]
+  },
+  "text with numerals changed, scores left out, of clicks with a chord in both": {
+   "count": 38,
+   "of": 2528,
+   "share": [
+    0.015031645569620253,
+    0.009889240506329115,
+    0.020569620253164556
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, before": {
+   "count": 2528,
+   "of": 2528,
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, after": {
+   "count": 2527,
+   "of": 2528,
+   "share": [
+    0.9996044303797469,
+    0.9988132911392406,
+    1.0
+   ]
+  },
+  "root, at the click's tick": {
+   "clicks": 2528,
+   "before": [
+    0.8417721518987342,
+    0.8263449367088608,
+    0.8568037974683544
+   ],
+   "after": [
+    0.8417721518987342,
+    0.8259493670886076,
+    0.8568037974683544
+   ],
+   "difference": [
+    0.0,
+    -0.0011867088607594445,
+    0.0011867088607594445
+   ],
+   "right_to_wrong": 2,
+   "wrong_to_right": 2
+  },
+  "root, over the note's ticks": {
+   "clicks": 2528,
+   "before": [
+    0.8474637246672263,
+    0.8330578512396695,
+    0.8605947955390335
+   ],
+   "after": [
+    0.8474637246672263,
+    0.8330733229329174,
+    0.8608410306271269
+   ],
+   "difference": [
+    0.0,
+    -0.001425347428435697,
+    0.0014381591562798723
+   ],
+   "right_to_wrong": 2,
+   "wrong_to_right": 1
+  },
+  "root, at the click's tick, clicks with a chord only after": {
+   "clicks": 0,
+   "after": [
+    null,
+    null,
+    null
+   ]
+  },
+  "local key, at the click's tick": {
+   "clicks": 2528,
+   "before": [
+    0.8520569620253164,
+    0.8346518987341772,
+    0.8686708860759493
+   ],
+   "after": [
+    0.8520569620253164,
+    0.8350474683544303,
+    0.867879746835443
+   ],
+   "difference": [
+    0.0,
+    -0.0035601265822784445,
+    0.0035601265822785555
+   ],
+   "right_to_wrong": 11,
+   "wrong_to_right": 11
+  },
+  "local key, over the note's ticks": {
+   "clicks": 2528,
+   "before": [
+    0.8377503297757525,
+    0.8152147828173746,
+    0.8583797155225726
+   ],
+   "after": [
+    0.8377503297757525,
+    0.8155984745971214,
+    0.8579228486646884
+   ],
+   "difference": [
+    0.0,
+    -0.005004170141784781,
+    0.005194191949002391
+   ],
+   "right_to_wrong": 11,
+   "wrong_to_right": 11
+  },
+  "local key, at the click's tick, clicks with a chord only after": {
+   "clicks": 0,
+   "after": [
+    null,
+    null,
+    null
+   ]
+  },
+  "numeral, from run 11's stored readings, over the note's ticks": {
+   "clicks": 2527,
+   "before": [
+    0.7216556688662268,
+    0.6994900437105391,
+    0.742426042532969
+   ],
+   "after": [
+    0.7274145170965807,
+    0.7047926377435162,
+    0.7479873139790193
+   ],
+   "difference": [
+    0.005758848230353886,
+    0.00048048048048043857,
+    0.011274509803921529
+   ]
+  }
+ },
+ "ii": {
+  "pieces": 586,
+  "clicks": 4674,
+  "no chord shown before": {
+   "count": 416,
+   "of": 4674,
+   "share": [
+    0.08900299529311083,
+    0.06672369546621043,
+    0.11149228130360206
+   ]
+  },
+  "no chord shown after": {
+   "count": 12,
+   "of": 4674,
+   "share": [
+    0.0025673940949935813,
+    0.0010702054794520547,
+    0.00448526270824434
+   ]
+  },
+  "a chord before, none after": {
+   "count": 0,
+   "of": 4674,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "a chord after, none before": {
+   "count": 404,
+   "of": 4674,
+   "share": [
+    0.08643560119811725,
+    0.0645575032064985,
+    0.10902094912355707
+   ]
+  },
+  "text changed (scores included)": {
+   "count": 704,
+   "of": 4674,
+   "share": [
+    0.15062045357295678,
+    0.12852263023057217,
+    0.17372700042789901
+   ]
+  },
+  "first chord or key changed, of all clicks": {
+   "count": 623,
+   "of": 4674,
+   "share": [
+    0.13329054343175012,
+    0.11096829477292203,
+    0.15636363636363637
+   ]
+  },
+  "first chord or key changed, of clicks with a chord in both": {
+   "count": 219,
+   "of": 4258,
+   "share": [
+    0.051432597463597934,
+    0.04426419466975666,
+    0.05947084991805198
+   ]
+  },
+  "first chord changed, of clicks with a chord in both": {
+   "count": 173,
+   "of": 4258,
+   "share": [
+    0.04062940347581024,
+    0.0343859649122807,
+    0.04735840076154212
+   ]
+  },
+  "root changed, of clicks with a chord in both": {
+   "count": 51,
+   "of": 4258,
+   "share": [
+    0.011977454203851573,
+    0.008968609865470852,
+    0.015410146989094358
+   ]
+  },
+  "key changed, of clicks with a chord in both": {
+   "count": 86,
+   "of": 4258,
+   "share": [
+    0.020197275716298733,
+    0.015679850222326236,
+    0.025011798017932987
+   ]
+  },
+  "text with numerals changed, scores left out, of clicks with a chord in both": {
+   "count": 268,
+   "of": 4258,
+   "share": [
+    0.06294034758102396,
+    0.05510721697025594,
+    0.07198892478080296
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, before": {
+   "count": 4258,
+   "of": 4258,
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, after": {
+   "count": 4662,
+   "of": 4662,
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "root, at the click's tick": {
+   "clicks": 4258,
+   "before": [
+    0.6178957256928135,
+    0.60050022737608,
+    0.6352392065344225
+   ],
+   "after": [
+    0.6197745420385158,
+    0.6020168855534709,
+    0.636789141118652
+   ],
+   "difference": [
+    0.0018788163457023055,
+    -0.0011693171188026374,
+    0.004937691041617676
+   ],
+   "right_to_wrong": 15,
+   "wrong_to_right": 23
+  },
+  "root, over the note's ticks": {
+   "clicks": 4258,
+   "before": [
+    0.6553023637854477,
+    0.6353010680524129,
+    0.6751379177241782
+   ],
+   "after": [
+    0.6577814853785255,
+    0.6376972930465739,
+    0.6774829021188973
+   ],
+   "difference": [
+    0.0024791215930778376,
+    -0.0015798589054343282,
+    0.006840033067709528
+   ],
+   "right_to_wrong": 15,
+   "wrong_to_right": 23
+  },
+  "root, at the click's tick, clicks with a chord only after": {
+   "clicks": 404,
+   "after": [
+    0.5915841584158416,
+    0.5393258426966292,
+    0.6445623342175066
+   ]
+  },
+  "local key, at the click's tick": {
+   "clicks": 4258,
+   "before": [
+    0.6387975575387506,
+    0.617269544924154,
+    0.6601461230261607
+   ],
+   "after": [
+    0.6333959605448567,
+    0.6121240824058726,
+    0.6545541477408559
+   ],
+   "difference": [
+    -0.005401596993893865,
+    -0.009323452067893867,
+    -0.0014302741358760418
+   ],
+   "right_to_wrong": 43,
+   "wrong_to_right": 20
+  },
+  "local key, over the note's ticks": {
+   "clicks": 4258,
+   "before": [
+    0.6562234856877034,
+    0.6291255872094196,
+    0.6835415712030956
+   ],
+   "after": [
+    0.6492384893600803,
+    0.6245893074999698,
+    0.6755436276076058
+   ],
+   "difference": [
+    -0.006984996327623061,
+    -0.01682947669853585,
+    0.0012428086898339519
+   ],
+   "right_to_wrong": 43,
+   "wrong_to_right": 20
+  },
+  "local key, at the click's tick, clicks with a chord only after": {
+   "clicks": 404,
+   "after": [
+    0.5965346534653465,
+    0.5210918114143921,
+    0.6643356643356644
+   ]
+  },
+  "numeral, from run 11's stored readings, over the note's ticks": {
+   "clicks": 4258,
+   "before": [
+    0.23529713483358183,
+    0.2135503980191943,
+    0.25797878386449447
+   ],
+   "after": [
+    0.23818588140252742,
+    0.21649430384781046,
+    0.2607382255450925
+   ],
+   "difference": [
+    0.0028887465689455827,
+    -0.0050547559057357305,
+    0.010889767136258555
+   ]
+  }
+ },
+ "iii": {
+  "pieces": 23,
+  "clicks": 184,
+  "no chord shown before": {
+   "count": 104,
+   "of": 184,
+   "share": [
+    0.5652173913043478,
+    0.34782608695652173,
+    0.7391304347826086
+   ]
+  },
+  "no chord shown after": {
+   "count": 2,
+   "of": 184,
+   "share": [
+    0.010869565217391304,
+    0.0,
+    0.02717391304347826
+   ]
+  },
+  "a chord before, none after": {
+   "count": 0,
+   "of": 184,
+   "share": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "a chord after, none before": {
+   "count": 102,
+   "of": 184,
+   "share": [
+    0.5543478260869565,
+    0.3423913043478261,
+    0.7336956521739131
+   ]
+  },
+  "text changed (scores included)": {
+   "count": 105,
+   "of": 184,
+   "share": [
+    0.5706521739130435,
+    0.3695652173913043,
+    0.7445652173913043
+   ]
+  },
+  "first chord or key changed, of all clicks": {
+   "count": 105,
+   "of": 184,
+   "share": [
+    0.5706521739130435,
+    0.3695652173913043,
+    0.7445652173913043
+   ]
+  },
+  "first chord or key changed, of clicks with a chord in both": {
+   "count": 3,
+   "of": 80,
+   "share": [
+    0.0375,
+    0.0,
+    0.09375
+   ]
+  },
+  "first chord changed, of clicks with a chord in both": {
+   "count": 1,
+   "of": 80,
+   "share": [
+    0.0125,
+    0.0,
+    0.0375
+   ]
+  },
+  "root changed, of clicks with a chord in both": {
+   "count": 1,
+   "of": 80,
+   "share": [
+    0.0125,
+    0.0,
+    0.0375
+   ]
+  },
+  "key changed, of clicks with a chord in both": {
+   "count": 3,
+   "of": 80,
+   "share": [
+    0.0375,
+    0.0,
+    0.09375
+   ]
+  },
+  "text with numerals changed, scores left out, of clicks with a chord in both": {
+   "count": 4,
+   "of": 80,
+   "share": [
+    0.05,
+    0.0,
+    0.109375
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, before": {
+   "count": 80,
+   "of": 80,
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "root and key of the text equal run 11's stored reading, after": {
+   "count": 182,
+   "of": 182,
+   "share": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

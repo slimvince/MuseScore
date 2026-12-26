@@ -1,0 +1,498 @@
+FFFFFFFFFFFFFFFFEFFFFFFFFFFFFFFFFEFFFEEEEEFFFFFFE
+======================================================================
+ERROR: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='run_dlc_baseline', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 145, in test_every_caller
+    commands = _commands(call)
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 96, in _commands
+    call()
+    ~~~~^^
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 133, in <lambda>
+    yield "run_dlc_baseline", lambda: dlc._run_one(exe, score, out, bash, 1, "ov.txt", True)
+                                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _run_one() takes from 5 to 6 positional arguments but 7 were given
+
+======================================================================
+ERROR: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='run_dlc_baseline', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 145, in test_every_caller
+    commands = _commands(call)
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 96, in _commands
+    call()
+    ~~~~^^
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 133, in <lambda>
+    yield "run_dlc_baseline", lambda: dlc._run_one(exe, score, out, bash, 1, "ov.txt", True)
+                                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _run_one() takes from 5 to 6 positional arguments but 7 were given
+
+======================================================================
+ERROR: test_files_of_the_other_analysis_are_not_scored (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_files_of_the_other_analysis_are_not_scored) (observed='legacy')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 300, in test_files_of_the_other_analysis_are_not_scored
+    self.assertEqual((code, self.scored, rec["inference_arm"]), (1, [], observed), err)
+                                         ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'inference_arm'
+
+======================================================================
+ERROR: test_files_of_the_other_analysis_are_not_scored (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_files_of_the_other_analysis_are_not_scored) (observed='mixed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 300, in test_files_of_the_other_analysis_are_not_scored
+    self.assertEqual((code, self.scored, rec["inference_arm"]), (1, [], observed), err)
+                                         ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'inference_arm'
+
+======================================================================
+ERROR: test_the_record_names_the_analysis (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_the_record_names_the_analysis) (args=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 289, in test_the_record_names_the_analysis
+    self.assertEqual((code, self.launched, rec["inference_arm"]), (0, [launched], arm), err)
+                                           ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'inference_arm'
+
+======================================================================
+ERROR: test_the_record_names_the_analysis (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_the_record_names_the_analysis) (args=('--legacy-analysis',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 289, in test_the_record_names_the_analysis
+    self.assertEqual((code, self.launched, rec["inference_arm"]), (0, [launched], arm), err)
+                                           ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'inference_arm'
+
+======================================================================
+ERROR: test_the_record_names_the_analysis (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_the_record_names_the_analysis) (args=('--legacy-analysis', '--param-override', 'ov.txt'))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 289, in test_the_record_names_the_analysis
+    self.assertEqual((code, self.launched, rec["inference_arm"]), (0, [launched], arm), err)
+                                           ~~~^^^^^^^^^^^^^^^^^
+KeyError: 'inference_arm'
+
+======================================================================
+ERROR: test_the_measurement_demands_the_old_arm (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_the_measurement_demands_the_old_arm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 163, in test_the_measurement_demands_the_old_arm
+    self.assertEqual(commands[0][commands[0].index("--expect-arm") + 1], rbp.ARM_LEGACY)
+                                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+ValueError: list.index(x): x not in list
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='check_parity', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json', '--preset', 'Baroque', '--dump-regions', 'batch']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_fanout', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/Baroque_s.fanout.json', '--preset', 'Baroque', '--dump-fanout']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_joint_probe', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/Baroque_s.joint.json', '--preset', 'Baroque', '--dump-joint-probe']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='classify_key_disagreement', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/Baroque_s.joint.json', '--preset', 'Baroque', '--dump-joint-probe']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_l6_oracle --dump-fullspine', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--dump-fullspine', '>', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_l6_oracle --dump-l6', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--dump-l6', '>', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_progressions_oracle', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--dump-progressions', '>', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='decode_chord_corpus', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--decode-chords', '--preset', 'Baroque']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='decode_keymode_corpus', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--decode-keymode', '--preset', 'Baroque']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='c1_gen_substrate fs', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--preset', 'Baroque', '--dump-fullspine', '>', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='c1_gen_substrate km', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json', '--preset', 'Baroque', '--dump-region-keymargin']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_l3_firerate', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\w13\\K\\ninja_build_rel\\batch_analyze.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--preset', 'Baroque', '--decode-keymode']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='survey_1pc_dominant_slices', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\ninja_build_rel\\batch_analyze.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\c\\s.json', '--preset', 'Baroque', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2b_snapshot_preview None', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/s.mscx', 'o.json', '--preset', 'Default', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2b_snapshot_preview ov.txt', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/s.mscx', 'o.json', '--preset', 'Default', '--dump-regions', 'notation', '--param-override', 'ov.txt']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2d_surface snapshots', bash=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/tools/dcml/bach_chorales/MS3/001 Aus meines Herzens Grunde.mscx', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/snap/base_0.json', '--preset', 'Default', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='check_parity', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\o.json', '--preset', 'Baroque', '--dump-regions', 'batch']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_fanout', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\Baroque_s.fanout.json', '--preset', 'Baroque', '--dump-fanout']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_joint_probe', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\Baroque_s.joint.json', '--preset', 'Baroque', '--dump-joint-probe']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='classify_key_disagreement', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\Baroque_s.joint.json', '--preset', 'Baroque', '--dump-joint-probe']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_l6_oracle --dump-fullspine', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--dump-fullspine']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_l6_oracle --dump-l6', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--dump-l6']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='compare_progressions_oracle', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--dump-progressions']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='decode_chord_corpus', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--decode-chords', '--preset', 'Baroque']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='decode_keymode_corpus', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\ba.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--decode-keymode', '--preset', 'Baroque']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='c1_gen_substrate fs', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '--preset', 'Baroque', '--dump-fullspine', '>', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='c1_gen_substrate km', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/ba.exe', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/s.xml', '/c/Users/vince/AppData/Local/Temp/tmp0adoku2a/o.json', '--preset', 'Baroque', '--dump-region-keymargin']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='measure_l3_firerate', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\w13\\K\\ninja_build_rel\\batch_analyze.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', '--preset', 'Baroque', '--decode-keymode']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='survey_1pc_dominant_slices', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\ninja_build_rel\\batch_analyze.exe', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\s.xml', 'C:\\Users\\vince\\AppData\\Local\\Temp\\tmp0adoku2a\\c\\s.json', '--preset', 'Baroque', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2b_snapshot_preview None', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/s.mscx', 'o.json', '--preset', 'Default', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2b_snapshot_preview ov.txt', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/s.mscx', 'o.json', '--preset', 'Default', '--dump-regions', 'notation', '--param-override', 'ov.txt']
+
+======================================================================
+FAIL: test_every_caller (tools.tests.test_legacy_callers_give_the_flag.EveryCallerGivesTheFlag.test_every_caller) (caller='stage5_2_2d_surface snapshots', bash=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 149, in test_every_caller
+    self.assertIn(FLAG, words)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:/w13/K/ninja_build_rel/batch_analyze.exe', 'C:/w13/K/tools/dcml/bach_chorales/MS3/001 Aus meines Herzens Grunde.mscx', 'C:/Users/vince/AppData/Local/Temp/tmp0adoku2a/snap/base_0.json', '--preset', 'Default', '--dump-regions', 'notation']
+
+======================================================================
+FAIL: test_classify_key_disagreement (tools.tests.test_legacy_callers_give_the_flag.ReadersOfTheCorpusRefuseTheOtherAnalysis.test_classify_key_disagreement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 232, in test_classify_key_disagreement
+    self._refused(ckd.main)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 206, in _refused
+    call()
+    ~~~~^^
+  File "C:\w13\K\tools\classify_key_disagreement.py", line 830, in main
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as pool:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1175, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1179, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: work was started
+
+======================================================================
+FAIL: test_liveness_before_it_empties_its_ledger (tools.tests.test_legacy_callers_give_the_flag.ReadersOfTheCorpusRefuseTheOtherAnalysis.test_liveness_before_it_empties_its_ledger)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 217, in test_liveness_before_it_empties_its_ledger
+    self._refused(stage5_2_2e_liveness.main)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 206, in _refused
+    call()
+    ~~~~^^
+  File "C:\w13\K\tools\stage5_2_2e_liveness.py", line 82, in main
+    drv.regen(carrier, str(ov).replace("\\", "/"), off_root)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1175, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1179, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: a regen was started
+
+======================================================================
+FAIL: test_an_override_needs_the_flag (tools.tests.test_legacy_callers_give_the_flag.RunDlcBaselineIsOneAnalysis.test_an_override_needs_the_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 278, in test_an_override_needs_the_flag
+    self.assertEqual((code, rec, self.launched), (2, None, []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, {'movements_mscx': 1, 'movements_run':[105 chars]se)]) != (2, None, [])
+
+First differing element 0:
+0
+2
+
++ (2, None, [])
+- (0,
+-  {'analyze_fail': 0,
+-   'analyze_ok': 1,
+-   'elapsed_s': 0.0,
+-   'movements_mscx': 1,
+-   'movements_run': 1,
+-   'score': 'no_scoreable_pairs'},
+-  [('ov.txt', False)])
+
+======================================================================
+FAIL: test_baseline_and_override_regens (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_baseline_and_override_regens) (override=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 158, in test_baseline_and_override_regens
+    self.assertIn(FLAG, commands[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_bach_preset.py', '--preset', 'Baroque', '--corpus-dir', 'C:\\w13\\K\\tools\\corpus', '--output-dir', 'C:\\scratch\\baroque']
+
+======================================================================
+FAIL: test_baseline_and_override_regens (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_baseline_and_override_regens) (override='C:/ov.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 158, in test_baseline_and_override_regens
+    self.assertIn(FLAG, commands[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_bach_preset.py', '--preset', 'Baroque', '--corpus-dir', 'C:\\w13\\K\\tools\\corpus', '--output-dir', 'C:\\scratch\\baroque', '--param-override', 'C:/ov.txt']
+
+======================================================================
+FAIL: test_the_dlc_probes_baselines_too (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_the_dlc_probes_baselines_too) (override=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 183, in test_the_dlc_probes_baselines_too
+    self.assertIn(FLAG, seen[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_dlc_baseline.py', '--corpora', 'corelli,mozart_piano_sonatas,schumann_kinderszenen', '--limit', '12', '--timeout', '120']
+
+======================================================================
+FAIL: test_the_dlc_probes_baselines_too (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_the_dlc_probes_baselines_too) (override=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 183, in test_the_dlc_probes_baselines_too
+    self.assertIn(FLAG, seen[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_dlc_baseline.py', '--corpora', 'corelli,mozart_piano_sonatas,schumann_kinderszenen', '--limit', '12', '--timeout', '120']
+
+======================================================================
+FAIL: test_the_dlc_probes_baselines_too (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_the_dlc_probes_baselines_too) (override='C:/ov.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 183, in test_the_dlc_probes_baselines_too
+    self.assertIn(FLAG, seen[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_dlc_baseline.py', '--corpora', 'corelli,mozart_piano_sonatas,schumann_kinderszenen', '--limit', '12', '--timeout', '120', '--param-override', 'C:/ov.txt']
+
+======================================================================
+FAIL: test_the_dlc_probes_baselines_too (tools.tests.test_legacy_callers_give_the_flag.TheFitDriverIsOneAnalysis.test_the_dlc_probes_baselines_too) (override='C:/ov.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\w13\K\tools\tests\test_legacy_callers_give_the_flag.py", line 183, in test_the_dlc_probes_baselines_too
+    self.assertIn(FLAG, seen[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: '--legacy-analysis' not found in ['C:\\s\\MS\\.venv\\Scripts\\python.exe', 'C:\\w13\\K\\tools\\run_dlc_baseline.py', '--corpora', 'corelli,mozart_piano_sonatas,schumann_kinderszenen', '--limit', '12', '--timeout', '120', '--param-override', 'C:/ov.txt']
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.849s
+
+FAILED (failures=41, errors=8)

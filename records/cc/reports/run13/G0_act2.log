@@ -1,0 +1,20 @@
+P exit:0
+ok add
+2026-12-25T19:36:49+01:00
+start joint: rc 0 wall 874.9s; moved 1
+2026-12-25T19:51:24+01:00
+files: A 705, B 705; only A 0; only B 0
+equal: 705 of 705 common; differing: 0
+RESULT: EQUAL
+build C:/w13/W2: exit 0, 766 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w13/S: exit 0, 766 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w13/K: exit 0, 772 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w13/G: exit 0, 762 s
+ * OPUS_ASSERTIONS, additional software error checking.
+build C:/w13/P: exit 0, 592 s
+ * OPUS_ASSERTIONS, additional software error checking.
+2026-12-25T19:51:28+01:00
+ACT2A_DONE

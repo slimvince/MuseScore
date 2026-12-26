@@ -1,0 +1,1002 @@
+Note: Google Test filter = Notation_DecodeCacheTests.*:Notation_ImplodeTests.*
+[==========] Running 26 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from Notation_DecodeCacheTests
+[ RUN      ] Notation_DecodeCacheTests.CachedEqualsUncachedAcrossWarmSweep
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 0
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 1440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 1680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 1920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 2160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 2400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 2880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 3120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 3360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 3600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 3840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 4320
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 5280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 5760
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 6720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 7200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 8160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 8640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 9120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 9600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 10080
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 11520
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 11760
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 12000
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 12240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 12480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 12960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 13200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 13440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 13680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 13920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 14400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 14640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 14880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 15120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 15360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 15840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 16800
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 17280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 18240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 18720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 18960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 19200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 19440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 19680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 20160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 20400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 20640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 20880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 21120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 21600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 21840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 22080
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 22320
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 22560
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 23040
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 23280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 23520
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 23760
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 24000
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 24480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 24720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 24960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 25200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 25440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 25920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 26640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 26880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 27360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 27840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 28320
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 28560
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 28800
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 30240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 30480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 30720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 30960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 31200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 31680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 31920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyConfidence)
+Expected: true
+byte-identity mismatch at tick 32160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 32400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 32640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 33120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 33360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 33600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 33840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 34080
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 34560
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 34800
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 35040
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 35280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyFifths)
+Expected: true
+byte-identity mismatch at tick 35520
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 36000
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 36240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 36480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 36720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 36960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 37440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 37680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 37920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 38160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 38400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 38880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 39120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 39360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 39600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 39840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 40320
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 41280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 41760
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 42720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 43200
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 43440
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 43680
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 43920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 44160
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 44640
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 44880
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 45120
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 45360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 45600
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 46080
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 46320
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 46560
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 46800
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 47040
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 47520
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 48480
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 48960
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 49920
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 50400
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 51360
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 51840
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 52800
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 53280
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 54240
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 54720
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(123): error: Value of: contextsEqual(cached, uncached)
+  Actual: false (keyMode)
+Expected: true
+byte-identity mismatch at tick 55680
+
+[  FAILED  ] Notation_DecodeCacheTests.CachedEqualsUncachedAcrossWarmSweep (23866 ms)
+[ RUN      ] Notation_DecodeCacheTests.ReclickAddsNoBuilds
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(144): error: Expected: (b1) > (b0), actual: 0 vs 0
+first query must build at least one window section
+
+[  FAILED  ] Notation_DecodeCacheTests.ReclickAddsNoBuilds (7660 ms)
+[ RUN      ] Notation_DecodeCacheTests.InvalidationOnEdit
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(189): error: Expected: (harmonicDecodeCacheBuildCountForTesting()) > (bAfterWarm), actual: 0 vs 0
+an edit that advances the change token must flush the cache (rebuild)
+
+[  FAILED  ] Notation_DecodeCacheTests.InvalidationOnEdit (13383 ms)
+[ RUN      ] Notation_DecodeCacheTests.LifecycleFlushDropsCache
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(222): error: Expected: (harmonicDecodeCacheBuildCountForTesting()) > (bWarm), actual: 0 vs 0
+lifecycle flush must drop the cache so the next query rebuilds
+
+[  FAILED  ] Notation_DecodeCacheTests.LifecycleFlushDropsCache (12913 ms)
+[ RUN      ] Notation_DecodeCacheTests.DistinctScoresDoNotShareCache
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(245): error: Expected: (harmonicDecodeCacheBuildCountForTesting()) > (afterA1), actual: 0 vs 0
+
+C:\w13\S\src\notation\tests\notationdecodecache_tests.cpp(249): error: Expected: (harmonicDecodeCacheBuildCountForTesting()) > (afterB), actual: 0 vs 0
+
+[  FAILED  ] Notation_DecodeCacheTests.DistinctScoresDoNotShareCache (21780 ms)
+[----------] 5 tests from Notation_DecodeCacheTests (79603 ms total)
+
+[----------] 21 tests from Notation_ImplodeTests
+[ RUN      ] Notation_ImplodeTests.ImplodeChordTrackPreservesHalfMeasureHarmonyChanges
+[       OK ] Notation_ImplodeTests.ImplodeChordTrackPreservesHalfMeasureHarmonyChanges (45 ms)
+[ RUN      ] Notation_ImplodeTests.CollectRegionTonesAddsPedalTailOnlyInsidePedaledRegion
+[       OK ] Notation_ImplodeTests.CollectRegionTonesAddsPedalTailOnlyInsidePedaledRegion (6 ms)
+[ RUN      ] Notation_ImplodeTests.ImplodeChordTrackKeepsSustainedSupportAcrossBeatBoundaries
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(698): error: Expected equality of these values:
+  countChordStartsOnStaff(score, kTargetTrebleStaff)
+    Which is: 4
+  3
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(699): error: Expected equality of these values:
+  countChordStartsOnStaff(score, kTargetTrebleStaff + 1)
+    Which is: 4
+  3
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(700): error: Expected equality of these values:
+  countHarmonyAnnotationsOnTrack(score, kTargetTrebleTrack)
+    Which is: 4
+  3
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(706): error: Value of: hasHarmonyAt(score, Fraction(3, 4), kTargetTrebleTrack)
+  Actual: true
+Expected: false
+
+[  FAILED  ] Notation_ImplodeTests.ImplodeChordTrackKeepsSustainedSupportAcrossBeatBoundaries (97 ms)
+[ RUN      ] Notation_ImplodeTests.KeyExposureBucketMirrorsLegacyThresholdsAtSetSite
+[       OK ] Notation_ImplodeTests.KeyExposureBucketMirrorsLegacyThresholdsAtSetSite (259 ms)
+[ RUN      ] Notation_ImplodeTests.ChopinBI16OpeningCollapsesRepeatedTonicRegions
+[       OK ] Notation_ImplodeTests.ChopinBI16OpeningCollapsesRepeatedTonicRegions (174 ms)
+[ RUN      ] Notation_ImplodeTests.MozartK279OpeningPrefersCMajorOverFLydian
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(767): Skipped
+xfail: C->F key regression from a6b08af3fe (L3 decoder wiring). The characteristicPitch/trueLeadingTone scorer terms are hard-gated on a >0.1 window weight (keymodeanalyzer.cpp); C major's leading tone B-nat carries weight 0.093 in the 4-beat decoder window at this opening, just under the gate, so C is denied its anchors and the opening flips to F major (fifths -1). Diagnosis: cc_keyregression_diagnosis_report.md. Fix scheduled: L1/L3 stabilization plan Phase 4c (de-brittle the char/lt presence-gate). Do NOT refresh mozart_k279_1.json or this expectation to the F reading.
+
+[  SKIPPED ] Notation_ImplodeTests.MozartK279OpeningPrefersCMajorOverFLydian (0 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dKeepsLaterDominantEntriesSeparateAcrossSparseGap
+[       OK ] Notation_ImplodeTests.CorelliOp01n08dKeepsLaterDominantEntriesSeparateAcrossSparseGap (120 ms)
+[ RUN      ] Notation_ImplodeTests.NoteContextMatchesRegionalChordOnSustainedSupportFixture
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(881): error: Expected equality of these values:
+  mu::composing::analysis::ChordSymbolFormatter::formatSymbol(context.chordResults.front(), context.keyFifths)
+    Which is: "G"
+  expectedSymbol
+    Which is: "CMaj7"
+
+[  FAILED  ] Notation_ImplodeTests.NoteContextMatchesRegionalChordOnSustainedSupportFixture (82 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dMeasureThreeOpeningNoteGetsRegionalChordContext
+[       OK ] Notation_ImplodeTests.CorelliOp01n08dMeasureThreeOpeningNoteGetsRegionalChordContext (7304 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dOpeningNoteContextMatchesPopulateInCMinor
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(978): error: Expected: (context.keyConfidence) < (0.5), actual: 0.54311745075606765 vs 0.5
+
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningNoteContextMatchesPopulateInCMinor (12215 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dOpeningBarsStatusContextMatchPopulateWithoutForcedKeySignature
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1061): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+1440
+
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningBarsStatusContextMatchPopulateWithoutForcedKeySignature (14615 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackDoesNotLeaveMixedChordRestMeasuresOnBI16
+[       OK ] Notation_ImplodeTests.PopulateChordTrackDoesNotLeaveMixedChordRestMeasuresOnBI16 (21910 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackPreservesCorelliOp01n08dCarryInAndLateDominant
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1136): error: Expected equality of these values:
+  harmonyTextsAt(score, Fraction::fromTicks(1440), targetTrebleTrack)
+    Which is: {}
+  (std::vector<std::string> { "Cm" })
+    Which is: { "Cm" }
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1138): error: Expected equality of these values:
+  harmonyTextsAt(score, Fraction::fromTicks(2880), targetTrebleTrack)
+    Which is: { "Cm/F" }
+  (std::vector<std::string> { "Cm" })
+    Which is: { "Cm" }
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1140): error: Expected equality of these values:
+  harmonyTextsAt(score, Fraction::fromTicks(3840), targetTrebleTrack)
+    Which is: {}
+  (std::vector<std::string> { "G" })
+    Which is: { "G" }
+
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackPreservesCorelliOp01n08dCarryInAndLateDominant (6954 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dOpeningAndSparseLateBeatsDoNotSmearPreviousChord
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1253): error: Expected equality of these values:
+  actualSymbol
+    Which is: "Cm/G"
+  expectedBeat.expectedSymbol
+    Which is: "G"
+1:960
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1258): error: Expected equality of these values:
+  trebleTexts.front()
+    Which is: "Cm/G"
+  expectedBeat.expectedSymbol
+    Which is: "G"
+1:960
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1274): error: Expected equality of these values:
+  chordToken
+    Which is: "Cm/G"
+  expectedBeat.expectedSymbol
+    Which is: "G"
+1:960: Chord: Cm/G / i64 (-4.45)
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1253): error: Expected equality of these values:
+  actualSymbol
+    Which is: "Gm/C"
+  expectedBeat.expectedSymbol
+    Which is: "Gm"
+10:960
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1260): error: Value of: trebleTexts.empty() || trebleTexts.front() == expectedBeat.expectedSymbol
+  Actual: false
+Expected: true
+10:960
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1274): error: Expected equality of these values:
+  chordToken
+    Which is: "Gm/C"
+  expectedBeat.expectedSymbol
+    Which is: "Gm"
+10:960: Chord: Gm/C / i (-2.83)
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1253): error: Expected equality of these values:
+  actualSymbol
+    Which is: "Gm/Bb"
+  expectedBeat.expectedSymbol
+    Which is: "Gm"
+11:960
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1257): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+11:960
+
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningAndSparseLateBeatsDoNotSmearPreviousChord (13283 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackHandlesTupletedDvorakOp08n06
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1308): error: Value of: hasOverlappingChordAndRestOnTrack(score, kTargetTrebleTrack)
+  Actual: true
+Expected: false
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1309): error: Value of: hasOverlappingChordAndRestOnTrack(score, kTargetBassTrack)
+  Actual: true
+Expected: false
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1310): error: Value of: trebleMixed.empty()
+  Actual: false
+Expected: true
+{ 7, 24 }
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1311): error: Value of: bassMixed.empty()
+  Actual: false
+Expected: true
+{ 7, 24 }
+
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackHandlesTupletedDvorakOp08n06 (38089 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackKeepsRomanAtLowConfidenceButSuppressesKeyAnnotationsOnDvorakOp08n06
+[       OK ] Notation_ImplodeTests.PopulateChordTrackKeepsRomanAtLowConfidenceButSuppressesKeyAnnotationsOnDvorakOp08n06 (36411 ms)
+[ RUN      ] Notation_ImplodeTests.HarmonicAnnotationKeepsRomanAtAmbiguousChordNoteContext
+[       OK ] Notation_ImplodeTests.HarmonicAnnotationKeepsRomanAtAmbiguousChordNoteContext (17804 ms)
+[ RUN      ] Notation_ImplodeTests.CorelliOp01n08dUserReportedChordTrackAudit
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1512): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+2:960 treble=[480:Cm/G]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+2:960 bass=[480:i6/4]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1512): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+14:960 treble=[240:Cm/F]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+14:960 bass=[240:vi]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+21:0 bass=
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1512): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+24:0 treble=[240:Gm7/E][480:Ab]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+24:0 bass=[240:ii][480:III]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1512): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+24:960 treble=[240:Gm7/E][480:Ab]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+24:960 bass=[240:ii][480:III]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1512): error: Value of: trebleTexts.empty()
+  Actual: true
+Expected: false
+26:960 treble=[0:G/B][240:Cm/F]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1523): error: Value of: bassTexts.empty()
+  Actual: true
+Expected: false
+26:960 bass=[0:V6][240:i]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1540): error: Value of: measure18Beat1Symbols.empty()
+  Actual: true
+Expected: false
+[480:Cm/G][720:Bb7]
+
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1542): error: Value of: measure18Beat3Symbols.empty()
+  Actual: true
+Expected: false
+[480:Cm/G][720:Bb7]
+
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dUserReportedChordTrackAudit (7218 ms)
+[ RUN      ] Notation_ImplodeTests.BassMovementSubBoundaryFiresOnIdenticalPCSetsWithDifferentBass
+[       OK ] Notation_ImplodeTests.BassMovementSubBoundaryFiresOnIdenticalPCSetsWithDifferentBass (4 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackEmitsCadenceMarkersOnCorelli
+C:\w13\S\src\notation\tests\notationimplode_tests.cpp(1744): Skipped
+xfail: spurious cadence marker from the C->key-emission regression in a6b08af3fe (L3 decoder wiring). The detector now emits one PC (plagal) marker at m38 b1 (tick 53280) because the C-minor ending is mis-keyed as G Phrygian-dominant, under which the Cm->G motion reads as iv->I instead of i->V. It does NOT land on a DCML cadence (m8 HC / m13 / m21 / m30 / m39 PAC); the real m39 PAC is an authentic V->i one measure later. Same key-emission regression family as the K279/HarmonyPinning xfails (dominant-as-tonic here, subdominant-as-tonic there). Evidence: cc_foundation_stage3b_report.md. Fix scheduled: L1/L3 stabilization plan Phase 4c. Do NOT refresh the expected count to 1 (that would bless the spurious marker) — 0 is the correct C-minor behavior, restored when Phase 4c fixes the key.
+
+[  SKIPPED ] Notation_ImplodeTests.PopulateChordTrackEmitsCadenceMarkersOnCorelli (0 ms)
+[ RUN      ] Notation_ImplodeTests.PopulateChordTrackCadenceMarkersGatedByPreference
+[       OK ] Notation_ImplodeTests.PopulateChordTrackCadenceMarkersGatedByPreference (6142 ms)
+[----------] 21 tests from Notation_ImplodeTests (182739 ms total)
+
+[----------] Global test environment tear-down
+[==========] 26 tests from 2 test suites ran. (262343 ms total)
+[  PASSED  ] 11 tests.
+[  SKIPPED ] 2 tests, listed below:
+[  SKIPPED ] Notation_ImplodeTests.MozartK279OpeningPrefersCMajorOverFLydian
+[  SKIPPED ] Notation_ImplodeTests.PopulateChordTrackEmitsCadenceMarkersOnCorelli
+[  FAILED  ] 13 tests, listed below:
+[  FAILED  ] Notation_DecodeCacheTests.CachedEqualsUncachedAcrossWarmSweep
+[  FAILED  ] Notation_DecodeCacheTests.ReclickAddsNoBuilds
+[  FAILED  ] Notation_DecodeCacheTests.InvalidationOnEdit
+[  FAILED  ] Notation_DecodeCacheTests.LifecycleFlushDropsCache
+[  FAILED  ] Notation_DecodeCacheTests.DistinctScoresDoNotShareCache
+[  FAILED  ] Notation_ImplodeTests.ImplodeChordTrackKeepsSustainedSupportAcrossBeatBoundaries
+[  FAILED  ] Notation_ImplodeTests.NoteContextMatchesRegionalChordOnSustainedSupportFixture
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningNoteContextMatchesPopulateInCMinor
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningBarsStatusContextMatchPopulateWithoutForcedKeySignature
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackPreservesCorelliOp01n08dCarryInAndLateDominant
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dOpeningAndSparseLateBeatsDoNotSmearPreviousChord
+[  FAILED  ] Notation_ImplodeTests.PopulateChordTrackHandlesTupletedDvorakOp08n06
+[  FAILED  ] Notation_ImplodeTests.CorelliOp01n08dUserReportedChordTrackAudit
+
+13 FAILED TESTS

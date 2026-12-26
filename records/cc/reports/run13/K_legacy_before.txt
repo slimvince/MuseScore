@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 103, in __init__
+    self.parseArgs(argv)
+    ~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 207, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\598156513910\scratchpad\K\base\tools\tests\test_legacy_callers_give_the_flag.py", line 44, in <module>
+    import classify_key_disagreement              # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\598156513910\scratchpad\K\base\tools\classify_key_disagreement.py", line 95, in <module>
+    import measure_joint_probe as mjp      # noqa: E402  (reuse _key_ident; #6)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\598156513910\scratchpad\K\base\tools\measure_joint_probe.py", line 110, in <module>
+    _MODE_SUFFIX_BY_INDEX = pkm.suffix_by_enum_index()
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\598156513910\scratchpad\K\base\tools\producer_key_modes.py", line 84, in suffix_by_enum_index
+    suffixes = mode_suffixes()
+  File "C:\Users\vince\AppData\Local\Temp\claude\s\598156513910\scratchpad\K\base\tools\producer_key_modes.py", line 58, in mode_suffixes
+    text = _FORMATTING_CPP.read_text(encoding="utf-8")
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vince\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\vince\\AppData\\Local\\Temp\\claude\\s\\598156513910\\scratchpad\\K\\base\\src\\composing\\analysis\\key\\keymodeformatting.cpp'

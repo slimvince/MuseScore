@@ -1,0 +1,60 @@
+Note: Google Test filter = RecordTones*
+[==========] Running 10 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 10 tests from RecordTonesTests
+[ RUN      ] RecordTonesTests.AStretchHoldsWhatSoundsInIt
+[       OK ] RecordTonesTests.AStretchHoldsWhatSoundsInIt (0 ms)
+[ RUN      ] RecordTonesTests.APitchClassStandsAtItsLowestPitchWithThatNotesSpelling
+[       OK ] RecordTonesTests.APitchClassStandsAtItsLowestPitchWithThatNotesSpelling (0 ms)
+[ RUN      ] RecordTonesTests.ANoteThatDoesNotSoundIsNoTone
+[       OK ] RecordTonesTests.ANoteThatDoesNotSoundIsNoTone (0 ms)
+[ RUN      ] RecordTonesTests.ThePedalHoldsANoteToItsOwnEnd
+[       OK ] RecordTonesTests.ThePedalHoldsANoteToItsOwnEnd (0 ms)
+[ RUN      ] RecordTonesTests.OfTwoPedalSpansTheOneThatEndsFirstCounts
+[       OK ] RecordTonesTests.OfTwoPedalSpansTheOneThatEndsFirstCounts (0 ms)
+[ RUN      ] RecordTonesTests.TheRecordCarriesEveryNoteOfTheNoteModel
+[       OK ] RecordTonesTests.TheRecordCarriesEveryNoteOfTheNoteModel (667 ms)
+[ RUN      ] RecordTonesTests.AnUpbeatHasItsOwnNotes
+[       OK ] RecordTonesTests.AnUpbeatHasItsOwnNotes (731 ms)
+[ RUN      ] RecordTonesTests.ATiedNoteSoundsThroughAGapInItsVoice
+[       OK ] RecordTonesTests.ATiedNoteSoundsThroughAGapInItsVoice (835 ms)
+[ RUN      ] RecordTonesTests.APassageUnderAPedalHearsWhatWasStruckBeforeIt
+C:\w13\W2\src\composing\tests\record_tones_tests.cpp(248): error: Expected equality of these values:
+  pitchesIn(rec, bar4, bar4 + 960)
+    Which is: { 60, 64 }
+  (Pitches { 60, 64, 45 })
+    Which is: { 60, 64, 45 }
+A2 from bar 2, C4 from bar 3
+
+C:\w13\W2\src\composing\tests\record_tones_tests.cpp(250): error: Expected equality of these values:
+  *read.at(nm::ReadPlace::NoteWalk).ticks.begin()
+    Which is: 4320
+  Fixture::start(2)
+    Which is: 2400
+from the pedal's start
+
+[  FAILED  ] RecordTonesTests.APassageUnderAPedalHearsWhatWasStruckBeforeIt (387 ms)
+[ RUN      ] RecordTonesTests.ThePedalIsFollowedBackFourWholeNotesAtMost
+C:\w13\W2\src\composing\tests\record_tones_tests.cpp(264): error: Expected equality of these values:
+  pitchesIn(rec, bar6, bar6 + 480)
+    Which is: { 60, 64 }
+  (Pitches { 60, 64, 45 })
+    Which is: { 60, 64, 45 }
+
+C:\w13\W2\src\composing\tests\record_tones_tests.cpp(270): error: Expected equality of these values:
+  *recorder.record().at(nm::ReadPlace::NoteWalk).ticks.begin()
+    Which is: 10080
+  Fixture::start(3)
+    Which is: 4320
+
+[  FAILED  ] RecordTonesTests.ThePedalIsFollowedBackFourWholeNotesAtMost (1390 ms)
+[----------] 10 tests from RecordTonesTests (4012 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 1 test suite ran. (4012 ms total)
+[  PASSED  ] 8 tests.
+[  FAILED  ] 2 tests, listed below:
+[  FAILED  ] RecordTonesTests.APassageUnderAPedalHearsWhatWasStruckBeforeIt
+[  FAILED  ] RecordTonesTests.ThePedalIsFollowedBackFourWholeNotesAtMost
+
+ 2 FAILED TESTS

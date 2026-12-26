@@ -1,0 +1,42 @@
+Note: Google Test filter = Composing_NotatedMarksTests.*
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from Composing_NotatedMarksTests
+[ RUN      ] Composing_NotatedMarksTests.FermatasWithTheirStaffAndWhatTheyStandOn
+[       OK ] Composing_NotatedMarksTests.FermatasWithTheirStaffAndWhatTheyStandOn (31 ms)
+[ RUN      ] Composing_NotatedMarksTests.BreathMarkAndCaesura
+[       OK ] Composing_NotatedMarksTests.BreathMarkAndCaesura (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.BarLinesThatAreNotNormalOnes
+[       OK ] Composing_NotatedMarksTests.BarLinesThatAreNotNormalOnes (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.TempoMarksAndTheWordsForSlowing
+[       OK ] Composing_NotatedMarksTests.TempoMarksAndTheWordsForSlowing (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.ADeniedSlowingIsNoSlowing
+C:\w13\K\src\composing\tests\notated_marks_tests.cpp(229): error: Expected equality of these values:
+  tempi.size()
+    Which is: 1
+  c.mark ? 1u : 0u
+    Which is: 0
+senza rallentare
+
+[  FAILED  ] Composing_NotatedMarksTests.ADeniedSlowingIsNoSlowing (22 ms)
+[ RUN      ] Composing_NotatedMarksTests.AKeySignatureChangeInMidScoreOnEachStaff
+[       OK ] Composing_NotatedMarksTests.AKeySignatureChangeInMidScoreOnEachStaff (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.PedalMarksWithTheirSpansAndAChangeAsTwo
+[       OK ] Composing_NotatedMarksTests.PedalMarksWithTheirSpansAndAChangeAsTwo (14 ms)
+[ RUN      ] Composing_NotatedMarksTests.ChangePointsInsideAPedalAreHeldAndNoReleaseMoves
+[       OK ] Composing_NotatedMarksTests.ChangePointsInsideAPedalAreHeldAndNoReleaseMoves (17 ms)
+[ RUN      ] Composing_NotatedMarksTests.ARangeInMidScoreGivesItsOwnMarksOnly
+[       OK ] Composing_NotatedMarksTests.ARangeInMidScoreGivesItsOwnMarksOnly (16 ms)
+[ RUN      ] Composing_NotatedMarksTests.RangesSideBySideGiveEveryMarkOnce
+[       OK ] Composing_NotatedMarksTests.RangesSideBySideGiveEveryMarkOnce (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.OnlyTheMeasuresOfTheRangeAreRead
+[       OK ] Composing_NotatedMarksTests.OnlyTheMeasuresOfTheRangeAreRead (13 ms)
+[----------] 11 tests from Composing_NotatedMarksTests (183 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (183 ms total)
+[  PASSED  ] 10 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] Composing_NotatedMarksTests.ADeniedSlowingIsNoSlowing
+
+ 1 FAILED TEST

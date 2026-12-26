@@ -1,0 +1,12 @@
+2026-12-25T19:51:37+01:00
+100 jobs, bad [('ped_grieg_op43n05', 'sel', 3221225477), ('ped_grieg_op12n01', 'sel', 3221225477), ('empty_mozart_k333_1', 'json', 3), ('percent_altamira', 'json', 3)]; wall 372 s, 15.6 cores in use; longest [(312.75282406806946, 'ped_grieg_op65n06', 'sel'), (313.23090291023254, 'large_dvorak_cello_ii', 'sel'), (372.15850853919983, 'suite_bwv809_prelude', 'sel')]
+sel exit:1
+2026-12-25T19:57:50+01:00
+38 jobs, bad [('ped_grieg_op12n01', 'sel', 3221225477), ('ped_grieg_op43n05', 'sel', 3221225477)]; wall 182 s, 16.2 cores in use; longest [(170.7495415210724, 'snap_bach_bwv806_prelude', 'sel'), (171.20665645599365, 'ped_tchaikovsky_op37a06', 'sel'), (182.13703274726868, 'snap_mozart_k279_1', 'sel')]
+w exit:1
+2026-12-25T20:00:52+01:00
+BASE1_DONE
+925 jobs, bad []; wall 3987 s, 15.1 cores in use; longest [(2108.5110363960266, 'iii__bach_mass_bwv232_part1', 'clicks'), (3252.101662874222, 'iii__bach_art_of_fugue', 'clicks'), (3685.325610399246, 'iii__gluck_iphigenie', 'clicks')]
+clicks exit:0
+2026-12-25T21:07:20+01:00
+ACT2B_DONE

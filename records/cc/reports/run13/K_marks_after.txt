@@ -1,0 +1,31 @@
+Note: Google Test filter = Composing_NotatedMarksTests.*
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from Composing_NotatedMarksTests
+[ RUN      ] Composing_NotatedMarksTests.FermatasWithTheirStaffAndWhatTheyStandOn
+[       OK ] Composing_NotatedMarksTests.FermatasWithTheirStaffAndWhatTheyStandOn (27 ms)
+[ RUN      ] Composing_NotatedMarksTests.BreathMarkAndCaesura
+[       OK ] Composing_NotatedMarksTests.BreathMarkAndCaesura (11 ms)
+[ RUN      ] Composing_NotatedMarksTests.BarLinesThatAreNotNormalOnes
+[       OK ] Composing_NotatedMarksTests.BarLinesThatAreNotNormalOnes (12 ms)
+[ RUN      ] Composing_NotatedMarksTests.TempoMarksAndTheWordsForSlowing
+[       OK ] Composing_NotatedMarksTests.TempoMarksAndTheWordsForSlowing (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.ADeniedSlowingIsNoSlowing
+[       OK ] Composing_NotatedMarksTests.ADeniedSlowingIsNoSlowing (198 ms)
+[ RUN      ] Composing_NotatedMarksTests.AKeySignatureChangeInMidScoreOnEachStaff
+[       OK ] Composing_NotatedMarksTests.AKeySignatureChangeInMidScoreOnEachStaff (18 ms)
+[ RUN      ] Composing_NotatedMarksTests.PedalMarksWithTheirSpansAndAChangeAsTwo
+[       OK ] Composing_NotatedMarksTests.PedalMarksWithTheirSpansAndAChangeAsTwo (21 ms)
+[ RUN      ] Composing_NotatedMarksTests.ChangePointsInsideAPedalAreHeldAndNoReleaseMoves
+[       OK ] Composing_NotatedMarksTests.ChangePointsInsideAPedalAreHeldAndNoReleaseMoves (13 ms)
+[ RUN      ] Composing_NotatedMarksTests.ARangeInMidScoreGivesItsOwnMarksOnly
+[       OK ] Composing_NotatedMarksTests.ARangeInMidScoreGivesItsOwnMarksOnly (14 ms)
+[ RUN      ] Composing_NotatedMarksTests.RangesSideBySideGiveEveryMarkOnce
+[       OK ] Composing_NotatedMarksTests.RangesSideBySideGiveEveryMarkOnce (27 ms)
+[ RUN      ] Composing_NotatedMarksTests.OnlyTheMeasuresOfTheRangeAreRead
+[       OK ] Composing_NotatedMarksTests.OnlyTheMeasuresOfTheRangeAreRead (13 ms)
+[----------] 11 tests from Composing_NotatedMarksTests (372 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (373 ms total)
+[  PASSED  ] 11 tests.

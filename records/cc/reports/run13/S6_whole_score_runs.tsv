@@ -1,0 +1,29 @@
+log	run	size	wall s	cores	log last written
+G0/start.log	the suite		248.4		2026-12-25T19:33
+G/suite.log	the suite		445.2		2026-12-25T20:20
+K/suite.log	the suite		1301.9		2026-12-25T20:36
+G/drive.log	selection or clicks	102 jobs	1733	5.0	2026-12-25T20:50
+G/pytests.log	the suite		315.2		2026-12-25T20:58
+G/base19.log	selection or clicks	38 jobs	622	4.0	2026-12-25T21:01
+G0/act2b.log	selection or clicks	100 jobs	372	15.6	2026-12-25T21:07
+G0/act2b.log	selection or clicks	38 jobs	182	16.2	2026-12-25T21:07
+G0/act2b.log	selection or clicks	925 jobs	3987	15.1	2026-12-25T21:07
+G0/act2c.log	selection or clicks	102 jobs	442	15.2	2026-12-25T21:14
+K/drive.log	selection or clicks	102 jobs	2423	2.0	2026-12-25T21:18
+act4_W2.log	selection or clicks	102 jobs	571	9.9	2026-12-25T21:34
+act4_W2.log	the suite		409.8		2026-12-25T21:34
+S/sel_compare.txt	selection or clicks	102 jobs	1966	2.0	2026-12-25T21:47
+act4_S.log	selection or clicks	102 jobs	503	9.9	2026-12-25T23:23
+act4_S.log	the suite		329.7		2026-12-25T23:23
+act4_K.log	selection or clicks	102 jobs	435	9.9	2026-12-25T23:33
+act4_K.log	the suite		307.2		2026-12-25T23:33
+act4_M.log	selection or clicks	102 jobs	459	9.9	2026-12-25T23:43
+act4_M.log	the suite		329.4		2026-12-25T23:43
+G2/drive.log	selection or clicks	102 jobs	363	15.8	2026-12-26T00:09
+act4_G.log	selection or clicks	102 jobs	535	9.9	2026-12-26T00:22
+act4_G.log	the suite		361.5		2026-12-26T00:22
+act4_R.log	selection or clicks	102 jobs	420	9.9	2026-12-26T00:46
+act4_R.log	the suite		295.2		2026-12-26T00:46
+G0/act2_times.md	start joint	705 scores	874.9	8 at most	2026-12-26T00:58
+G0/act2_times.md	end joint	705 scores	782.5	19 at most	2026-12-26T00:58
+G0/act2_times.md	end joint, repaired state	705 scores	634.7	20 at most	2026-12-26T00:58

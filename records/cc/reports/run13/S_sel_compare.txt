@@ -1,0 +1,10 @@
+base ready
+Fri Dec 25 21:14:50 WEST 2026
+102 jobs, bad []; wall 1966 s, 2.0 cores in use; longest [(228.58115029335022, 'ped_grieg_op65n06', 'sel'), (229.6091513633728, 'large_dvorak_cello_ii', 'sel'), (268.74471735954285, 'suite_bwv809_prelude', 'sel')]
+exit:0
+{'files': 51, 'PICKUP': 51, 'BAR': 2155, 'REQ': 1106, 'REG': 10441, 'STR': 30861, 'EMIT': 1072, 'NOTE': 49520, 'TXT': 44124, 'ANN': 68672, 'ANNCOUNT': 102, 'END': 51, '': 51, 'json': 51}
+ALL EQUAL
+cmp exit:0
+Fri Dec 25 21:47:36 WEST 2026
+
+[exited with code 0]
