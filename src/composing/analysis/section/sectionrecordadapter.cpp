@@ -281,7 +281,6 @@ AnalyzedRegion regionFromRecordSegment(const joint::RecordSegment& seg, const jo
     AnalyzedRegion r;
     r.startTick        = seg.startTick;
     r.endTick          = seg.endTick;
-    r.hasAnalyzedChord = true;                        // A decodes every segment
     r.chordResult      = chordResultFromRecordSegment(seg, committedContentScore);
 
     // key/mode context — the C1 two-mode key; normalizedConfidence carries the RAW §3.3 key-axis
@@ -361,7 +360,6 @@ std::vector<ChordAnalysisTone> recordTones(const joint::NotationRecord& rec, int
         t.weight = s.weight / total;
         t.isBass = t.pitch == bass;
         t.durationInRegion = s.duration;
-        t.distinctMetricPositions = static_cast<int>(s.attacks.size());
         for (const auto& at : s.attacks) {
             t.simultaneousVoiceCount = std::max(t.simultaneousVoiceCount, at.second);
         }

@@ -22,7 +22,7 @@
 
 // ── Implode-to-chord-staff bridge ────────────────────────────────────────────
 //
-// Implements populateChordTrack() (declared in composing/analysis/region/harmonicrhythm.h).
+// Implements populateChordTrack() (declared in notationimplodebridge.h).
 //
 // This file is intentionally separate from notationcomposingbridge.cpp so that
 // a clean-branch submission of the chord-symbol annotation feature does not need

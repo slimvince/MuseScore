@@ -58,10 +58,6 @@ struct ChordAnalysisTone {
     /// Summed across all voices and all note events that fall within [startTick, endTick).
     int durationInRegion = 0;
 
-    /// Number of distinct metric positions (beat onsets) within the region at
-    /// which this pitch class appears in at least one voice.
-    int distinctMetricPositions = 0;
-
     /// Maximum number of voices in which this pitch class sounds simultaneously
     /// at any single tick within the region.
     int simultaneousVoiceCount = 0;

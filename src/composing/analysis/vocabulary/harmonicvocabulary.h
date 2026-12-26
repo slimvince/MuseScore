@@ -50,7 +50,7 @@
 //   • CHORD QUALITY — the existing analysis::ChordQuality enum (the triad quality) +
 //     analysis::Extension bitmask (the seventh type), composed by SeventhRequirement below.
 //     No second quality vocabulary.
-//   • PAIRWISE MOTION — the which root motions between two neighboring chords are allowed is stated in
+//   • PAIRWISE MOTION — which root motions between two neighboring chords are allowed is stated in
 //     tests/harmonicvocabulary_tests.cpp, not here; the catalog's named progressions are the
 //     MULTI-CHORD extension of it.
 //   • DEGREE — the skeleton's scale-degree is the CHROMATIC SEMITONE OFFSET from the local

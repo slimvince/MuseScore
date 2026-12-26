@@ -92,11 +92,7 @@ struct KeyModeAnalysisResult {
     int keySignatureFifths = 0;          ///< Resolved key signature (-7..+7, Ionian convention)
     KeySigMode mode = KeySigMode::Ionian;      ///< Detected mode
     int tonicPc = 0;                     ///< Pitch class of the mode's tonic (0=C, 2=D, etc.)
-    double score = 0.0;                  ///< Raw confidence score; higher is better
     double normalizedConfidence = 0.0;   ///< the key axis's content-score gap in nats, NOT a [0,1] value (sectionrecordadapter.h)
-
-    /// Convenience: true when mode has a major third (Ionian, Lydian, Mixolydian).
-    bool isMajor() const { return keyModeIsMajor(mode); }
 };
 
 /// Scale degrees (semitone offsets from tonic) for every mode defined

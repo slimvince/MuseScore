@@ -60,9 +60,6 @@ struct AnalyzedRegion {
     /// alternatives list, right-click menu) can surface them.
     std::vector<ChordAnalysisResult> alternatives;
 
-    /// Whether the region has a chord reading; the record reads every segment, so true.
-    bool hasAnalyzedChord = true;
-
     /// Key and mode context for this region.  Informs the `KeyArea` that
     /// encloses this region and the Roman numeral / Nashville number
     /// emitters.
@@ -89,9 +86,6 @@ struct AnalyzedRegion {
     /// the record's confidence field carries nats, NOT a [0,1] value). Bucket == 2
     /// coincides with `hasAssertiveExposure` by construction.
     int keyExposureBucket = 0;
-
-    /// The chord's neighborhood; the record states none, so at its defaults.
-    ChordTemporalExtensions temporalExtensions;
 
     /// Index into `AnalyzedSection::keyAreas` identifying the key-area span
     /// that contains this region.  -1 when the region was built without a

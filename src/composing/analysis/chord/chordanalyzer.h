@@ -63,20 +63,6 @@ inline bool hasExtension(uint32_t ext, Extension flag)
     return (ext & static_cast<uint32_t>(flag)) != 0;
 }
 
-inline bool hasAnyNinth(uint32_t ext)
-{
-    return hasExtension(ext, Extension::FlatNinth)
-        || hasExtension(ext, Extension::NaturalNinth)
-        || hasExtension(ext, Extension::SharpNinth);
-}
-
-inline bool hasAnyThirteenth(uint32_t ext)
-{
-    return hasExtension(ext, Extension::FlatThirteenth)
-        || hasExtension(ext, Extension::NaturalThirteenth)
-        || hasExtension(ext, Extension::SharpThirteenth);
-}
-
 inline void setExtension(uint32_t& ext, Extension flag)
 {
     ext |= static_cast<uint32_t>(flag);
@@ -121,9 +107,8 @@ struct ChordFunction {
     KeySigMode keyMode = KeySigMode::Ionian;
 
     /// Root pitch class of the immediately following chord region (-1 = unknown).
-    /// Populated by the harmonic rhythm bridge after all regions are identified
-    /// (two-pass). Used by formatRomanNumeral() to emit V/x and vii°/x labels.
-    /// Always -1 for status-bar / single-note analysis.
+    /// Used by formatRomanNumeral() to emit V/x and vii°/x labels. The present analysis does not
+    /// set it, so those labels are written in tests only.
     int nextRootPc = -1;
 };
 

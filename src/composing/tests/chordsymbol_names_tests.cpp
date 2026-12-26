@@ -109,6 +109,7 @@ TEST(Composing_ChordSymbolNamesTests, SharpRootInASharpKeyStaysSharp)
 TEST(Composing_ChordSymbolNamesTests, UnknownSpellingFollowsTheKeySignature)
 {
     EXPECT_EQ(name({ 10, -1 }, -5), "Bb");
+    EXPECT_EQ(name({ 3, -1, Q::Major, {}, 10, -1 }, -3), "Eb/Bb");   // the bass too
 }
 
 // ── D sharp written where E flat is meant ────────────────────────────────────────────────────────────

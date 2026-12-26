@@ -118,8 +118,7 @@ was correct. The remedy is to build and run, which is what was done here (`OPEN_
 
 *★ ARCHIVED 2026-08-17 → `BUILD_AND_TEST_ARCHIVE.md`: 3 line(s), `preserved-former-wording`, opening "*Former wording, preserved in place (#12): "**Current baseli…"*
 
-Tests `analyzeChord()` directly in the composing module. Run after any change to `src/composing/`.
-After each run, read `src/composing/tests/chord_mismatch_report.txt`.
+Tests the composing module directly. Run after any change to `src/composing/`.
 
 ### Notation Tests
 
@@ -153,9 +152,8 @@ here (#6).
 
 *★ ARCHIVED 2026-08-17 → `BUILD_AND_TEST_ARCHIVE.md`: 5 line(s), `preserved-former-wording`, opening "*Former wording, preserved in place (#12): "**Current baseli…"*
 
-Run after any change to bridge code (`notationharmonicrhythmbridge.cpp`,
-`notationcomposingbridge.cpp`, `notationcomposingbridgehelpers.cpp`, etc.) **and** after
-any change to `chordanalyzer.cpp` that alters chord output.
+Run after any change to bridge code (`notationcomposingbridge.cpp`,
+`notationcomposingbridgehelpers.cpp`, etc.) **and** after any change that alters chord output.
 
 **P1–P4 pipeline snapshot test** (`pipeline_snapshot_tests.cpp`) is a SEPARATE
 executable from `notation_tests.exe`. Both are built by the standard build scripts.

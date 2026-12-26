@@ -22,14 +22,12 @@
 
 #pragma once
 
-#include <array>
-
 #include "../chord/chordanalyzer.h"
 #include "../key/keymodeanalyzer.h"
 
 namespace mu::composing::analysis {
 
-/// The chord's neighborhood as a downstream-facing value (AnalyzedRegion, NoteHarmonicContext). The
+/// The chord's neighborhood as a downstream-facing value (NoteHarmonicContext). The
 /// notation record states none of it, so every field stands at its default.
 struct ChordTemporalExtensions {
     int previousRootPc = -1;
@@ -38,9 +36,6 @@ struct ChordTemporalExtensions {
     bool bassIsStepwiseFromPrevious = false;
     bool bassIsStepwiseToNext = false;
     int nextRootPc = -1;                           ///< Root PC of next region; -1 = unknown.
-    int consecutiveBassStepwiseCount = 0;          ///< Consecutive stepwise bass moves ending here.
-    std::array<int, 3> recentRootPcs = {-1,-1,-1}; ///< Root PCs of 3 most recent regions.
-    double regionMetricWeight = 1.0;               ///< Metric weight [0,1]; 1 = downbeat.
 };
 
 /// A contiguous time region in which the harmonic content (root + quality)

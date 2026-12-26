@@ -157,7 +157,6 @@ TEST(SectionRecordAdapterTests, MapsRecordFieldsFaithfullyOverTheWholeSpan)
 
         EXPECT_EQ(r.startTick, seg.startTick) << ctx;
         EXPECT_EQ(r.endTick, seg.endTick) << ctx;
-        EXPECT_TRUE(r.hasAnalyzedChord) << ctx;
 
         // committed identity, from the record's published facts
         EXPECT_EQ(r.chordResult.identity.rootPc, seg.rootPc.value_or(-1)) << ctx;

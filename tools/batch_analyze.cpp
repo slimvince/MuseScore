@@ -3181,7 +3181,7 @@ int main(int argc, char* argv[])
     muse::io::path_t outputPath;
     std::string presetName = "Standard";
     bool validateSlices = false;      // Layer-2 corpus slice validation (default OFF)
-    bool dumpVl = false;              // axis 2 (voice leading) VL-A/B/C dump (default OFF)
+    bool dumpVl = false;              // axis 2 (voice leading) VL-A/B dump (default OFF)
     // --joint-decode-corpus <dir>: the OI-180 decode-parity driver (default OFF). Runs the joint module over
     // the committed note events and checks it against the Python probe reference; returns before any score is
     // loaded.
@@ -3277,7 +3277,7 @@ int main(int argc, char* argv[])
         } else if (a == "--validate-slices") {
             validateSlices = true;
         } else if (a == "--dump-vl") {
-            // Axis 2 (voice leading): the VL-A/B/C dump (own path).
+            // Axis 2 (voice leading): the VL-A/B dump (own path).
             dumpVl = true;
         } else if (a.size() > 1 && a.startsWith(QLatin1Char('-'))) {
             // An option this program does not have (a mistyped one, say) is an error, not a
