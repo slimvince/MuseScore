@@ -23,29 +23,16 @@
 
 // ── Shared bridge helpers — INTERNAL, do not include outside notation/internal ──
 //
-// Utility types and functions shared by the two bridge translation units:
-//   • notationcomposingbridge.cpp  (harmonicAnnotation, analyzeNoteHarmonicContext)
-//   • notationharmonicrhythmbridge.cpp (analyzeHarmonicRhythm)
-//
-// All symbols live in an anonymous namespace in each TU's .cpp — this header
-// only declares them so they can be shared via a common .cpp compilation unit.
-// See notationcomposingbridgehelpers.cpp for the definitions.
+// Functions shared by the notation bridges: the chord-symbol spelling of a score, the diatonic degree of a
+// root, and the tones of a region. Defined in notationcomposingbridgehelpers.cpp.
 
 #include <set>
 #include <vector>
 
 #include "composing/analysis/chord/chordanalyzer.h"
-#include "composing/analysis/engravingbridge/regiontonecollector.h"
-#include "composing/analysis/key/keymodeanalyzer.h"
-#include "composing/analysis/region/harmonicrhythm.h"
-#include "composing/analyzed_section.h"
 
 namespace mu::engraving {
 class Score;
-class Segment;
-class Measure;
-class Fraction;
-using staff_idx_t = size_t;
 }
 
 namespace mu::notation::internal {
@@ -55,27 +42,6 @@ namespace mu::notation::internal {
 /// spelling types not yet supported in chord symbol output (Solfeggio, French).
 mu::composing::analysis::ChordSymbolFormatter::NoteSpelling scoreNoteSpelling(
     const mu::engraving::Score* score);
-
-/// SoundingNote, collectSoundingAt, and buildTones are aliases for the
-/// engravingbridge module's versions — same types, same functions — so
-/// existing callers in notation::internal continue to compile, while the
-/// implementation lives once in composing/analysis/engravingbridge/.
-/// Using-declarations (not separate overloads) avoid ADL ambiguity at call
-/// sites where SoundingNote is in scope.
-using SoundingNote = mu::composing::analysis::engravingbridge::SoundingNote;
-using mu::composing::analysis::engravingbridge::collectSoundingAt;
-using mu::composing::analysis::engravingbridge::buildTones;
-
-/// Resolve key signature and mode at a tick, with optional hysteresis.
-void resolveKeyAndMode(const mu::engraving::Score* sc,
-                       const mu::engraving::Fraction& tick,
-                       mu::engraving::staff_idx_t staffIdx,
-                       const std::set<size_t>& excludeStaves,
-                       int& outKeyFifths,
-                       mu::composing::analysis::KeySigMode& outMode,
-                       double& outConfidence,
-                       const mu::composing::analysis::KeyModeAnalysisResult* prevResult = nullptr,
-                       double* outScore = nullptr);
 
 /// Collect and accumulate pitch evidence for the harmonic region [startTick, endTick).
 ///
@@ -107,79 +73,6 @@ collectRegionTones(const mu::engraving::Score* sc,
                    const std::set<size_t>& excludeStaves,
                    int parentStartTick = -1,
                    bool excludeLookAheadOnDenseStart = false);
-
-/// Pass 2: onset-only sub-boundary detection within a coarse Jaccard region.
-/// Collects only notes whose start tick equals the segment tick (no sustained
-/// notes), then computes Jaccard distance between consecutive onset sets.
-/// Lower threshold = more boundaries. Default 0.25.
-/// Returns sub-boundary ticks (not including startTick).
-std::vector<mu::engraving::Fraction>
-detectOnsetSubBoundaries(const mu::engraving::Score* sc,
-                         const mu::engraving::Fraction& startTick,
-                         const mu::engraving::Fraction& endTick,
-                         const std::set<size_t>& excludeStaves,
-                         double threshold = 0.25);
-
-/// Pass 2b: bass-movement sub-boundary detection within a coarse Jaccard region.
-/// Scans onset-only notes (notes whose start tick equals the segment tick) and
-/// tracks the lowest-pitch note at each segment as the "bass".  When the bass
-/// pitch class changes from the bass at the most recently accepted boundary, and
-/// the gap since that boundary is >= minGapTicks, fires a sub-boundary.
-/// ANY bass PC change fires — no minimum interval threshold.  Downstream chord
-/// analysis (bassPassingToneMinWeightFraction) handles passing-tone suppression.
-/// Returns sub-boundary ticks (not including startTick).
-std::vector<mu::engraving::Fraction>
-detectBassMovementSubBoundaries(const mu::engraving::Score* sc,
-                                const mu::engraving::Fraction& startTick,
-                                const mu::engraving::Fraction& endTick,
-                                const std::set<size_t>& excludeStaves,
-                                int minGapTicks = 2 * mu::engraving::Constants::DIVISION);
-
-/// Find the previous chord's temporal context by walking backward from seg.
-/// currentBassPc: bass pitch class of the chord about to be analysed (0-11),
-/// or -1 if not yet known.  Used to compute bassIsStepwiseFromPrevious.
-mu::composing::analysis::ChordTemporalContext
-findTemporalContext(const mu::engraving::Score* sc,
-                    const mu::engraving::Segment* seg,
-                    const std::set<size_t>& excludeStaves,
-                    int keyFifths,
-                    mu::composing::analysis::KeySigMode keyMode,
-                    int currentBassPc = -1);
-
-/// Upgrade user-facing sparse results from Unknown to the diatonic triad quality
-/// implied by the resolved key/mode when the sounding tones are compatible.
-void refineSparseChordQualityFromKeyContext(
-    mu::composing::analysis::ChordAnalysisResult& result,
-    const std::vector<mu::composing::analysis::ChordAnalysisTone>& tones,
-    int keyFifths,
-    mu::composing::analysis::KeySigMode keyMode);
-
-/// Iter 75/76 — diatonic-quality prior for thin-evidence sparse-texture regions.
-///
-/// When the bridge's analyzeChord call (with sparse prefs) returns a
-/// Power/Suspended2/Suspended4 candidate on a region with ≤ 2 distinct pitch
-/// classes, and the candidate's root is a diatonic scale degree of the current
-/// key/mode, promote the quality to that degree's diatonic triad quality if the
-/// present tones are consistent with that shape. Iter 75 restricted this to the
-/// tonic; Iter 76 generalises to all diatonic degrees so a sparse non-tonic
-/// passage (e.g. G5 on V, C5 on iv) reads as the correct triad rather than as a
-/// power chord. Dense regions (3+ PCs) are unaffected — their winner quality is
-/// taken at face value.
-void applyTonicPriorToSparseChord(
-    mu::composing::analysis::ChordAnalysisResult& result,
-    const std::vector<mu::composing::analysis::ChordAnalysisTone>& tones,
-    int keyFifths,
-    mu::composing::analysis::KeySigMode keyMode);
-
-/// Force-assign the diatonic triad quality for a chord-track region that still has
-/// quality=Unknown after the standard refinement.  Unlike refineSparseChordQualityFromKeyContext,
-/// this does NOT apply the Aeolian lone-tonic/dominant exclusion — it is appropriate for
-/// chord-track annotation where annotating even sparse/monophonic regions is desirable.
-/// Does nothing when result.identity.quality is already non-Unknown, or when no diatonic
-/// triad shape can be determined for the degree.
-void forceChordTrackQualityFromKeyContext(
-    mu::composing::analysis::ChordAnalysisResult& result,
-    mu::composing::analysis::KeySigMode keyMode);
 
 /// Returns the diatonic scale degree [0..6] of rootPc in (keyFifths, keyMode),
 /// or -1 if rootPc is not in the scale.

@@ -20,17 +20,17 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-// ── Golden-less structural pins: the note-seam RECORD ARM (seams-2 note-seam, dispatch Task 3) ───
+// ── Golden-less structural pins: the note seam (seams-2 note-seam, dispatch Task 3) ───
 //
-// With useJointNotationRecord ON, the single-note surface (analyzeNoteHarmonicContext[Details], and
+// The single-note surface (analyzeNoteHarmonicContext[Details], and
 // through it the status bar / harmony write / right-click menu) is a VIEW into the joint notation
 // record (contract §1 seam 2): produceNotationRecord -> noteView(rec, tick) -> the ONE builder. These
 // tests do NOT hardcode expected symbols (that would pin the inference, which is the switch's own
 // evidence at P6) — they pin that each consumer's output EQUALS the record's OWN published facts, on
-// two fixtures. The flag-OFF legacy path is byte-identical (every other test in the suite exercises it).
+// two fixtures.
 //
 // The three note-seam consumers all route through analyzeNoteHarmonicContext[Details], so the ONE
-// record-arm branch carries all three; each renders via the SAME shared formatters. The pins here:
+// path carries all three; each renders via the SAME shared formatters. The pins here:
 //   1. the carriage == the record's committed reading at each note's tick;
 //   2. the ordering rule (committed first, then descending §3.3 content score);
 //   3. the status bar renders the committed symbol of the record of the note's own passage (run 13, piece S);
@@ -76,28 +76,20 @@ namespace joint = mu::composing::analysis::joint;
 
 namespace {
 
-// The two fixtures the record arm is pinned on (both decode to a non-empty record — the same fixtures
-// the tuning/implode record-arm tests use). Named per the dispatch's "≥2 corpus scores".
+// The two fixtures the note seam is pinned on (both decode to a non-empty record — the same fixtures
+// the tuning/implode tests use). Named per the dispatch's "≥2 corpus scores".
 const std::vector<String> kFixtures = {
     u"harmony_pinning_i_iv_v_i.mscx",
     u"implode_half_measure_harmony_changes.mscx",
 };
 
-// RAII: turn the record arm ON for a test and restore OFF on scope exit — so a failed ASSERT cannot
-// leak the flag into the rest of the suite (which must stay byte-identical on the legacy arm).
-struct RecordArmFlag {
+// RAII: regional accumulation ON; the tests read the configuration through it.
+struct RecordConfig {
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg{ analysisConfig() };
-    RecordArmFlag()
+    RecordConfig()
     {
         if (cfg) {
             cfg->setUseRegionalAccumulation(true);
-            cfg->setUseJointNotationRecord(true);
-        }
-    }
-    ~RecordArmFlag()
-    {
-        if (cfg) {
-            cfg->setUseJointNotationRecord(false);
         }
     }
 };
@@ -156,17 +148,17 @@ joint::NotationRecordResult produceFunnelRecord(MasterScore* score)
 
 } // namespace
 
-class NotationNoteSeamRecordArm : public ::testing::Test {};
+class NotationNoteSeamRecord : public ::testing::Test {};
 
 // ── Pin 1: the carriage IS the record's committed reading at each note's tick ────────────────────
 //
-// For every note, the record-arm carriage (chordResults[0] + key) must equal the record's OWN
+// For every note, the carriage (chordResults[0] + key) must equal the record's OWN
 // committed segment containing that note's tick — the note seam is a VIEW into the record (#6),
-// carrying the record's published facts, not the legacy analysis.
-TEST_F(NotationNoteSeamRecordArm, CarriageEqualsRecordCommittedFacts)
+// carrying the record's published facts.
+TEST_F(NotationNoteSeamRecord, CarriageEqualsRecordCommittedFacts)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg) << "IComposingAnalysisConfiguration not registered";
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg) << "IComposingAnalysisConfiguration not registered";
 
     for (const String& fixture : kFixtures) {
         MasterScore* score = ScoreRW::readScore(fixture);
@@ -185,7 +177,7 @@ TEST_F(NotationNoteSeamRecordArm, CarriageEqualsRecordCommittedFacts)
             ASSERT_TRUE(nv.found && nv.segment) << "no record segment at a note tick (whole-score span)";
 
             const mu::notation::NoteHarmonicContext ctx = mu::notation::analyzeNoteHarmonicContextDetails(na.note);
-            ASSERT_FALSE(ctx.chordResults.empty()) << "record arm produced no chordResults at a note";
+            ASSERT_FALSE(ctx.chordResults.empty()) << "the note seam produced no chordResults at a note";
 
             const an::ChordAnalysisResult& top = ctx.chordResults.front();
             // committed identity + key equal the record segment's published facts.
@@ -208,10 +200,10 @@ TEST_F(NotationNoteSeamRecordArm, CarriageEqualsRecordCommittedFacts)
 }
 
 // ── Pin 2: the view ordering — committed first, then descending §3.3 content score ───────────────
-TEST_F(NotationNoteSeamRecordArm, CarriageOrderingCommittedThenDescendingScore)
+TEST_F(NotationNoteSeamRecord, CarriageOrderingCommittedThenDescendingScore)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg);
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg);
 
     for (const String& fixture : kFixtures) {
         MasterScore* score = ScoreRW::readScore(fixture);
@@ -243,21 +235,21 @@ TEST_F(NotationNoteSeamRecordArm, CarriageOrderingCommittedThenDescendingScore)
 //
 // Its reading comes from the bounded request for [the note's tick, its end), not from the whole-score record the
 // other consumers read, so the pinned symbol is that record's.
-TEST_F(NotationNoteSeamRecordArm, StatusBarRendersRecordCommittedSymbol)
+TEST_F(NotationNoteSeamRecord, StatusBarRendersRecordCommittedSymbol)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg);
-    arm.cfg->setAnalyzeForChordSymbols(true);
-    arm.cfg->setAnalyzeForChordFunction(true);
-    arm.cfg->setShowChordSymbolsInStatusBar(true);
-    arm.cfg->setShowKeyModeInStatusBar(true);
-    arm.cfg->setAnalysisAlternatives(3);
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg);
+    config.cfg->setAnalyzeForChordSymbols(true);
+    config.cfg->setAnalyzeForChordFunction(true);
+    config.cfg->setShowChordSymbolsInStatusBar(true);
+    config.cfg->setShowKeyModeInStatusBar(true);
+    config.cfg->setAnalysisAlternatives(3);
 
     MasterScore* score = ScoreRW::readScore(kFixtures.front());
     ASSERT_TRUE(score);
 
-    const joint::BoundedSpanSettings settings { arm.cfg->boundedSpanStopTest(), arm.cfg->boundedSpanStepBars(),
-                                                arm.cfg->boundedSpanEmptyStep(), arm.cfg->boundedSpanLimitBars() };
+    const joint::BoundedSpanSettings settings { config.cfg->boundedSpanStopTest(), config.cfg->boundedSpanStepBars(),
+                                                config.cfg->boundedSpanEmptyStep(), config.cfg->boundedSpanLimitBars() };
     int rendered = 0;
     for (const NoteAt& na : collectNotes(score)) {
         const joint::BoundedSpanResult passage = joint::produceBoundedNotationRecord(
@@ -288,10 +280,10 @@ TEST_F(NotationNoteSeamRecordArm, StatusBarRendersRecordCommittedSymbol)
 // Replicates addAnalyzedHarmonyToSelection's steps 2–3 (analyzeNoteHarmonicContext -> format), the
 // same replication the harmony-pinning suite uses. The written text is the record carriage's top
 // reading formatted — equal to the record's committed segment.
-TEST_F(NotationNoteSeamRecordArm, HarmonyWriteUsesRecordCarriage)
+TEST_F(NotationNoteSeamRecord, HarmonyWriteUsesRecordCarriage)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg);
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixtures.front());
     ASSERT_TRUE(score);
@@ -330,10 +322,10 @@ TEST_F(NotationNoteSeamRecordArm, HarmonyWriteUsesRecordCarriage)
 // Replicates appendAnalysisItemsForContext's per-result formatting: the menu formats each carriage
 // entry and appends " (score)" from identity.score. The pin: the committed entry's score is the
 // record's §3.3 committed content score (the audited score-suffix disposition).
-TEST_F(NotationNoteSeamRecordArm, ContextMenuScoreSuffixIsRecordContentScore)
+TEST_F(NotationNoteSeamRecord, ContextMenuScoreSuffixIsRecordContentScore)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg);
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixtures.front());
     ASSERT_TRUE(score);
@@ -365,10 +357,10 @@ TEST_F(NotationNoteSeamRecordArm, ContextMenuScoreSuffixIsRecordContentScore)
 }
 
 // ── Pin 6: the edges — nothing written on an out-of-span tick or a produce failure (#13) ─────────
-TEST_F(NotationNoteSeamRecordArm, EdgesYieldNothingNoPartial)
+TEST_F(NotationNoteSeamRecord, EdgesYieldNothingNoPartial)
 {
-    RecordArmFlag arm;
-    ASSERT_TRUE(arm.cfg);
+    RecordConfig config;
+    ASSERT_TRUE(config.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixtures.front());
     ASSERT_TRUE(score);
@@ -378,7 +370,7 @@ TEST_F(NotationNoteSeamRecordArm, EdgesYieldNothingNoPartial)
     ASSERT_FALSE(rec.record.segments.empty());
 
     // (a) OUT-OF-SPAN at the record level: a tick at/after the analyzed span end is in no segment
-    //     (noteView uses startTick <= tick < endTick), so the record arm has no reading.
+    //     (noteView uses startTick <= tick < endTick), so the note seam has no reading.
     const int spanEnd = rec.record.spanEndTick;
     EXPECT_FALSE(joint::noteView(rec.record, spanEnd).found);
     EXPECT_FALSE(joint::noteView(rec.record, spanEnd + 1920).found);
@@ -386,16 +378,16 @@ TEST_F(NotationNoteSeamRecordArm, EdgesYieldNothingNoPartial)
     // (b) NOTHING WRITTEN for an out-of-range query tick (well past the score): the note seam returns
     //     an empty context — no chordResults, no partial output.
     const mu::notation::NoteHarmonicContext beyond =
-        mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(spanEnd + 100000), 0, {});
+        mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(spanEnd + 100000), {});
     EXPECT_TRUE(beyond.chordResults.empty()) << "out-of-range tick produced a partial reading";
 
     // (c) PRODUCE FAILURE: the producer returns an unambiguous failure (ok == false) for an
-    //     unextractable score (a null score); the record-arm branch consumes that as return-empty
-    //     (no partial, no legacy fallback — the record IS the surface, A2/#13). The note seam's own
+    //     unextractable score (a null score); the note seam consumes that as return-empty
+    //     (no partial — the record IS the surface, A2/#13). The note seam's own
     //     null-score guard also returns empty, so a produce failure never yields partial output.
     EXPECT_FALSE(joint::produceNotationRecord(nullptr, "noteseam", joint::AnalysisSpan::wholeScore()).ok);
     const mu::notation::NoteHarmonicContext nullCtx =
-        mu::notation::analyzeHarmonicContextAtTick(nullptr, Fraction(0, 1), 0, {});
+        mu::notation::analyzeHarmonicContextAtTick(nullptr, Fraction(0, 1), {});
     EXPECT_TRUE(nullCtx.chordResults.empty());
 
     delete score;

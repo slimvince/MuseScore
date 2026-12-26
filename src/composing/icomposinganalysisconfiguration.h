@@ -139,19 +139,6 @@ public:
     virtual void setMinKeyStabilityBeats(double value) = 0;
     virtual muse::async::Notification minKeyStabilityBeatsChanged() const = 0;
 
-    /// INTERNAL MIGRATION SWITCH (default TRUE since the user-ratified switch of
-    /// 2026-07-27; NO settings UI). When true (the default), the notation path
-    /// derives its analysis from the joint estimator's A-native notation record
-    /// (jointnotationproducer / the notation output-surface contract) — this is
-    /// the production notation analysis. Explicit false selects the LEGACY
-    /// analyzeHarmonicRhythm/analyzeChord path, which is still compiled and
-    /// dormant. Both paths are compiled; this flag — and the whole legacy branch
-    /// it selects against — RETIRES together at the OI-180 retirement map; it is
-    /// not a permanent user preference.
-    virtual bool useJointNotationRecord() const = 0;
-    virtual void setUseJointNotationRecord(bool value) = 0;
-    virtual muse::async::Notification useJointNotationRecordChanged() const = 0;
-
     // ── The bounded span: how far a selection's analysis grows (D-030, D-035) ──
     // The four settings of joint::BoundedSpanSettings (jointboundedspan.h, which says what each value does).
     // INTERNAL: no settings UI. The status bar's passage request reads these settings. The defaults were ruled on

@@ -67,7 +67,7 @@ using namespace mu::engraving;
 using namespace mu::composing::analysis;
 
 namespace {
-// The present analysis, and a chord staff that gets its notes and cadence markers and nothing else.
+// A chord staff that gets its notes and cadence markers and nothing else.
 class HumanAnswersConfig
 {
 public:
@@ -76,14 +76,12 @@ public:
         if (!ok()) {
             return;
         }
-        m_record = m_analysis->useJointNotationRecord();
         m_symbols = m_staff->chordStaffWriteChordSymbols();
         m_function = m_staff->chordStaffFunctionNotation();
         m_keys = m_staff->chordStaffWriteKeyAnnotations();
         m_highlight = m_staff->chordStaffHighlightNonDiatonic();
         m_cadences = m_staff->chordStaffWriteCadenceMarkers();
 
-        m_analysis->setUseJointNotationRecord(true);
         m_staff->setChordStaffWriteChordSymbols(false);
         m_staff->setChordStaffFunctionNotation("none");
         m_staff->setChordStaffWriteKeyAnnotations(false);
@@ -98,7 +96,6 @@ public:
             return;
         }
         mu::notation::clearHarmonicDecodeCacheForTesting();
-        m_analysis->setUseJointNotationRecord(m_record);
         m_staff->setChordStaffWriteChordSymbols(m_symbols);
         m_staff->setChordStaffFunctionNotation(m_function);
         m_staff->setChordStaffWriteKeyAnnotations(m_keys);
@@ -111,7 +108,6 @@ public:
 private:
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> m_analysis { analysisConfig() };
     std::shared_ptr<mu::composing::IComposingChordStaffConfiguration> m_staff { chordStaffConfig() };
-    bool m_record = true;
     bool m_symbols = true;
     std::string m_function;
     bool m_keys = true;

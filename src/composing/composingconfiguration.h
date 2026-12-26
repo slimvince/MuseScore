@@ -94,10 +94,6 @@ public:
     void setMinKeyStabilityBeats(double value) override;
     muse::async::Notification minKeyStabilityBeatsChanged() const override;
 
-    bool useJointNotationRecord() const override;
-    void setUseJointNotationRecord(bool value) override;
-    muse::async::Notification useJointNotationRecordChanged() const override;
-
     analysis::joint::BoundedSpanStopTest boundedSpanStopTest() const override;
     void setBoundedSpanStopTest(analysis::joint::BoundedSpanStopTest value) override;
     muse::async::Notification boundedSpanStopTestChanged() const override;
@@ -258,7 +254,6 @@ private:
     muse::async::Notification m_modeNameConfidenceThresholdChanged;
     muse::async::Notification m_minimumDisplayDurationBeatsChanged;
     muse::async::Notification m_minKeyStabilityBeatsChanged;
-    muse::async::Notification m_useJointNotationRecordChanged;
     muse::async::Notification m_boundedSpanStopTestChanged;
     muse::async::Notification m_boundedSpanStepBarsChanged;
     muse::async::Notification m_boundedSpanEmptyStepChanged;

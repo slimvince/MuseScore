@@ -25,7 +25,6 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/environment.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notation_human_answers_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationannotate_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/notationdecodecache_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationimplode_sounding_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationimplode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notationinteraction_harmony_pinning_tests.cpp
@@ -57,8 +56,7 @@ set(MODULE_TEST_LINK
 
 include(SetupGTest)
 
-# Phase 1b pipeline snapshot harness — builds a second notation-level test
-# binary that pins current P1/P2/P3/P4 output against a DCML-backed corpus.
-# See docs/unified_analysis_pipeline.md and
+# Pipeline snapshot harness — a second notation-level test binary that pins the
+# user-facing output against a DCML-backed corpus. See
 # pipeline_snapshot_tests/corpus/README.md.
 add_subdirectory(pipeline_snapshot_tests)

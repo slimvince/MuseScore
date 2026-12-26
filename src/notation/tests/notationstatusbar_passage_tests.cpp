@@ -153,7 +153,6 @@ protected:
         ASSERT_TRUE(m_cfg);
         // Every setting a test changes is put back by the rollback in TearDown, and none reaches the settings file.
         muse::settings()->beginTransaction(false);
-        m_cfg->setUseJointNotationRecord(true);
         m_cfg->setAnalyzeForChordSymbols(true);
         m_cfg->setShowChordSymbolsInStatusBar(true);
         m_cfg->setShowKeyModeInStatusBar(true);

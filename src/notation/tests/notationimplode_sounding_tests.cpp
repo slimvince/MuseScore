@@ -63,25 +63,11 @@ std::set<int> writtenAt(const MasterScore* score, int tick)
     return pitches;
 }
 
-// The present analysis for one test; the setting as it was afterwards.
-class PresentAnalysis
-{
-public:
-    PresentAnalysis()
-        : m_before(analysisConfig()->useJointNotationRecord()) { analysisConfig()->setUseJointNotationRecord(true); }
-    ~PresentAnalysis() { analysisConfig()->setUseJointNotationRecord(m_before); }
-    PresentAnalysis(const PresentAnalysis&) = delete;
-    PresentAnalysis& operator=(const PresentAnalysis&) = delete;
-
-private:
-    bool m_before;
-};
 } // namespace
 
 TEST(Notation_ImplodeSoundingTests, TheChordTrackWritesWhatSounds)
 {
     ASSERT_TRUE(analysisConfig());
-    const PresentAnalysis presentAnalysis;
     MasterScore* score = ScoreRW::readScore(u"../../../composing/tests/data/rt_sounding.mscx");
     ASSERT_TRUE(score);
     score->startCmd(muse::TranslatableString::untranslatable("Chord track tests"));
@@ -102,7 +88,6 @@ TEST(Notation_ImplodeSoundingTests, TheChordTrackReadsTheNotesOnce)
 {
     namespace nm = mu::composing::analysis::notemodel;
     ASSERT_TRUE(analysisConfig());
-    const PresentAnalysis presentAnalysis;
     for (bool collected : { false, true }) {
         MasterScore* score = ScoreRW::readScore(u"../../../composing/tests/data/rt_sounding.mscx");
         ASSERT_TRUE(score);

@@ -71,18 +71,6 @@ protected:
     }
 };
 
-/// The same, on the old analysis (it goes with the old analysis).
-class TestOnOldAnalysis : public TestWithDefaultSettings
-{
-protected:
-    void SetUp() override
-    {
-        TestWithDefaultSettings::SetUp();
-        ASSERT_TRUE(analysisConfig());
-        analysisConfig()->setUseJointNotationRecord(false);
-    }
-};
-
 // ── Result construction ───────────────────────────────────────────────────────
 
 /// Build a ChordAnalysisResult for a diatonic chord in C major (keyFifths=0,

@@ -46,8 +46,8 @@
 //         21-value mode, temporalExtensions, hasAnalyzedChord, keyAlternatives, fanout, pedal-identity)
 //
 // LIVE: the named consumer — the seams dispatch (the span/note seams that read this record) —
-// landed at the user-ratified notation switch (2026-07-27), and useJointNotationRecord defaults
-// TRUE, so the in-app notation path reads this record. The record is a pure
+// landed at the user-ratified notation switch (2026-07-27): the in-app notation
+// path reads this record. The record is a pure
 // function of the decode outputs (Piece + DecodeResult) plus the decode's prior inputs (sigFifths/
 // declaredMode) and the compiled-in provenance — it NEVER re-decodes and never reads the score.
 //

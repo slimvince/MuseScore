@@ -29,11 +29,7 @@
 // of the seams-part-2 consumer re-plumb: the section layer, record path (dispatch
 // cc_instruction_notation_seams_2.md, partition P2).
 //
-// LIVE ON THE PRODUCTION NOTATION PATH: the named consumer — the span/implode/tuning bridge
-// re-plumb, P3/P4 — landed at the user-ratified notation switch (2026-07-27), and
-// useJointNotationRecord defaults TRUE (composingconfiguration.cpp), so this is what the in-app
-// notation analysis runs. Explicit false selects the legacy path, still compiled and dormant; both
-// retire together at the OI-180 map.
+// LIVE ON THE PRODUCTION NOTATION PATH: this is what the in-app notation analysis runs.
 //
 // It is a CONSUMER of the published record (a pure data surface) and reads nothing of the score: the
 // tones come from the record's own notes (recordTones). It NEVER re-decodes, never invokes the legacy

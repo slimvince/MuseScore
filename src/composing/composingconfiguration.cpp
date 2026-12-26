@@ -54,7 +54,6 @@ static const Settings::Key ONSET_BOUNDARY_THRESHOLD(module_name,     "composing/
 static const Settings::Key MODE_NAME_CONFIDENCE_THRESHOLD(module_name, "composing/modeNameConfidenceThreshold");
 static const Settings::Key MINIMUM_DISPLAY_DURATION_BEATS(module_name, "composing/minimumDisplayDurationBeats");
 static const Settings::Key MIN_KEY_STABILITY_BEATS(module_name, "composing/minKeyStabilityBeats");
-static const Settings::Key USE_JOINT_NOTATION_RECORD(module_name, "composing/useJointNotationRecord");
 static const Settings::Key BOUNDED_SPAN_STOP_TEST(module_name,  "composing/boundedSpanStopTest");
 static const Settings::Key BOUNDED_SPAN_STEP_BARS(module_name,  "composing/boundedSpanStepBars");
 static const Settings::Key BOUNDED_SPAN_EMPTY_STEP(module_name, "composing/boundedSpanEmptyStep");
@@ -178,16 +177,6 @@ void ComposingConfiguration::init()
     settings()->setDefaultValue(MIN_KEY_STABILITY_BEATS, Val(8.0));
     settings()->valueChanged(MIN_KEY_STABILITY_BEATS).onReceive(nullptr, [this](const Val&) {
         m_minKeyStabilityBeatsChanged.notify();
-    });
-
-    // Internal migration switch — default TRUE since the user-ratified switch (2026-07-27):
-    // the joint estimator's notation record IS the production notation analysis. Explicit
-    // false selects the LEGACY notation path, still compiled and dormant. This flag — and the
-    // whole legacy branch it selects against — retires at the OI-180 map; no settings UI (see
-    // the interface comment).
-    settings()->setDefaultValue(USE_JOINT_NOTATION_RECORD, Val(true));
-    settings()->valueChanged(USE_JOINT_NOTATION_RECORD).onReceive(nullptr, [this](const Val&) {
-        m_useJointNotationRecordChanged.notify();
     });
 
     // The bounded span's four settings (no settings UI). The status bar's passage request reads them.
@@ -620,23 +609,6 @@ void ComposingConfiguration::setMinKeyStabilityBeats(double value)
 muse::async::Notification ComposingConfiguration::minKeyStabilityBeatsChanged() const
 {
     return m_minKeyStabilityBeatsChanged;
-}
-
-// ── useJointNotationRecord (internal migration switch; retires at the OI-180 map) ─────
-
-bool ComposingConfiguration::useJointNotationRecord() const
-{
-    return settings()->value(USE_JOINT_NOTATION_RECORD).toBool();
-}
-
-void ComposingConfiguration::setUseJointNotationRecord(bool value)
-{
-    settings()->setSharedValue(USE_JOINT_NOTATION_RECORD, Val(value));
-}
-
-muse::async::Notification ComposingConfiguration::useJointNotationRecordChanged() const
-{
-    return m_useJointNotationRecordChanged;
 }
 
 // ── the bounded span's four settings (internal; no settings UI) ──────────────

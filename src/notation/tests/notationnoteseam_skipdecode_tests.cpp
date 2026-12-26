@@ -23,7 +23,7 @@
 // ── The status bar skips the decode when nothing is shown (OI-387, remedy 2; the fix plan's run 7, P2) ─
 //
 // harmonicAnnotation (the status-bar text of a selected note) used to decode the whole score (one
-// produceNotationRecord through the note seam, record arm) before it read any display preference. When
+// produceNotationRecord through the note seam) before it read any display preference. When
 // the preferences show neither the key nor any chord line, its text is "" whatever the reading is, so
 // nothing is analyzed there. Since run 13 of the fix plan (piece S) it analyzes the note's passage and never
 // the whole score. These tests count whole-score produces with joint::notationRecordProduceCount() and
@@ -77,7 +77,7 @@ namespace joint = mu::composing::analysis::joint;
 
 namespace {
 
-// A fixture the record arm decodes to a non-empty record (the one notationnoteseam_recordcache_tests.cpp uses).
+// A fixture that decodes to a non-empty record (the one notationnoteseam_recordcache_tests.cpp uses).
 const String kFixture = u"harmony_pinning_i_iv_v_i.mscx";
 
 // The status-bar display preferences harmonicAnnotation reads.
@@ -110,7 +110,7 @@ const Display kSomethingShown[] = {
 // The shown preferences of test 3: the key, chord symbols and Roman numerals, three alternatives.
 const Display kShown = { true, true, true, true, true, false, 3, "key, chord symbols, Roman numerals" };
 
-// RAII: the record arm ON and the tuning settings of test 3; every value a test may set is saved here and
+// RAII: the tuning settings of test 3; every value a test may set is saved here and
 // restored on scope exit, and the note seam's record cache is flushed on entry and on exit.
 class SkipDecodeConfig
 {
@@ -121,7 +121,6 @@ public:
             return;
         }
         m_regional       = m_cfg->useRegionalAccumulation();
-        m_record         = m_cfg->useJointNotationRecord();
         m_analyzeSymbols = m_cfg->analyzeForChordSymbols();
         m_analyzeFunc    = m_cfg->analyzeForChordFunction();
         m_showKey        = m_cfg->showKeyModeInStatusBar();
@@ -134,7 +133,6 @@ public:
         m_annotate       = m_cfg->annotateTuningOffsets();
 
         m_cfg->setUseRegionalAccumulation(true);
-        m_cfg->setUseJointNotationRecord(true);
         m_cfg->setTonicAnchoredTuning(true);
         m_cfg->setMinimizeTuningDeviation(false);
         m_cfg->setAnnotateTuningOffsets(false);
@@ -148,7 +146,6 @@ public:
             return;
         }
         m_cfg->setUseRegionalAccumulation(m_regional);
-        m_cfg->setUseJointNotationRecord(m_record);
         m_cfg->setAnalyzeForChordSymbols(m_analyzeSymbols);
         m_cfg->setAnalyzeForChordFunction(m_analyzeFunc);
         m_cfg->setShowKeyModeInStatusBar(m_showKey);
@@ -177,7 +174,6 @@ public:
 private:
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> m_cfg { analysisConfig() };
     bool m_regional = true;
-    bool m_record = false;
     bool m_analyzeSymbols = true;
     bool m_analyzeFunc = true;
     bool m_showKey = true;

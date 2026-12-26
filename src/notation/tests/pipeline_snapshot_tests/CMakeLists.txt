@@ -20,10 +20,8 @@
 
 # ── pipeline_snapshot_tests ────────────────────────────────────────────────────
 #
-# Phase 1b of the unified-pipeline refactor (docs/unified_analysis_pipeline.md).
-# Pins current user-facing output of the four analysis paths (P1 Implode,
-# P2 Annotation, P3 Tick-regional, P4 Tick-local) against a fixed corpus so
-# that the Phase 2+ refactor can prove behavior preservation.
+# Pins the user-facing output of the notation analysis against a fixed corpus
+# (see corpus/README.md).
 #
 # Binary is modelled on the notation_tests target: full IoC + ScoreRW + the
 # shared gmain.cpp harness.
@@ -48,7 +46,6 @@ set(MODULE_TEST_DATA_ROOT "${PROJECT_SOURCE_DIR}")
 set(MODULE_TEST_DEF
     PIPELINE_SNAPSHOT_SNAPSHOTS_DIR="${CMAKE_CURRENT_LIST_DIR}/snapshots"
     PIPELINE_SNAPSHOT_CORPUS_ROOT="${PROJECT_SOURCE_DIR}"
-    PIPELINE_SNAPSHOT_DOCS_DIR="${PROJECT_SOURCE_DIR}/docs"
 )
 
 set(MODULE_TEST_LINK

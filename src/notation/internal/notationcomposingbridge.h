@@ -31,15 +31,12 @@
 // Callers outside the notation module should include this header rather
 // than calling composing functions directly.
 
-#include <optional>
 #include <set>
 #include <string>
 #include <vector>
 
-#include "composing/analyzed_section.h"               // KeyArea
 #include "composing/analysis/chord/chordanalyzer.h"   // ChordAnalysisResult, KeyMode, ChordAnalysisTone
-#include "composing/analysis/region/harmonicrhythm.h"  // HarmonicRegion
-#include "composing/analysis/region/regionanalyzer.h"  // HarmonicRegionGranularity (Phase 4)
+#include "composing/analysis/region/harmonicrhythm.h"  // ChordTemporalExtensions
 
 namespace mu::engraving {
 class Note;
@@ -55,120 +52,59 @@ struct NotationRecord;
 
 namespace mu::notation {
 
-/// Phase 4 (docs/duplication_audit.md §5.4): the canonical definition now
-/// lives in composing/analysis/region/regionanalyzer.h.  The using-alias keeps
-/// existing notation-side callers source-compatible.
-using HarmonicRegionGranularity = mu::composing::analysis::HarmonicRegionGranularity;
-
 struct NoteHarmonicContext {
     std::vector<mu::composing::analysis::ChordAnalysisResult> chordResults;
     int keyFifths = 0;
     mu::composing::analysis::KeySigMode keyMode = mu::composing::analysis::KeySigMode::Ionian;
     double keyConfidence = 0.0;
 
-    /// Snapshot of the per-region temporal context that produced
-    /// `chordResults[0]`.  Populated on the regional (P3) path; left at
-    /// defaults on the tick-local (P4) fallback (which has no per-region
-    /// concept).  Phase 3c surface for emitter and snapshot consumers
-    /// (closes divergence D — was previously re-derived via per-tick
-    /// `findTemporalContext`).
+    /// Always at its defaults: the joint notation record carries no per-region temporal
+    /// context. Kept because the pipeline snapshot goldens pin its fields.
     mu::composing::analysis::ChordTemporalExtensions temporalExtensions;
 
-    /// True when the result was produced by the regional (P3) path.  False when
-    /// analyzeHarmonicContextAtTick fell back to the tick-local (P4) path because
-    /// regional analysis produced no result.  Lets callers (and snapshot tests)
-    /// observe Divergence A between the two paths.
+    /// Always true. Kept because the pipeline snapshot goldens pin it.
     bool wasRegional = true;
-
-    /// The key-area span enclosing this note's region.  Populated on the P3 path
-    /// from the matched region's keyAreaId; left as nullopt on the P4 fallback
-    /// (which has no region/section concept — graceful degradation per recon Q3).
-    /// Phase 5b: status-bar and right-click menu can surface both the per-region
-    /// key (keyFifths/keyMode) and the enclosing structural key area.
-    std::optional<mu::composing::analysis::KeyArea> enclosingKeyArea;
 };
 
 /// Computes the harmonic annotation string appended to the status bar when a
 /// note is selected.  Returns "[Key] Sym [Roman] (score) | ..." or "" if no
 /// analysis is possible.  When the display preferences show neither the key nor
 /// any chord line, returns "" without analyzing (OI-387).
-/// With useJointNotationRecord on (the default) the note's passage is analyzed, never the
-/// whole score: the ticks the note is written for, grown by the four bounded-span
+/// The note's passage is analyzed, never the whole score: the ticks the note is written for, grown by the four bounded-span
 /// settings (joint::produceBoundedNotationRecord).  Every call analyzes anew.
 /// Do not call it while the score is being changed (NotationAccessibility sees to that).
 std::string harmonicAnnotation(const mu::engraving::Note* note);
 
-/// Extract pitch context from a note and run harmonic analysis, preferring the
-/// same regional accumulation path used by chord-track population when enabled.
+/// The harmonic reading at a note's tick: analyzeHarmonicContextAtTick with the
+/// chord-track staves excluded.
 NoteHarmonicContext analyzeNoteHarmonicContextDetails(const mu::engraving::Note* note);
 
 /// Same as analyzeNoteHarmonicContextDetails but takes a Rest — infers the
 /// prevailing harmony at the rest's tick position from surrounding note content.
 NoteHarmonicContext analyzeRestHarmonicContextDetails(const mu::engraving::Rest* rest);
 
-/// Run the same user-facing harmonic inference used by note context at an
-/// arbitrary score tick. On the record arm (useJointNotationRecord) it is a view
-/// into the whole-score joint notation record, produced once per score edit and
-/// cached (OI-387); on the legacy arm it expands a bounded local window only
-/// until the displayed harmonic result stabilizes.
+/// The harmonic reading at an arbitrary score tick: a view into the whole-score joint
+/// notation record, produced once per score edit and cached (OI-387).
 NoteHarmonicContext analyzeHarmonicContextAtTick(const mu::engraving::Score* score,
                                                  const mu::engraving::Fraction& tick,
-                                                 size_t preferredStaffIdx = 0,
                                                  const std::set<size_t>& excludeStaves = {});
 
 /// The note seam's record lookup: the context at `tick` read from a whole-score joint notation
 /// record the caller holds (noteView, then the shared per-segment mapping regionFromRecordSegment;
 /// chordResults[0] is the committed reading, the alternatives follow). An EMPTY context (no
-/// chordResults) where `tick` lies outside the record's analyzed span. The record arm of
+/// chordResults) where `tick` lies outside the record's analyzed span.
 /// analyzeHarmonicContextAtTick calls it, and so does region tuning on the record it produced once
 /// per call (OI-386, OI-400) — one lookup, not two.
 NoteHarmonicContext buildNoteContextFromRecord(const mu::composing::analysis::joint::NotationRecord& rec,
                                                const mu::engraving::Fraction& tick);
 
-/// Tick-local (P4) harmonic analysis — the fallback path used by
-/// analyzeHarmonicContextAtTick when regional (P3) analysis produces no
-/// result.  Exposed so the pipeline snapshot harness can pin tick-local
-/// output directly (Divergence A observability).  Callers must pre-resolve
-/// the anchor segment and reference staff; see analyzeHarmonicContextAtTick
-/// for the canonical resolution.
-NoteHarmonicContext analyzeHarmonicContextLocallyAtTick(
-    const mu::engraving::Score* sc,
-    const mu::engraving::Fraction& tick,
-    const mu::engraving::Segment* seg,
-    size_t refStaff,
-    const std::set<size_t>& excludeStaves = {});
-
-/// Flush the bounded-window decode cache. Called by Notation::setScore() on every
-/// score install to close the pointer-reuse hazard: the cache keys on a raw Score*
-/// (no per-lifetime id exists in engraving), so a freed-then-reallocated score at the
-/// same address could otherwise false-hit. Every score the cache is queried with is
-/// installed via setScore first, so flushing there drops any stale entry before a
-/// reused-address score can be queried. Also drops the note seam's record cache
-/// (the record arm of analyzeHarmonicContextAtTick; OI-387), which in addition keys
-/// on the score's changes channel and is cleared by every edit, undo and redo.
+/// Drop the note seam's record cache (the record analyzeHarmonicContextAtTick reads; OI-387).
+/// Called by Notation::setScore() on every score install. The cache keys on the Score* and the
+/// score's changes channel, and is cleared by every edit, undo and redo as well.
 void clearHarmonicDecodeCache();
 
-// ── Stage 3.1b bounded-window cache byte-identity A/B + instrumentation ───────
-//
-// NOT a production path (that is analyzeHarmonicContextAtTick above,
-// which now memoizes its per-window section build). These exist for the byte-identity
-// A/B and the decode-cache tests.
-
-/// The IDENTICAL expanding-window orchestrator with the window cache BYPASSED
-/// (every window section rebuilt fresh) — the "uncached" reference for the
-/// byte-identity A/B, which must show ZERO differing ticks vs the cached path.
-NoteHarmonicContext analyzeHarmonicContextAtTickUncachedForTesting(const mu::engraving::Score* score,
-                                                                   const mu::engraving::Fraction& tick,
-                                                                   size_t preferredStaffIdx = 0,
-                                                                   const std::set<size_t>& excludeStaves = {});
-
-/// Drop the bounded-window decode cache (MRU of per-window sections) and the note
-/// seam's record cache.  Test-only.
+/// Drop the note seam's record cache.  Test-only.
 void clearHarmonicDecodeCacheForTesting();
-
-/// Number of cold window-section builds in the decode cache this process.
-/// Test-only — lets cache tests assert hit/miss behaviour.
-size_t harmonicDecodeCacheBuildCountForTesting();
 
 /// Extract pitch context from a note and run harmonic analysis.
 /// Returns up to 3 ranked ChordAnalysisResult candidates (empty = insufficient data).
@@ -177,16 +113,6 @@ std::vector<mu::composing::analysis::ChordAnalysisResult>
 analyzeNoteHarmonicContext(const mu::engraving::Note* note,
                            int& outKeyFifths,
                            mu::composing::analysis::KeySigMode& outKeyMode);
-
-/// Scan a time range across all eligible staves, detect harmonic boundaries,
-/// run chord analysis at each boundary, and collapse consecutive same-chord
-/// regions.  Returns the sequence of harmonic regions, or empty if no data.
-std::vector<mu::composing::analysis::HarmonicRegion> analyzeHarmonicRhythm(
-    const mu::engraving::Score* score,
-    const mu::engraving::Fraction& startTick,
-    const mu::engraving::Fraction& endTick,
-    const std::set<size_t>& excludeStaves = {},
-    HarmonicRegionGranularity granularity = HarmonicRegionGranularity::Smoothed);
 
 /// Analyse the current selection range, compute harmonic regions, and write
 /// Harmony elements (chord symbols / Roman numerals / Nashville numbers) as

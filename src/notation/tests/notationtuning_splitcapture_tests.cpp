@@ -23,9 +23,8 @@
 // ── Region tuning: per-note offsets over the snapshot corpus, split-and-slur on, from mid-score ───────
 //
 // MEASUREMENT-ONLY and OPT-IN (DISABLED_): the before/after evidence for OI-386 (the fix plan's run 1,
-// piece P1). The snapshot goldens hold no tuning, and DualArmClassifiedCapture tunes with split-and-slur
-// OFF from tick 0, where the loop edits nothing the decode reads. This capture covers the rest: record arm
-// ON, TonicAnchored, Just Intonation, a region from the middle of measure 5 to the end of measure 16, in two
+// piece P1). The snapshot goldens hold no tuning, and no other capture tunes with split-and-slur
+// ON. This one does: TonicAnchored, Just Intonation, a region from the middle of measure 5 to the end of measure 16, in two
 // passes per score — split-and-slur ON (the default: the loop turns ties into slurs and splits sustained
 // notes while it runs) and OFF (a chain's authority note can then lie before the region's start). Each note
 // up to the end of measure 16 is written with its tuning offset, and each (score, pass) with the whole-score
@@ -111,7 +110,7 @@ MasterScore* loadAbsolute(const std::string& utf8Path)
     return ScoreRW::readScore(muse::String::fromUtf8(utf8Path.c_str()), /*isAbsolutePath=*/ true);
 }
 
-// RAII: record arm ON, TonicAnchored, Just Intonation, the given split-and-slur setting; every value it
+// RAII: TonicAnchored, Just Intonation, the given split-and-slur setting; every value it
 // sets is restored on scope exit.
 class CaptureTuningConfig
 {
@@ -129,7 +128,6 @@ public:
         m_annotate        = m_cfg->annotateTuningOffsets();
         m_annotateDrift   = m_cfg->annotateDriftAtBoundaries();
         m_regional        = m_cfg->useRegionalAccumulation();
-        m_record          = m_cfg->useJointNotationRecord();
 
         m_cfg->setTuningSystemKey("just");
         m_cfg->setTonicAnchoredTuning(true);
@@ -139,7 +137,6 @@ public:
         m_cfg->setAnnotateTuningOffsets(false);
         m_cfg->setAnnotateDriftAtBoundaries(false);
         m_cfg->setUseRegionalAccumulation(true);
-        m_cfg->setUseJointNotationRecord(true);
     }
     ~CaptureTuningConfig()
     {
@@ -154,7 +151,6 @@ public:
         m_cfg->setAnnotateTuningOffsets(m_annotate);
         m_cfg->setAnnotateDriftAtBoundaries(m_annotateDrift);
         m_cfg->setUseRegionalAccumulation(m_regional);
-        m_cfg->setUseJointNotationRecord(m_record);
     }
     bool ok() const { return m_cfg != nullptr; }
 
@@ -168,7 +164,6 @@ private:
     bool m_annotate = false;
     bool m_annotateDrift = false;
     bool m_regional = true;
-    bool m_record = false;
 };
 
 // The region [middle of measure kRegionStartMeasure, end of measure kRegionEndMeasure), clamped to the score.
@@ -270,7 +265,7 @@ TEST_F(Notation_TuningSplitCapture, DISABLED_EmitTuningOffsets)
 
     std::ofstream out(outPath, std::ios::binary | std::ios::trunc);
     ASSERT_TRUE(static_cast<bool>(out)) << "cannot write " << outPath;
-    out << "# region tuning split capture: record arm on, TonicAnchored, just; region from the middle of measure "
+    out << "# region tuning split capture: TonicAnchored, just; region from the middle of measure "
         << kRegionStartMeasure << " to the end of measure " << kRegionEndMeasure << '\n';
 
     for (const CaptureEntry& entry : kSnapshotCorpus) {
@@ -288,7 +283,7 @@ TEST_F(Notation_TuningSplitCapture, DISABLED_EmitTuningOffsets)
     ASSERT_TRUE(static_cast<bool>(out)) << "write failed: " << outPath;
 }
 
-// The time of one whole-score region tuning, record arm on, TonicAnchored, split-and-slur on (the default),
+// The time of one whole-score region tuning, TonicAnchored, split-and-slur on (the default),
 // and the produces it costs.
 TEST_F(Notation_TuningSplitCapture, DISABLED_TimeRegionTuningLargeScore)
 {

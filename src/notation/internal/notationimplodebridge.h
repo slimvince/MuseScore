@@ -45,7 +45,7 @@ namespace mu::notation {
 /// detects harmonic rhythm, and writes notes, chord symbols, and Roman numerals.
 ///
 /// Phase 3a wrapper: internally calls
-/// `mu::composing::analysis::analyzeSection(...)` and forwards to
+/// `mu::composing::analysis::analyzeSectionFromRecord(...)` and forwards to
 /// `emitImplodedChordTrack` below. Kept at this signature so existing call
 /// sites stay untouched.
 ///
@@ -66,22 +66,20 @@ bool populateChordTrack(
 /// in Phase 4+) should call this directly instead of going through
 /// `populateChordTrack`.
 ///
-/// `record` (default null) selects the RECORD ARM (seams part 2): when non-null,
-/// the section was derived from the joint notation record and this emitter takes
-/// the record-arm specifics — the Roman numeral is the record's PUBLISHED
-/// `romanNumeral` fact (looked up per region via `noteView`, NOT re-formatted from
-/// `ChordIdentity`); a rootless chromatic class writes no chord symbol (matching
-/// the batch rootless ""); the borrowed-key source-key search is restricted to the
-/// C1 two modes (Ionian/Aeolian). When null the legacy arm runs byte-identically.
+/// `record` is the joint notation record the section was derived from: the Roman numeral is the
+/// record's PUBLISHED `romanNumeral` fact (looked up per region via `noteView`, NOT re-formatted from
+/// `ChordIdentity`), and the regions' tones are the record's notes. A rootless chromatic class writes no
+/// chord symbol (matching the batch rootless ""); the borrowed-key source-key search is restricted to
+/// the C1 two modes (Ionian/Aeolian).
 ///
 /// @return true if any content was written.
 bool emitImplodedChordTrack(
     mu::engraving::Score* score,
     const mu::composing::analysis::AnalyzedSection& section,
+    const mu::composing::analysis::joint::NotationRecord& record,
     const mu::engraving::Fraction& startTick,
     const mu::engraving::Fraction& endTick,
     mu::engraving::staff_idx_t trebleStaffIdx,
-    bool useCollectedTones = false,
-    const mu::composing::analysis::joint::NotationRecord* record = nullptr);
+    bool useCollectedTones = false);
 
 } // namespace mu::notation

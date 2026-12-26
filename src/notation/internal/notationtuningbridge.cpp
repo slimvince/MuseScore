@@ -35,7 +35,6 @@
 #include "notationanalysisinternal.h"
 
 #include <cmath>
-#include <optional>
 #include <set>
 
 #include "engraving/dom/chord.h"
@@ -53,15 +52,15 @@
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
-#include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
-#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord (record path)
+#include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord
+#include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord
 #include "composing/intonation/just_intonation.h"
 #include "composing/intonation/tuning_system.h"
 #include "composing/intonation/tuning_utils.h"
 #include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
 
-#include "notationcomposingbridge.h"   // analyzeNoteHarmonicContext, analyzeHarmonicRhythm, buildNoteContextFromRecord
+#include "notationcomposingbridge.h"   // analyzeNoteHarmonicContext, buildNoteContextFromRecord
 #include "notationtuningbridge.h"
 
 using namespace mu::engraving;
@@ -170,7 +169,7 @@ const mu::engraving::Note* authorityNoteForTieChain(const mu::engraving::Note* n
 
 // The note seam's committed chord and key at `note`'s tick, read from a record the caller already holds
 // (OI-386: applyRegionTuning's record, produced once before its loop) instead of producing the
-// whole-score record again. The lookup itself is the note seam's own record-arm lookup,
+// whole-score record again. The lookup itself is the note seam's own lookup,
 // buildNoteContextFromRecord (notationcomposingbridge.h; OI-400: one lookup, not two), on the WHOLE
 // record (not the section of the tuned range: a full chain's authority note can lie before the range's
 // start). This function keeps only the note seam's guards ahead of that lookup (a note with no score, a
@@ -203,10 +202,9 @@ bool noteContextFromHeldRecord(const mu::composing::analysis::joint::NotationRec
     return true;
 }
 
-// `heldRecord`: the record applyRegionTuning produced on the record arm, or null on the legacy arm, where
-// the note seam is asked as before (analyzeNoteHarmonicContext).
+// `heldRecord`: the record applyRegionTuning produced.
 bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
-                           const mu::composing::analysis::joint::NotationRecord* heldRecord,
+                           const mu::composing::analysis::joint::NotationRecord& heldRecord,
                            const mu::composing::intonation::TuningSystem& tuningSystem,
                            bool tonicAnchored,
                            mu::composing::intonation::TuningMode tuningMode,
@@ -227,16 +225,8 @@ bool computeTieChainOffset(const mu::engraving::Note* authorityNote,
     int keyFifths = 0;
     KeySigMode keyMode = KeySigMode::Ionian;
     ChordAnalysisResult chordResult;
-    if (heldRecord) {
-        if (!noteContextFromHeldRecord(*heldRecord, authorityNote, chordResult, keyFifths, keyMode)) {
-            return false;
-        }
-    } else {
-        const auto results = mu::notation::analyzeNoteHarmonicContext(authorityNote, keyFifths, keyMode);
-        if (results.empty()) {
-            return false;
-        }
-        chordResult = results.front();
+    if (!noteContextFromHeldRecord(heldRecord, authorityNote, chordResult, keyFifths, keyMode)) {
+        return false;
     }
 
     KeyModeAnalysisResult keyModeResult;
@@ -807,42 +797,34 @@ bool applyRegionTuning(mu::engraving::Score* score,
 
     const auto* cfg = analysisConfig();
 
-    // ── Harmonic analysis (record path default ON, useJointNotationRecord — the production
-    // notation analysis since the user-ratified notation switch of 2026-07-27) ───
-    // Legacy: analyzeHarmonicRhythm -> HarmonicRegion stream. Record (the P3a pattern): derive the
-    // section from the joint notation record and map each region to the (span, chordResult,
-    // keyModeResult) HarmonicRegion the loop below reads. The tuning inputs are FACTS the record carries
-    // -- span, chord.identity.rootPc, chord.identity.quality, and keyModeResult.tonicPc (the only
-    // KeyModeAnalysisResult field any TuningSystem reads: JustIntonation::rootOffset; all others ignore
-    // it) -- no display strings, no consumed fact the record lacks. A produce failure tunes NOTHING (the
-    // record IS the surface, A2/#13 -- no legacy fallback). Flag OFF -> byte-identical.
-    std::vector<HarmonicRegion> regions;
+    // ── Harmonic analysis ───
+    // Derive the section from the joint notation record (the P3a pattern) and map each region to the
+    // (span, chordResult, keyModeResult) HarmonicRegion the loop below reads. The tuning inputs are FACTS
+    // the record carries -- span, chord.identity.rootPc, chord.identity.quality, and keyModeResult.tonicPc
+    // (the only KeyModeAnalysisResult field any TuningSystem reads: JustIntonation::rootOffset; all others
+    // ignore it) -- no display strings, no consumed fact the record lacks. A produce failure tunes NOTHING
+    // (the record IS the surface, A2/#13).
     // The record is kept past the region list (OI-386): the tie-chain loop below reads each chain's
     // chord and key from it (computeTieChainOffset) instead of producing the whole-score record again
     // per chain. It is the record produced before any edit of this call, the same one the regions and
-    // the non-tied notes read. Empty on the legacy arm.
-    std::optional<mu::composing::analysis::joint::NotationRecordResult> heldRecord;
-    if (cfg && cfg->useJointNotationRecord()) {
-        // OI-204: the record's decode excludes the same chord-track staves the legacy
-        // analyzeHarmonicRhythm arm excludes from analysis input (arm-for-arm input parity).
-        heldRecord = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+    // the non-tied notes read. OI-204: its decode excludes the chord-track staves.
+    const mu::composing::analysis::joint::NotationRecordResult heldRecord
+        = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
             mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
-        if (!heldRecord->ok) {
-            return false;
-        }
-        const auto section = mu::composing::analysis::analyzeSectionFromRecord(
-            score, startTick, endTick, excludeStaves, heldRecord->record);
-        regions.reserve(section.regions.size());
-        for (const auto& r : section.regions) {
-            HarmonicRegion hr;
-            hr.startTick     = r.startTick;
-            hr.endTick       = r.endTick;
-            hr.chordResult   = r.chordResult;
-            hr.keyModeResult = r.keyModeResult;
-            regions.push_back(std::move(hr));
-        }
-    } else {
-        regions = analyzeHarmonicRhythm(score, startTick, endTick, excludeStaves);
+    if (!heldRecord.ok) {
+        return false;
+    }
+    const auto section = mu::composing::analysis::analyzeSectionFromRecord(
+        score, startTick, endTick, excludeStaves, heldRecord.record);
+    std::vector<HarmonicRegion> regions;
+    regions.reserve(section.regions.size());
+    for (const auto& r : section.regions) {
+        HarmonicRegion hr;
+        hr.startTick     = r.startTick;
+        hr.endTick       = r.endTick;
+        hr.chordResult   = r.chordResult;
+        hr.keyModeResult = r.keyModeResult;
+        regions.push_back(std::move(hr));
     }
     if (regions.empty()) {
         return false;
@@ -1128,7 +1110,7 @@ bool applyRegionTuning(mu::engraving::Score* score,
                                 }
                                 tieOffset = finalOffset(authorityNote->ppitch());
                             } else if (!computeTieChainOffset(authorityNote,
-                                                              heldRecord ? &heldRecord->record : nullptr,
+                                                              heldRecord.record,
                                                               tuningSystem, tonicAnchored,
                                                               tuningMode, tieOffset)) {
                                 continue;

@@ -217,11 +217,7 @@ target_sources(composing_analysis PRIVATE
     # output-surface record (jointnotationrecord.h) instead of the legacy Pass-0 HarmonicRegion stream,
     # taking per-segment tones from the record's own notes. A consumer of the published record: it never
     # reads the score, never re-decodes, never invokes the legacy analysis, computes no inference.
-    # LIVE ON THE PRODUCTION NOTATION PATH since the user-ratified notation switch (2026-07-27): the
-    # named consumer — the span/implode/tuning bridge re-plumb — landed, and useJointNotationRecord
-    # defaults TRUE (composingconfiguration.cpp), so this is what the in-app notation analysis runs.
-    # Explicit false selects the legacy path, still compiled and dormant, and both retire at the
-    # OI-180 map. Spec:
+    # This is what the in-app notation analysis runs. Spec:
     # cowork_notation_output_contract.md §3/§4; dispatch cc_instruction_notation_seams_2.md.
     ${CMAKE_CURRENT_LIST_DIR}/section/sectionrecordadapter.h
     ${CMAKE_CURRENT_LIST_DIR}/section/sectionrecordadapter.cpp
@@ -367,8 +363,7 @@ target_sources(composing_analysis PRIVATE
     # LIVE: this module IS the production inference layer. On the batch/corpus surface since the
     # OI-178 adoption (2026-07-26, `batch_analyze --joint-inference`), and on the in-app NOTATION
     # surface since the user-ratified notation switch (2026-07-27) — the notation bridges call the
-    # record producer, and useJointNotationRecord defaults TRUE. Dispatch: the joint-estimator C++
-    # module build.
+    # record producer. Dispatch: the joint-estimator C++ module build.
     ${CMAKE_CURRENT_LIST_DIR}/joint/labelclass.h
     ${CMAKE_CURRENT_LIST_DIR}/joint/labelclass.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint/jointprimitives.h

@@ -22,7 +22,7 @@
 
 // ── The note seam's record cache (OI-387; the fix plan's run 1, piece P2) ─────────────────────────────
 //
-// With useJointNotationRecord ON, analyzeHarmonicContextAtTick reads the whole-score joint notation record.
+// analyzeHarmonicContextAtTick reads the whole-score joint notation record.
 // The record cache (noteSeamRecord in notationcomposingbridge.cpp) produces that record once per score edit
 // and serves it to every later query on the same score state. These tests count whole-score produces with
 // notationRecordProduceCount() (jointnotationproducer.h) and pin:
@@ -70,28 +70,23 @@ using mu::notation::NoteHarmonicContext;
 
 namespace {
 
-// A fixture the record arm decodes to a non-empty record (the one notationnoteseam_record_tests.cpp uses).
+// A fixture that decodes to a non-empty record (the one notationnoteseam_record_tests.cpp uses).
 const String kFixture = u"harmony_pinning_i_iv_v_i.mscx";
 
-// RAII: the record arm ON for a test, OFF on scope exit (as RecordArmFlag in
-// notationnoteseam_record_tests.cpp, whose helper is local to that file).
-struct RecordArmOn {
+// RAII: regional accumulation ON, and the record cache flushed on entry and on exit.
+struct FlushedRecordCache {
     std::shared_ptr<mu::composing::IComposingAnalysisConfiguration> cfg{ analysisConfig() };
-    RecordArmOn()
+    FlushedRecordCache()
     {
         if (cfg) {
             cfg->setUseRegionalAccumulation(true);
-            cfg->setUseJointNotationRecord(true);
         }
         mu::notation::clearHarmonicDecodeCacheForTesting();
     }
 
-    ~RecordArmOn()
+    ~FlushedRecordCache()
     {
         mu::notation::clearHarmonicDecodeCacheForTesting();
-        if (cfg) {
-            cfg->setUseJointNotationRecord(false);
-        }
     }
 };
 
@@ -127,7 +122,7 @@ std::vector<NoteAt> analyzedNotes(MasterScore* score, const std::set<size_t>& ex
 
 NoteHarmonicContext query(MasterScore* score, int tick, const std::set<size_t>& exclude)
 {
-    return mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(tick), 0, exclude);
+    return mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(tick), exclude);
 }
 
 ::testing::AssertionResult sameContext(const NoteHarmonicContext& a, const NoteHarmonicContext& b)
@@ -186,8 +181,8 @@ class NotationNoteSeamRecordCache : public ::testing::Test {};
 // ── 1. two queries at different ticks of one score: one produce ──────────────────────────────────────
 TEST_F(NotationNoteSeamRecordCache, TwoTicksOfOneScoreProduceOnce)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg) << "IComposingAnalysisConfiguration not registered";
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg) << "IComposingAnalysisConfiguration not registered";
 
     MasterScore* score = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(score);
@@ -209,8 +204,8 @@ TEST_F(NotationNoteSeamRecordCache, TwoTicksOfOneScoreProduceOnce)
 // ── 2. an edit between two queries: two produces ─────────────────────────────────────────────────────
 TEST_F(NotationNoteSeamRecordCache, EditBetweenQueriesProducesAgain)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg);
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(score);
@@ -238,8 +233,8 @@ TEST_F(NotationNoteSeamRecordCache, EditBetweenQueriesProducesAgain)
 // ── 3. an undo then a new edit (the undo index back at its earlier value), and a redo ────────────────
 TEST_F(NotationNoteSeamRecordCache, UndoThenNewEditAndRedoProduceAgain)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg);
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(score);
@@ -279,8 +274,8 @@ TEST_F(NotationNoteSeamRecordCache, UndoThenNewEditAndRedoProduceAgain)
 // ── 4. inside an open command: a produce on every query, and nothing stored ──────────────────────────
 TEST_F(NotationNoteSeamRecordCache, OpenCommandProducesOnEveryQueryAndStoresNothing)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg);
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(score);
@@ -326,8 +321,8 @@ TEST_F(NotationNoteSeamRecordCache, OpenCommandProducesOnEveryQueryAndStoresNoth
 // ── 5. the context served from the cache equals the context of a fresh produce ───────────────────────
 TEST_F(NotationNoteSeamRecordCache, CachedContextEqualsFreshProduce)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg);
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg);
 
     MasterScore* score = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(score);
@@ -362,8 +357,8 @@ TEST_F(NotationNoteSeamRecordCache, CachedContextEqualsFreshProduce)
 // ── 6. a deleted score's record is never served to another score; the two flushes ────────────────────
 TEST_F(NotationNoteSeamRecordCache, DeletedScoreNeverServesItsRecord)
 {
-    RecordArmOn arm;
-    ASSERT_TRUE(arm.cfg);
+    FlushedRecordCache cache;
+    ASSERT_TRUE(cache.cfg);
 
     MasterScore* first = ScoreRW::readScore(kFixture);
     ASSERT_TRUE(first);

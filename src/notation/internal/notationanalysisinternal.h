@@ -25,7 +25,6 @@
 /// Scope policy — include ONLY from these translation units:
 ///   • notationcomposingbridgehelpers.cpp  (shared bridge helpers)
 ///   • notationcomposingbridge.cpp         (single-note analysis path)
-///   • notationharmonicrhythmbridge.cpp    (time-range analysis path)
 ///   • notationimplodebridge.cpp           (chord-staff population)
 ///   • notationtuningbridge.cpp            (per-note tuning)
 ///
@@ -38,7 +37,6 @@
 #include <set>
 #include <vector>
 
-#include "composing/analysis/region/harmonicrhythm.h"
 #include "engraving/dom/score.h"
 #include "engraving/dom/staff.h"
 #include "engraving/dom/part.h"
@@ -97,33 +95,5 @@ inline std::set<size_t> chordTrackExcludeStaves(const mu::engraving::Score* sc)
     }
     return out;
 }
-
-struct HarmonicRegionDebugCapture {
-    std::vector<mu::composing::analysis::HarmonicRegion>* preMergeRegions = nullptr;
-    std::vector<mu::composing::analysis::HarmonicRegion>* postMergeRegions = nullptr;
-};
-
-void setHarmonicRegionDebugCapture(HarmonicRegionDebugCapture* capture);
-HarmonicRegionDebugCapture* harmonicRegionDebugCapture();
-
-class ScopedHarmonicRegionDebugCapture {
-public:
-    explicit ScopedHarmonicRegionDebugCapture(HarmonicRegionDebugCapture* capture)
-        : m_previous(harmonicRegionDebugCapture())
-    {
-        setHarmonicRegionDebugCapture(capture);
-    }
-
-    ~ScopedHarmonicRegionDebugCapture()
-    {
-        setHarmonicRegionDebugCapture(m_previous);
-    }
-
-    ScopedHarmonicRegionDebugCapture(const ScopedHarmonicRegionDebugCapture&) = delete;
-    ScopedHarmonicRegionDebugCapture& operator=(const ScopedHarmonicRegionDebugCapture&) = delete;
-
-private:
-    HarmonicRegionDebugCapture* m_previous = nullptr;
-};
 
 } // namespace mu::notation::internal

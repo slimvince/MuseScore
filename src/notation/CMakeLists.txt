@@ -72,7 +72,6 @@ target_sources(notation PRIVATE
     internal/notationcomposingbridge.h
     internal/notationcomposingbridgehelpers.cpp
     internal/notationcomposingbridgehelpers.h
-    internal/notationharmonicrhythmbridge.cpp
     internal/notationimplodebridge.cpp
     internal/notationimplodebridge.h
     internal/notationtuningbridge.cpp

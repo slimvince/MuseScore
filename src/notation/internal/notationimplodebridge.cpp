@@ -59,11 +59,11 @@
 #include "composing/analysis/region/harmonicrhythm.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
 #include "composing/analysis/section/sectionanalyzer.h"
-#include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord (record path)
+#include "composing/analysis/section/sectionrecordadapter.h"   // analyzeSectionFromRecord
 #include "composing/analysis/joint/jointnotationproducer.h"    // produceNotationRecord / noteView
 #include "composing/analysis/joint/jointnotationrecord.h"      // NotationRecord / RecordSegment
 #include "composing/icomposingchordstaffconfiguration.h"
-#include "composing/icomposinganalysisconfiguration.h"         // useJointNotationRecord (record path flag)
+#include "composing/icomposinganalysisconfiguration.h"
 #include "modularity/ioc.h"
 
 #include "notationanalysisinternal.h"
@@ -73,24 +73,21 @@
 
 using namespace mu::engraving;
 using mu::notation::internal::scoreNoteSpelling;
-using mu::composing::analysis::hasAssertiveKeyConfidence;
 using mu::composing::analysis::detectCadences;
 
 namespace {
 
 using mu::composing::analysis::keyModeScaleIntervals;
 
-// The tentative/assertive key-exposure buckets are no longer re-thresholded here: the section layer
-// stores AnalyzedRegion::keyExposureBucket ONCE per arm (legacy from normalizedConfidence >= 0.5/0.8;
-// record from the P1 gap constants), and this emitter reads it (#6). `bucket >= 1` == tentative,
-// `bucket == 2` == assertive. The 0.5/0.8 literals now live at the legacy set site
-// (sectionanalyzer.cpp::legacyKeyExposureBucket), legacy-arm-only, retiring with the legacy path.
+// The tentative/assertive key-exposure buckets are not thresholded here: the section layer stores
+// AnalyzedRegion::keyExposureBucket ONCE (from the P1 gap constants, sectionrecordadapter.cpp), and this
+// emitter reads it (#6). `bucket >= 1` == tentative, `bucket == 2` == assertive.
 
 // A declared PRESENTATION-TIMING constant (OI-182): the chord-track coalescer keeps consecutive
 // same-chord sub-regions as one annotation UNLESS a re-annotation is ≥ this many ticks (2 quarter
 // notes = 2 × Constants::DIVISION) past the previous one — re-annotating a chord at the second
 // half-measure when the melody restarts over a sustained bass. It decides annotation TIMING, not
-// inference; unchanged in role across both arms (a re-home, not a re-tune).
+// inference.
 constexpr int kSameChordReannotationGap = 2 * 480; // 2 × Constants::DIVISION
 
 double ticksToQuarterNoteBeats(int ticks)
@@ -98,12 +95,10 @@ double ticksToQuarterNoteBeats(int ticks)
     return static_cast<double>(ticks) / static_cast<double>(mu::engraving::Constants::DIVISION);
 }
 
-// LEGACY-ARM-ONLY behaviour: below the mode-suffix confidence threshold, an exotic mode's own suffix
-// (e.g. "Dorian") falls back to its parent two-mode suffix ("major"/"minor"). On the RECORD ARM the
-// region mode is ALWAYS Ionian/Aeolian by construction (C1), so keyModeSuffix(mode) == this fallback and
-// the mode-suffix gate is INERT — the exotic-suffix branch cannot fire, and the 0.35 mode-suffix gate is
-// unwired there (its measured constant stays recorded in exposure_constants.json, OI-182 disposition C1).
-// The published modal reading (§3.4) is the successor fact; this fallback retires with the legacy path.
+// Below the mode-suffix confidence threshold, an exotic mode's own suffix (e.g. "Dorian") falls back to its
+// parent two-mode suffix ("major"/"minor"). The region mode is ALWAYS Ionian/Aeolian by construction (C1), so
+// keyModeSuffix(mode) == this fallback and the mode-suffix gate is INERT today (its measured constant stays
+// recorded in exposure_constants.json, OI-182 disposition C1).
 const char* fallbackModeSuffix(mu::composing::analysis::KeySigMode mode)
 {
     return mu::composing::analysis::keyModeIsMajor(mode)
@@ -192,10 +187,8 @@ std::vector<KeyAnnotationCandidate> collectStableKeyAnnotationCandidates(
                                                region.keyModeResult.mode,
                                                region.keyModeResult.normalizedConfidence,
                                                modeNameConfidenceThreshold);
-        run.hasTentativeExposure = region.keyExposureBucket >= 1;   // stored per-arm bucket (>=1 == tentative)
-        // Phase 3a: read AnalyzedRegion::hasAssertiveExposure (populated by
-        // analyzeSection from the same hasAssertiveKeyConfidence helper) instead
-        // of recomputing it here.
+        run.hasTentativeExposure = region.keyExposureBucket >= 1;   // stored bucket (>=1 == tentative)
+        // AnalyzedRegion::hasAssertiveExposure is populated by the section layer.
         run.hasAssertiveExposure = region.hasAssertiveExposure;
     };
 
@@ -538,20 +531,15 @@ namespace mu::notation {
 bool emitImplodedChordTrack(
     mu::engraving::Score* score,
     const mu::composing::analysis::AnalyzedSection& section,
+    const mu::composing::analysis::joint::NotationRecord& record,
     const mu::engraving::Fraction& startTick,
     const mu::engraving::Fraction& endTick,
     mu::engraving::staff_idx_t trebleStaffIdx,
-    bool useCollectedTones,
-    const mu::composing::analysis::joint::NotationRecord* record)
+    bool useCollectedTones)
 {
     using namespace mu::engraving;
     using namespace mu::composing::analysis;   // makes the nested `joint::` namespace visible too
     using mu::composing::analysis::KeySigMode;  // disambiguate from mu::engraving::KeyMode
-
-    // record != nullptr selects the RECORD ARM (seams part 2): the Roman is the record's published
-    // fact, a rootless class writes no symbol, and the borrowed-key search is C1 two-mode. Null on the
-    // legacy arm, where every record-arm branch below is inert -> byte-identical.
-    const bool recordArm = (record != nullptr);
 
     if (!score || endTick <= startTick) {
         return false;
@@ -569,7 +557,7 @@ bool emitImplodedChordTrack(
 
     // The target staves are excluded from the source-side scan that produces
     // inference ticks; the analysis-side excludeStaves is whatever
-    // populateChordTrack passed to analyzeSection.
+    // populateChordTrack passed to analyzeSectionFromRecord.
     const std::set<size_t> excludeStaves = {
         static_cast<size_t>(trebleStaffIdx),
         static_cast<size_t>(bassStaffIdx)
@@ -639,10 +627,8 @@ bool emitImplodedChordTrack(
         region.startTick = regionStart.ticks();
         region.endTick = regionEnd.ticks();
 
-        // the record arm's tones come from the record's notes, as the regions' own do
-        auto localTones = recordArm
-                          ? recordTones(*record, region.startTick, region.endTick)
-                          : mu::notation::internal::collectRegionTones(score, region.startTick, region.endTick, excludeStaves);
+        // the tones come from the record's notes, as the regions' own do
+        auto localTones = recordTones(record, region.startTick, region.endTick);
         if (!localTones.empty()) {
             region.tones = std::move(localTones);
         }
@@ -873,8 +859,7 @@ bool emitImplodedChordTrack(
         const auto& chord = region.chordResult;
         const int localKeyFifths = region.keyModeResult.keySignatureFifths;
         const KeySigMode localMode  = region.keyModeResult.mode;
-        // Phase 3a: read AnalyzedRegion::hasAssertiveExposure populated by
-        // analyzeSection() rather than recomputing it here.
+        // AnalyzedRegion::hasAssertiveExposure is populated by the section layer.
         const bool allowAssertiveKeyExposure = region.hasAssertiveExposure;
 
         // ── Key signature + mode annotation at key/mode boundaries ───────
@@ -1159,15 +1144,14 @@ bool emitImplodedChordTrack(
         }
 
         // Chord symbol above treble — the DISPLAY form via the shared presentation formatter
-        // (ChordSymbolFormatter::formatSymbol, the P-strings path; the record arm's chordResult carries
-        // the fine class quality's seventh-ness, so this renders "G7"/"Am7"/"Bdim7"). On the record arm
-        // a rootless chromatic class (rootPc < 0, e.g. an augmented-sixth) writes NO symbol — matching
-        // the batch rootless "" (jointChordSymbol) and the P3a annotation emitter; the legacy arm always
-        // has rootPc >= 0, so the guard is inert there (byte-identical).
+        // (ChordSymbolFormatter::formatSymbol, the P-strings path; the region's chordResult carries
+        // the fine class quality's seventh-ness, so this renders "G7"/"Am7"/"Bdim7"). A rootless
+        // chromatic class (rootPc < 0, e.g. an augmented-sixth) writes NO symbol — matching the batch
+        // rootless "" (jointChordSymbol) and the P3a annotation emitter.
         const bool writeChordSymbols = !prefs || prefs->chordStaffWriteChordSymbols();
         const ChordSymbolFormatter::Options fmtOpts{ scoreNoteSpelling(score) };
         const std::string symText = (writeChordSymbols && passesMinimumDisplayDuration
-                                     && (!recordArm || chord.identity.rootPc >= 0))
+                                     && chord.identity.rootPc >= 0)
             ? sanitizeChordTrackSymbolForHarmonyRenderer(
                 ChordSymbolFormatter::formatSymbol(chord, localKeyFifths, fmtOpts))
             : "";
@@ -1188,31 +1172,13 @@ bool emitImplodedChordTrack(
             const bool useNashville = (fnKey == "nashville");
             std::string fnText;
             if (useNashville) {
-                // Nashville is a PRESENTATION derivation on BOTH arms (formatNashvilleNumber on the
-                // reading — the P-strings path; on the record arm the derived chordResult).
+                // Nashville is a PRESENTATION derivation of the committed reading (formatNashvilleNumber —
+                // the P-strings path).
                 fnText = ChordSymbolFormatter::formatNashvilleNumber(chord, localKeyFifths);
-            } else if (recordArm) {
-                // Record arm: the Roman is the record's PUBLISHED numeral (a fact, NOT re-formatted from
+            } else if (const joint::RecordSegment* rs = joint::noteView(record, region.startTick).segment) {
+                // The Roman is the record's PUBLISHED numeral (a fact, NOT re-formatted from
                 // ChordIdentity — the jointRender form, §5.6/A2), looked up by the region's start tick.
-                // The legacy Unknown-quality refinement does not apply (the record's numeral is
-                // authoritative); the record's committed-key numeral, no legacy area re-contextualization.
-                if (const joint::RecordSegment* rs = joint::noteView(*record, region.startTick).segment) {
-                    fnText = rs->romanNumeral;
-                }
-            } else {
-                fnText = ChordSymbolFormatter::formatRomanNumeral(chord);
-                // Chord-track fallback (legacy): if the standard formatter produced empty text because
-                // the chord quality is Unknown (e.g. lone tonic/dominant in Aeolian), force-assign
-                // the diatonic quality for the degree and retry.  This is intentionally more
-                // aggressive than the status-bar refinement — users want every annotated
-                // region on the chord staff to show a Roman numeral.
-                if (fnText.empty() && chord.function.degree >= 0 && chord.function.degree <= 6) {
-                    auto refinedChord = chord;
-                    mu::notation::internal::forceChordTrackQualityFromKeyContext(refinedChord, localMode);
-                    if (refinedChord.identity.quality != mu::composing::analysis::ChordQuality::Unknown) {
-                        fnText = ChordSymbolFormatter::formatRomanNumeral(refinedChord);
-                    }
-                }
+                fnText = rs->romanNumeral;
             }
             if (!fnText.empty()) {
                 Harmony* h = Factory::createHarmony(seg);
@@ -1235,7 +1201,7 @@ bool emitImplodedChordTrack(
             && !chord.function.diatonicToKey) {
             // Borrowed chord source key: find the nearest key (by circle-of-
             // fifths distance) in which all of this chord's quality tones are
-            // diatonic.  Check all supported modes across all 15 key signatures.
+            // diatonic.  Check the two key modes across all 15 key signatures.
             using mu::composing::analysis::keyModeTonicName;
             using mu::composing::analysis::keyModeSuffix;
             using mu::composing::analysis::keyModeTonicOffset;
@@ -1261,10 +1227,8 @@ bool emitImplodedChordTrack(
                 }
                 const int ionianPc = ((candidateFifths * 7) % 12 + 12) % 12;
                 for (size_t mi = 0; mi < KEY_MODE_COUNT; ++mi) {
-                    // Record arm (C1): the source key is a two-mode key — only Ionian (0) / Aeolian (5).
-                    // The exotic-mode enumeration is legacy-arm only (retires with the legacy path; the
-                    // published modal reading is the successor fact). Inert on the legacy arm.
-                    if (recordArm && mi != 0 && mi != 5) {
+                    // C1: the source key is a two-mode key — only Ionian (0) / Aeolian (5).
+                    if (mi != 0 && mi != 5) {
                         continue;
                     }
                     const KeySigMode candidateMode = keyModeFromIndex(mi);
@@ -1407,43 +1371,23 @@ bool populateChordTrack(
         static_cast<size_t>(bassStaffIdx)
     };
 
-    // Record path (default ON, useJointNotationRecord — the production notation analysis since the
-    // user-ratified notation switch of 2026-07-27): derive the AnalyzedSection from the joint
-    // estimator's whole-score notation record (analyzeSectionFromRecord — the P3a pattern) instead of
-    // the legacy Pass-0 stream, then run the SAME implode emitter with the record-arm specifics
-    // (Roman = published fact, rootless symbol suppressed, two-mode source keys). A produce failure
-    // writes NOTHING (the record IS the surface, A2 — no legacy fallback, #13). Flag OFF -> the legacy
-    // path below runs byte-identically.
-    static muse::GlobalInject<mu::composing::IComposingAnalysisConfiguration> analysisConfig;
-    const mu::composing::IComposingAnalysisConfiguration* analysisPrefs = analysisConfig.get().get();
-    if (analysisPrefs && analysisPrefs->useJointNotationRecord()) {
-        // OI-204: the record's decode excludes the same chord-track (treble+bass target) staves the
-        // legacy analyzeHarmonicRhythm arm below excludes — so re-imploding a populated chord track
-        // never feeds the previous run's own notes back into the analysis (arm-for-arm input parity).
-        const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
-            mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
-        if (!rec.ok) {
-            return false;
-        }
-        const auto section = mu::composing::analysis::analyzeSectionFromRecord(
-            score, startTick, endTick, excludeStaves, rec.record);
-        if (section.regions.empty()) {
-            return false;
-        }
-        return emitImplodedChordTrack(score, section, startTick, endTick,
-                                       trebleStaffIdx, useCollectedTones, &rec.record);
+    // Derive the AnalyzedSection from the joint estimator's whole-score notation record
+    // (analyzeSectionFromRecord — the P3a pattern), then run the implode emitter on it. A produce failure
+    // writes NOTHING (the record IS the surface, A2/#13). OI-204: the record's decode excludes the
+    // chord-track (treble+bass target) staves, so re-imploding a populated chord track never feeds the
+    // previous run's own notes back into the analysis.
+    const auto rec = mu::composing::analysis::joint::produceNotationRecord(score, std::string(),
+        mu::composing::analysis::joint::AnalysisSpan::wholeScore(), excludeStaves);
+    if (!rec.ok) {
+        return false;
     }
-
-    const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-        score, startTick, endTick, excludeStaves,
-        mu::notation::HarmonicRegionGranularity::Smoothed);
-    auto section = mu::composing::analysis::analyzeSection(score,
-                                                          startTick,
-                                                          endTick,
-                                                          excludeStaves,
-                                                          rawRegions);
-    return emitImplodedChordTrack(score, section, startTick, endTick,
-                                   trebleStaffIdx, useCollectedTones);
+    const auto section = mu::composing::analysis::analyzeSectionFromRecord(
+        score, startTick, endTick, excludeStaves, rec.record);
+    if (section.regions.empty()) {
+        return false;
+    }
+    return emitImplodedChordTrack(score, section, rec.record, startTick, endTick,
+                                  trebleStaffIdx, useCollectedTones);
 }
 
 } // namespace mu::notation

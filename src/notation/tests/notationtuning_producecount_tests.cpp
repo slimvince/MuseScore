@@ -22,7 +22,7 @@
 
 // ── Region tuning: one whole-score produce per call (OI-386; the fix plan's run 1, piece P1) ─────────
 //
-// With the record arm on (useJointNotationRecord) and a non-FreeDrift mode, applyRegionTuning produces the
+// In a non-FreeDrift mode, applyRegionTuning produces the
 // joint notation record once and reads every region from it. Before the fix, its tie-chain loop asked the
 // note seam for each chain's chord and key (computeTieChainOffset -> analyzeNoteHarmonicContext ->
 // analyzeHarmonicContextAtTick), and the note seam produced the whole-score record again per chain. These
@@ -213,12 +213,12 @@ private:
     bool m_ok = false;
 };
 
-// RAII: the tuning configuration of these tests, record arm ON; every value it sets is restored on scope
+// RAII: the tuning configuration of these tests; every value it sets is restored on scope
 // exit, so a failed ASSERT cannot leak a setting into the rest of the suite.
-class RecordArmTuningConfig
+class JustTuningConfig
 {
 public:
-    RecordArmTuningConfig(mu::composing::intonation::TuningMode mode, bool allowSplitSlur)
+    JustTuningConfig(mu::composing::intonation::TuningMode mode, bool allowSplitSlur)
     {
         if (!m_cfg) {
             return;
@@ -231,7 +231,6 @@ public:
         m_annotate        = m_cfg->annotateTuningOffsets();
         m_annotateDrift   = m_cfg->annotateDriftAtBoundaries();
         m_regional        = m_cfg->useRegionalAccumulation();
-        m_record          = m_cfg->useJointNotationRecord();
 
         m_cfg->setTuningSystemKey("just");
         m_cfg->setTonicAnchoredTuning(true);
@@ -241,9 +240,8 @@ public:
         m_cfg->setAnnotateTuningOffsets(false);
         m_cfg->setAnnotateDriftAtBoundaries(false);
         m_cfg->setUseRegionalAccumulation(true);
-        m_cfg->setUseJointNotationRecord(true);
     }
-    ~RecordArmTuningConfig()
+    ~JustTuningConfig()
     {
         if (!m_cfg) {
             return;
@@ -256,7 +254,6 @@ public:
         m_cfg->setAnnotateTuningOffsets(m_annotate);
         m_cfg->setAnnotateDriftAtBoundaries(m_annotateDrift);
         m_cfg->setUseRegionalAccumulation(m_regional);
-        m_cfg->setUseJointNotationRecord(m_record);
     }
     bool ok() const { return m_cfg != nullptr; }
 
@@ -270,7 +267,6 @@ private:
     bool m_annotate = false;
     bool m_annotateDrift = false;
     bool m_regional = true;
-    bool m_record = false;
 };
 
 // Every note that starts a tie chain (a forward tie, no backward tie) and carries no anchor expression.
@@ -311,9 +307,9 @@ class Notation_TuningProduceCountTests : public ::testing::Test
 };
 
 // Split-and-slur off: each chain is analyzed once, so before the fix the call cost 1 + 12 produces.
-TEST_F(Notation_TuningProduceCountTests, RecordArmRegionTuningProducesOncePerCallSplitOff)
+TEST_F(Notation_TuningProduceCountTests, RegionTuningProducesOncePerCallSplitOff)
 {
-    RecordArmTuningConfig config(mu::composing::intonation::TuningMode::TonicAnchored, /*allowSplitSlur=*/ false);
+    JustTuningConfig config(mu::composing::intonation::TuningMode::TonicAnchored, /*allowSplitSlur=*/ false);
     ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
 
     TempScoreFile file(tieChainScoreXml(kTieChainMeasures));
@@ -332,9 +328,9 @@ TEST_F(Notation_TuningProduceCountTests, RecordArmRegionTuningProducesOncePerCal
 
 // Split-and-slur on (the default): a chain cut at a region boundary is analyzed once per piece, and the
 // loop edits the score (ties become slurs); still one produce per call.
-TEST_F(Notation_TuningProduceCountTests, RecordArmRegionTuningProducesOncePerCallSplitOn)
+TEST_F(Notation_TuningProduceCountTests, RegionTuningProducesOncePerCallSplitOn)
 {
-    RecordArmTuningConfig config(mu::composing::intonation::TuningMode::TonicAnchored, /*allowSplitSlur=*/ true);
+    JustTuningConfig config(mu::composing::intonation::TuningMode::TonicAnchored, /*allowSplitSlur=*/ true);
     ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
 
     TempScoreFile file(tieChainScoreXml(kTieChainMeasures));
@@ -353,15 +349,15 @@ TEST_F(Notation_TuningProduceCountTests, RecordArmRegionTuningProducesOncePerCal
 
 // The held record answers as the note seam does: with split-and-slur off the call changes no note
 // structure, so each chain's offset must equal the one computed from the note seam's own answer
-// (analyzeNoteHarmonicContext, record arm) at the chain's authority note — the same formula
+// (analyzeNoteHarmonicContext) at the chain's authority note — the same formula
 // computeTieChainOffset applies. A tuning is written only when it moves by >= 0.5 cents, hence the
 // tolerance.
-TEST_F(Notation_TuningProduceCountTests, RecordArmTieChainOffsetsEqualNoteSeamAnswer)
+TEST_F(Notation_TuningProduceCountTests, TieChainOffsetsEqualNoteSeamAnswer)
 {
     using namespace mu::composing::analysis;
     using namespace mu::composing::intonation;
 
-    RecordArmTuningConfig config(TuningMode::TonicAnchored, /*allowSplitSlur=*/ false);
+    JustTuningConfig config(TuningMode::TonicAnchored, /*allowSplitSlur=*/ false);
     ASSERT_TRUE(config.ok()) << "IComposingAnalysisConfiguration not registered";
     const TuningSystem* system = TuningRegistry::byKey("just");
     ASSERT_TRUE(system);

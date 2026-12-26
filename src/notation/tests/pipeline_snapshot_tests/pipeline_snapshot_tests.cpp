@@ -45,10 +45,8 @@
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
-#include <fstream>
 #include <limits>
 #include <numeric>
-#include <optional>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -82,7 +80,7 @@
 #include "engraving/dom/segment.h"
 #include "engraving/dom/select.h"
 #include "engraving/dom/staff.h"
-#include "engraving/dom/stafftext.h"   // P3a record-arm pedal-suppression check
+#include "engraving/dom/stafftext.h"   // the annotation test: no pedal text is written
 #include "engraving/types/constants.h"
 
 #include "engraving/tests/utils/scorerw.h"
@@ -91,25 +89,20 @@
 
 #include "composing/analysis/chord/chordanalyzer.h"
 #include "composing/analysis/key/keymodeanalyzer.h"
-#include "composing/analysis/section/sectionanalyzer.h"
-#include "composing/analysis/joint/jointnotationproducer.h"   // P1 §4.1 gap measurement (record arm)
+#include "composing/analysis/joint/jointnotationproducer.h"   // produceNotationRecord, noteView
 #include "composing/analysis/joint/jointfactadapter.h"        // OI-206 cost profile: buildAdapterFacts (phase 1)
 #include "composing/analysis/joint/jointdecoder.h"            // OI-206 cost profile: decodePiece (phase 3), ChordCache
 #include "composing/analysis/joint/jointtables.h"             // OI-206 cost profile: JointTables::loadEmbedded (phase 2)
 #include "composing/analysis/joint/jointweights.h"            // OI-206 cost profile: selectedWeights (phase 2)
 #include "composing/analysis/joint/jointadapter.h"            // OI-206 cost profile: FittedAdapter::loadEmbedded (phase 2)
 #include "composing/analysis/joint/jointnotationrecord.h"     // OI-206 cost profile: assembleNotationRecord/computePosteriorSlice (phase 4)
-#include "composing/analyzed_section.h"
 #include "composing/icomposinganalysisconfiguration.h"
 #include "composing/icomposingchordstaffconfiguration.h"
 
 #include "notation/internal/notationimplodebridge.h"
-#include "notation/internal/notationtuningbridge.h"        // P6 dual-arm: applyRegionTuning (tuning surface)
 
 #include "notation/internal/notationcomposingbridge.h"
 #include "notation/internal/notationcomposingbridgehelpers.h"
-
-#include "composing/intonation/tuning_system.h"             // P6 dual-arm: TuningMode (deterministic tuning config)
 
 // OI-206 cost profile: per-process resident/peak memory (Windows). We do NOT #include <windows.h> — it
 // pollutes the global namespace with macros (SymId/KeyMode/CONST collisions in engraving/types/
@@ -140,7 +133,6 @@ __declspec(dllimport) int __stdcall K32GetProcessMemoryInfo(void* Process,
 
 using mu::engraving::Chord;
 using mu::engraving::ChordRest;
-using mu::engraving::Constants;
 using mu::engraving::Factory;
 using mu::engraving::Fraction;
 using mu::engraving::Harmony;
@@ -161,14 +153,12 @@ using mu::engraving::toHarmony;
 using mu::engraving::track_idx_t;
 using mu::engraving::VOICES;
 using mu::notation::NoteHarmonicContext;
-using mu::composing::analysis::ChordAnalysisResult;
 using mu::composing::analysis::ChordQuality;
 using mu::composing::analysis::AnalyzedRegion;
 using mu::composing::analysis::AnalyzedSection;
 using mu::composing::analysis::KeySigMode;
 using mu::composing::analysis::joint::AnalysisSpan;
 using mu::composing::analysis::joint::produceNotationRecord;
-using mu::composing::analysis::joint::spanViewSegments;
 using mu::composing::analysis::joint::RecordSegment;
 using mu::composing::analysis::joint::SegmentSlice;
 
@@ -268,12 +258,6 @@ std::string rootName(int pc, int keyFifths)
 std::string keyName(int fifths, KeySigMode mode)
 {
     return mu::composing::analysis::keyModeTonicName(fifths, mode);
-}
-
-std::string modeName(KeySigMode mode)
-{
-    const char* suffix = mu::composing::analysis::keyModeSuffix(mode);
-    return (suffix && *suffix) ? suffix : "ionian";
 }
 
 // ── Sampling: one tick per measure downbeat, plus a mid-measure tick ─────────
@@ -489,9 +473,7 @@ QString corpusPath(const CorpusEntry& entry);
 //
 // The chord-track output is the *user-visible* implode result: the notes and
 // chord-symbol annotations written to a dedicated grand-staff pair appended
-// to the score.  This snapshot pins that output byte-exact so the Phase 3a
-// emitter split (analyzeSection + emitImplodedChordTrack) can prove byte
-// identity against the pre-refactor baseline.
+// to the score.  This snapshot pins that output byte-exact.
 //
 // The implode pass mutates the score (adds two staves, writes notes and
 // Harmony elements).  Running it on the same MasterScore that produced the
@@ -800,11 +782,6 @@ TEST_P(PipelineSnapshotTests, MatchesGoldenSnapshot)
         mu::composing::IComposingAnalysisConfiguration>("composing");
     if (analysisCfg) {
         analysisCfg->setUseRegionalAccumulation(true);
-        // The joint record IS the production notation path since the user-ratified switch
-        // (2026-07-27) — the goldens below pin the record arm. Set the flag explicitly, for the
-        // same determinism reason as the line above: the record-arm tests in this binary restore
-        // the flag OFF when they finish, so the ambient value is not reliable across the suite.
-        analysisCfg->setUseJointNotationRecord(true);
     }
 
     const QString scorePath = corpusPath(entry);
@@ -863,152 +840,15 @@ INSTANTIATE_TEST_SUITE_P(Corpus,
                          ::testing::ValuesIn(kCorpus),
                          corpusIdForTestName);
 
-// ── P1 (seams-2): the §4.1 gap-scale measurement artifact ────────────────────
+// ── Seams part 2, P3a — the annotation emitter ───────────────────
 //
-// Emits tools/notation_seams/gap_measurement.json — the input to the §4.1
-// presentation-constant selection (choose_exposure_constants.py). For each
-// snapshot-corpus score over the SAME 16-measure window the goldens pin, it
-// records, per LEGACY region, the key-mode normalizedConfidence the exposure
-// gates read today; and, per RECORD committed segment, the §3.3 key-axis
-// content-score GAP (nats) that replaces it on the record path — the RAW gap,
-// no [0,1] remapping (Cowork's binding P2 sharpening). The Python analysis then
-// picks each gap-scale constant to preserve the legacy exposure RATE.
+// addHarmonicAnnotationsToSelection derives the AnalyzedSection from the joint estimator's notation
+// record (analyzeSectionFromRecord) and writes the record's DERIVED chord-symbol / Roman strings
+// (§5.6 formatter continuity, #6; A2 — the record IS the surface). This test proves that the written
+// Roman numerals equal the record segment at each write tick, that Nashville numbers are written, and
+// that no pedal "X ped." StaffText is written (the record sets isPedalPoint = false, OI-194).
 //
-// MEASUREMENT-ONLY and OPT-IN (DISABLED_ — the DISABLED_P3PerfBaseline
-// precedent): it never runs in the default sweep, so the golden comparison and
-// byte-identity are untouched. It calls only public entry points the production
-// notation path already uses (analyzeHarmonicRhythm + analyzeSection = legacy;
-// produceNotationRecord = record). No production code is instrumented. Run with:
-//
-//   ./pipeline_snapshot_tests.exe \
-//       --gtest_also_run_disabled_tests \
-//       --gtest_filter='*SeamsGapMeasurement*'
-
-// The §3.3 key-axis content-score gap (nats): the committed key's within-segment
-// content score minus the best-scoring alternative key. SIGNED — negative when
-// the decoded (committed) key is not the local content-argmax (a transition/prior
-// chose it), which is exactly the low-local-confidence regime. Absent (null) when
-// the axis carries no committed index or fewer than two candidates.
-std::optional<double> keyAxisContentGap(const SegmentSlice& slice)
-{
-    const auto& ax = slice.keyAxis;
-    const int n = static_cast<int>(ax.scores.size());
-    if (ax.committed < 0 || ax.committed >= n || n < 2) {
-        return std::nullopt;
-    }
-    double bestOther = -std::numeric_limits<double>::infinity();
-    for (int i = 0; i < n; ++i) {
-        if (i != ax.committed) {
-            bestOther = std::max(bestOther, ax.scores[static_cast<size_t>(i)]);
-        }
-    }
-    return ax.scores[static_cast<size_t>(ax.committed)] - bestOther;
-}
-
-TEST(SeamsGapMeasurement, DISABLED_EmitArtifact)
-{
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);   // production default (matches the golden path)
-        analysisCfg->setUseJointNotationRecord(false);   // legacy arm; the record arm is a direct producer call
-    }
-
-    QJsonArray corpusArr;
-    for (const CorpusEntry& entry : kCorpus) {
-        const QString scorePath = corpusPath(entry);
-        ASSERT_TRUE(QFileInfo::exists(scorePath)) << "missing: " << scorePath.toStdString();
-        MasterScore* score = ScoreRW::readScore(muse::String::fromQString(scorePath),
-                                                 /*isAbsolutePath=*/true);
-        ASSERT_TRUE(score) << "load failed: " << scorePath.toStdString();
-
-        const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-
-        // legacy arm — the normalizedConfidence the exposure gates read today, per region.
-        const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-            score, Fraction(0, 1), endTick, /*excludeStaves=*/{},
-            mu::notation::HarmonicRegionGranularity::Smoothed);
-        const auto section = mu::composing::analysis::analyzeSection(
-            score, Fraction(0, 1), endTick, /*excludeStaves=*/{}, rawRegions);
-        QJsonArray legacyArr;
-        for (const AnalyzedRegion& r : section.regions) {
-            QJsonObject o;
-            o[QStringLiteral("startTick")] = r.startTick;
-            o[QStringLiteral("endTick")] = r.endTick;
-            o[QStringLiteral("normalizedConfidence")] = r.keyModeResult.normalizedConfidence;
-            legacyArr.append(o);
-        }
-
-        // record arm — the §3.3 key-axis content-score gap per committed segment, over the same window.
-        QJsonArray recordArr;
-        QString recordError;
-        const auto res = produceNotationRecord(score, std::string(entry.id), AnalysisSpan::wholeScore());
-        if (res.ok) {
-            const std::vector<int> idx = spanViewSegments(res.record, 0, endTick.ticks());
-            for (int i : idx) {
-                const RecordSegment& s = res.record.segments[static_cast<size_t>(i)];
-                QJsonObject o;
-                o[QStringLiteral("startTick")] = s.startTick;
-                o[QStringLiteral("endTick")] = s.endTick;
-                std::optional<double> gap;
-                if (i < static_cast<int>(res.record.slices.size())) {
-                    gap = keyAxisContentGap(res.record.slices[static_cast<size_t>(i)]);
-                }
-                if (gap.has_value()) {
-                    o[QStringLiteral("keyAxisGap")] = *gap;
-                } else {
-                    o[QStringLiteral("keyAxisGap")] = QJsonValue(QJsonValue::Null);
-                }
-                recordArr.append(o);
-            }
-        } else {
-            recordError = QString::fromStdString(res.error);
-        }
-
-        QJsonObject scoreObj;
-        scoreObj[QStringLiteral("id")] = QString::fromUtf8(entry.id);
-        scoreObj[QStringLiteral("analysisEndTick")] = endTick.ticks();
-        scoreObj[QStringLiteral("legacyRegions")] = legacyArr;
-        scoreObj[QStringLiteral("recordSegments")] = recordArr;
-        if (!recordError.isEmpty()) {
-            scoreObj[QStringLiteral("recordError")] = recordError;
-        }
-        corpusArr.append(scoreObj);
-    }
-
-    QJsonObject root;
-    root[QStringLiteral("window")] =
-        QStringLiteral("[0, endTickForMeasureCap(kMaxAnalysisMeasures=16)) — the snapshot harness window");
-    root[QStringLiteral("legacyConfidenceField")] =
-        QStringLiteral("KeyModeAnalysisResult.normalizedConfidence per AnalyzedRegion (the exposure-gate input today)");
-    root[QStringLiteral("recordGapField")] =
-        QStringLiteral("keyAxis.scores[committed] - max(other keyAxis.scores), nats; null if <2 candidates / no committed. RAW, no [0,1] remap.");
-    root[QStringLiteral("corpus")] = corpusArr;
-
-    const QString outPath = QStringLiteral(PIPELINE_SNAPSHOT_CORPUS_ROOT)
-                            + QStringLiteral("/tools/notation_seams/gap_measurement.json");
-    QDir().mkpath(QFileInfo(outPath).absolutePath());
-    const QByteArray bytes = serializeSnapshot(root).toUtf8();
-    QFile out(outPath);
-    ASSERT_TRUE(out.open(QIODevice::WriteOnly | QIODevice::Truncate)) << out.errorString().toStdString();
-    ASSERT_EQ(out.write(bytes), static_cast<qint64>(bytes.size()));
-    out.close();
-    std::cout << "[seams gap measurement] wrote " << outPath.toStdString() << std::endl;
-}
-
-// ── Seams part 2, P3a — the annotation-emitter RECORD path ───────────────────
-//
-// With useJointNotationRecord ON, addHarmonicAnnotationsToSelection derives the AnalyzedSection from
-// the joint estimator's notation record (analyzeSectionFromRecord) and writes the record's DERIVED
-// chord-symbol / Roman strings (§5.6 formatter continuity, #6; A2 — the record IS the surface), not
-// the legacy ChordSymbolFormatter output. This test proves the record path is taken and that the
-// written Roman numerals equal the record segment at each write tick; that Nashville is a declared
-// record-path GAP (requesting it writes nothing — the record/jointRender publish no Nashville form,
-// §5.6 has no batch-render Nashville to reproduce; a FINDING to Cowork); and that the pedal "X ped."
-// StaffText is SUSPENDED (the record path sets isPedalPoint = false, OI-194). Flag-OFF byte-identity
-// is the existing golden suite (this test runs a SEPARATE arm and restores the flag before returning).
-//
-// Chord symbols: the record arm now writes the DISPLAY form (ChordSymbolFormatter::formatSymbol from
+// Chord symbols: the emitter writes the DISPLAY form (ChordSymbolFormatter::formatSymbol from
 // the record's committed reading — the ratified D2 / §3.3-amendment presentation derivation), NOT the
 // record's grading-form chordSymbol ("GDom7"). STANDARD Harmony re-parses on read-back, so the exact
 // display string is not round-trip-asserted here (the exact form is established by the unit tests in
@@ -1016,19 +856,18 @@ TEST(SeamsGapMeasurement, DISABLED_EmitArtifact)
 // only token ("Dom"/"HalfDim" — no chord-render style produces them), proving the DISPLAY form (not
 // the grading form) reaches the score. Roman numerals (ROMAN Harmony) store their text literally, so
 // they round-trip and are matched exactly.
-TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
+TEST(SectionRecordAdapterAnnotation, EmitsRecordDerivedStrings)
 {
     auto cfg = muse::modularity::globalIoc()->resolve<
         mu::composing::IComposingAnalysisConfiguration>("composing");
     ASSERT_TRUE(cfg) << "IComposingAnalysisConfiguration not registered";
     cfg->setUseRegionalAccumulation(true);          // production default
-    cfg->setUseJointNotationRecord(true);           // ← the record arm under test
 
     int checkedScores = 0;
     int checkedRomans = 0;
     int checkedSymbols = 0;
 
-    // Two representative chorales — enough to exercise the record path (each score pays two
+    // Two representative chorales — enough (each score pays two
     // whole-score decodes: the test's own produceNotationRecord + the emitter's internal one), so
     // the subset is kept small to bound the default-sweep runtime.
     for (int ci = 0; ci < 2; ++ci) {
@@ -1093,7 +932,7 @@ TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
             }
         }
 
-        // Pedal SUSPENDED on the record path: no "X ped." StaffText anywhere in the window.
+        // Pedal SUSPENDED: no "X ped." StaffText anywhere in the window.
         for (Segment* seg = score->firstSegment(SegmentType::ChordRest);
              seg && seg->tick() < endTick;
              seg = seg->next1(SegmentType::ChordRest)) {
@@ -1101,7 +940,7 @@ TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
                 if (ann && ann->isStaffText()) {
                     const std::string t = mu::engraving::toStaffText(ann)->plainText().toStdString();
                     EXPECT_EQ(t.find(" ped."), std::string::npos)
-                        << entry.id << ": a pedal annotation was written on the record path";
+                        << entry.id << ": a pedal annotation was written";
                 }
             }
         }
@@ -1110,11 +949,11 @@ TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
         delete score;
     }
 
-    // Nashville: the P3a record-path gap is CLOSED (P-strings Task 2) — requesting Nashville now WRITES
+    // Nashville: the P3a gap is CLOSED (P-strings Task 2) — requesting Nashville now WRITES
     // it (the shared formatNashvilleNumber, a presentation derivation from the record's committed
-    // reading). The exact per-region string continuity vs the legacy formatter is established by the
-    // unit test (section_record_adapter_tests.cpp NashvilleContinuityWithLegacyFormatter); here we
-    // assert the arm emits Nashville end-to-end.
+    // reading). The exact per-region strings are established by the unit test
+    // (section_record_adapter_tests.cpp NashvilleContinuityWithLegacyFormatter); here we assert that
+    // Nashville is written end-to-end.
     {
         MasterScore* score = ScoreRW::readScore(muse::String::fromQString(corpusPath(kCorpus[0])),
                                                 /*isAbsolutePath=*/true);
@@ -1141,28 +980,24 @@ TEST(SectionRecordAdapterAnnotation, RecordArmEmitsRecordDerivedStrings)
                 ++newNashville;
             }
         }
-        EXPECT_GT(newNashville, 0) << "record path must write Nashville (the P3a gap is closed)";
+        EXPECT_GT(newNashville, 0) << "the emitter must write Nashville (the P3a gap is closed)";
         delete score;
     }
 
-    cfg->setUseJointNotationRecord(false);           // restore before the rest of the suite runs
-
     EXPECT_GT(checkedScores, 0) << "no corpus score produced a record";
-    EXPECT_GT(checkedRomans, 0) << "the record-arm emitter wrote no record-derived Romans";
-    EXPECT_GT(checkedSymbols, 0) << "the record-arm emitter wrote no display chord symbols";
+    EXPECT_GT(checkedRomans, 0) << "the emitter wrote no record-derived Romans";
+    EXPECT_GT(checkedSymbols, 0) << "the emitter wrote no display chord symbols";
 }
 
-// ── Seams part 2, P4 — the IMPLODE chord-track RECORD path ───────────────────
+// ── Seams part 2, P4 — the implode chord track ───────────────────
 //
-// With useJointNotationRecord ON, populateChordTrack derives the AnalyzedSection from the joint
-// notation record (analyzeSectionFromRecord) and runs the SAME implode emitter with the record-arm
-// specifics: the DISPLAY chord symbol on the treble track via the shared presentation formatter
-// (STANDARD Harmony — no grading-form token leaks), and the Roman numeral on the bass track as the
-// record's PUBLISHED romanNumeral (ROMAN Harmony, literal round-trip; equal to noteView(record,
-// tick).romanNumeral — a fact, not re-formatted from ChordIdentity). Structural + golden-less (the
-// P3a precedent); flag-OFF byte-identity is the existing implode goldens. Restores the flag + the
-// chord-staff config before returning.
-TEST(ImplodeRecordArm, RecordArmEmitsRecordDerivedChordTrack)
+// populateChordTrack derives the AnalyzedSection from the joint notation record
+// (analyzeSectionFromRecord) and writes the DISPLAY chord symbol on the treble track via the shared
+// presentation formatter (STANDARD Harmony — no grading-form token leaks), and the Roman numeral on the
+// bass track as the record's PUBLISHED romanNumeral (ROMAN Harmony, literal round-trip; equal to
+// noteView(record, tick).romanNumeral — a fact, not re-formatted from ChordIdentity). Structural +
+// golden-less (the P3a precedent). Restores the chord-staff config before returning.
+TEST(ImplodeRecord, EmitsRecordDerivedChordTrack)
 {
     auto cfg = muse::modularity::globalIoc()->resolve<
         mu::composing::IComposingAnalysisConfiguration>("composing");
@@ -1172,7 +1007,6 @@ TEST(ImplodeRecordArm, RecordArmEmitsRecordDerivedChordTrack)
     ASSERT_TRUE(chordStaffCfg) << "IComposingChordStaffConfiguration not registered";
 
     cfg->setUseRegionalAccumulation(true);
-    cfg->setUseJointNotationRecord(true);                 // ← the record arm under test
     chordStaffCfg->setChordStaffWriteChordSymbols(true);
     chordStaffCfg->setChordStaffFunctionNotation("roman");
     chordStaffCfg->setChordStaffWriteKeyAnnotations(false);
@@ -1204,10 +1038,10 @@ TEST(ImplodeRecordArm, RecordArmEmitsRecordDerivedChordTrack)
         const track_idx_t trebleTrack = trebleStaffIdx * VOICES;
         const track_idx_t bassTrack   = (trebleStaffIdx + 1) * VOICES;
 
-        score->startCmd(muse::TranslatableString::untranslatable("pipeline_snapshot_tests implode record arm"));
+        score->startCmd(muse::TranslatableString::untranslatable("pipeline_snapshot_tests implode record"));
         const bool ok = mu::notation::populateChordTrack(score, Fraction(0, 1), endTick, trebleStaffIdx);
         score->endCmd();
-        ASSERT_TRUE(ok) << entry.id << " (record-arm populateChordTrack wrote nothing)";
+        ASSERT_TRUE(ok) << entry.id << " (populateChordTrack wrote nothing)";
 
         for (Segment* seg = score->firstSegment(SegmentType::ChordRest);
              seg && seg->tick() < endTick;
@@ -1243,38 +1077,14 @@ TEST(ImplodeRecordArm, RecordArmEmitsRecordDerivedChordTrack)
         delete score;
     }
 
-    cfg->setUseJointNotationRecord(false);               // restore before the rest of the suite runs
     configureChordStaffForSnapshot();                    // restore the deterministic snapshot config
 
     EXPECT_GT(checkedScores, 0) << "no corpus score produced a record";
-    EXPECT_GT(checkedRomans, 0) << "the record-arm implode wrote no record-derived Romans";
-    EXPECT_GT(checkedSymbols, 0) << "the record-arm implode wrote no display chord symbols";
+    EXPECT_GT(checkedRomans, 0) << "the implode wrote no record-derived Romans";
+    EXPECT_GT(checkedSymbols, 0) << "the implode wrote no display chord symbols";
 }
 
-// ── P3 status-bar performance baseline (Stage 2.5) ───────────────────────────
-//
-// Roadmap item 2.5 — capture the cost of the P3 status-bar query path
-// (analyzeHarmonicContextAtTick) NOW, before Stage 3's decoder adds decode
-// cost.  Purpose: an honest pre-decoder baseline + the budget envelope for the
-// decoder's quality-level-0 (beam-1 must stay status-bar viable).
-//
-// This is a DISABLED gtest: timing is noisy and slow, so it must NOT run in the
-// default CI sweep.  Re-run it (here at Stage 2.5, and again at Stage 3) with:
-//
-//   ./pipeline_snapshot_tests.exe \
-//       --gtest_also_run_disabled_tests \
-//       --gtest_filter='*P3Perf*'
-//
-// It loads each perf-corpus score (full, uncapped — unlike the snapshot corpus,
-// which caps at kMaxAnalysisMeasures), enumerates EVERY chord-bearing
-// ChordRest tick, and wall-times one analyzeHarmonicContextAtTick query per
-// tick across several runs.  Output is a human-readable table on stdout plus a
-// machine-readable block the docs/perf_p3_baseline.md table is lifted from.
-//
-// Measurement-only: it calls the same public entry points the production
-// status bar and the snapshot harness use (analyzeHarmonicContextAtTick, and —
-// for the coarse Pass-0-vs-analyzeSection attribution — analyzeHarmonicRhythm +
-// analyzeSection).  No production code is instrumented or modified.
+// ── The scores and helpers of the timing measurements below ──────────────────
 
 struct PerfScore {
     const char* id;
@@ -1301,7 +1111,6 @@ constexpr PerfScore kPerfCorpus[] = {
 };
 
 constexpr int kPerfRuns = 5;            // full sweeps per score; report median-of-runs
-constexpr double kEgregiousMs = 100.0;  // attribution threshold
 
 QString perfCorpusPath(const PerfScore& s)
 {
@@ -1367,176 +1176,18 @@ struct PerfRunStats {
     double totalMs = 0.0;
 };
 
-TEST(P3PerfBaseline, DISABLED_Sweep)
-{
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
-    std::ostringstream report;
-    report << "\n==== P3PERF BEGIN ====\n";
-    report << "runs_per_score=" << kPerfRuns << "\n";
-
-    for (const PerfScore& ps : kPerfCorpus) {
-        const QString scorePath = perfCorpusPath(ps);
-        ASSERT_TRUE(QFileInfo::exists(scorePath))
-            << "Perf corpus score missing: " << scorePath.toStdString();
-
-        MasterScore* score = ScoreRW::readScore(muse::String::fromQString(scorePath),
-                                                 /*isAbsolutePath=*/true);
-        ASSERT_TRUE(score) << "Failed to load perf score: " << scorePath.toStdString();
-
-        // Count measures for the scaling table.
-        int measureCount = 0;
-        for (Measure* m = score->firstMeasure(); m; m = m->nextMeasure()) {
-            ++measureCount;
-        }
-
-        const std::vector<int> ticks = collectChordBearingTicks(score);
-
-        // P4-fallback frequency is deterministic across runs (no timing
-        // dependence) — measure once, on a clean pass.
-        int p4Fallbacks = 0;
-        for (int t : ticks) {
-            NoteHarmonicContext ctx =
-                mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(t));
-            if (!ctx.wasRegional) {
-                ++p4Fallbacks;
-            }
-        }
-
-        std::vector<PerfRunStats> runStats;
-        runStats.reserve(kPerfRuns);
-        std::vector<double> slowestLatencies;    // from the run with the largest max
-        std::vector<int>    slowestTicks;
-        double globalMax = -1.0;
-
-        for (int run = 0; run < kPerfRuns; ++run) {
-            std::vector<double> latencies;
-            latencies.reserve(ticks.size());
-            for (int t : ticks) {
-                const auto t0 = std::chrono::steady_clock::now();
-                NoteHarmonicContext ctx =
-                    mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(t));
-                const auto t1 = std::chrono::steady_clock::now();
-                const double ms =
-                    std::chrono::duration<double, std::milli>(t1 - t0).count();
-                latencies.push_back(ms);
-                (void)ctx;
-            }
-            PerfRunStats st;
-            st.medianMs = medianSorted(latencies);
-            st.p95Ms    = percentileNearestRank(latencies, 95.0);
-            st.maxMs    = *std::max_element(latencies.begin(), latencies.end());
-            st.totalMs  = std::accumulate(latencies.begin(), latencies.end(), 0.0);
-            runStats.push_back(st);
-
-            if (st.maxMs > globalMax) {
-                globalMax = st.maxMs;
-                slowestLatencies = latencies;
-                slowestTicks = ticks;
-            }
-        }
-
-        // Median-of-runs for each aggregate.
-        std::vector<double> medianVals, p95Vals, maxVals, totalVals;
-        for (const auto& st : runStats) {
-            medianVals.push_back(st.medianMs);
-            p95Vals.push_back(st.p95Ms);
-            maxVals.push_back(st.maxMs);
-            totalVals.push_back(st.totalMs);
-        }
-
-        // Top-3 slowest ticks (window-expansion outliers) from the slowest run.
-        std::vector<size_t> idx(slowestLatencies.size());
-        std::iota(idx.begin(), idx.end(), 0);
-        std::sort(idx.begin(), idx.end(),
-                  [&](size_t a, size_t b) { return slowestLatencies[a] > slowestLatencies[b]; });
-
-        report << "score=" << ps.id
-               << " sizeClass=\"" << ps.sizeClass << "\""
-               << " measures=" << measureCount
-               << " queries=" << ticks.size()
-               << " medianMs=" << medianSorted(medianVals)
-               << " p95Ms=" << medianSorted(p95Vals)
-               << " maxMs=" << medianSorted(maxVals)
-               << " sweepTotalMs=" << medianSorted(totalVals)
-               << " p4Fallbacks=" << p4Fallbacks
-               << "\n";
-        report << "  outliers(top3 of slowest run):";
-        for (int k = 0; k < 3 && k < static_cast<int>(idx.size()); ++k) {
-            const size_t i = idx[k];
-            Measure* m = score->tick2measure(Fraction::fromTicks(slowestTicks[i]));
-            const int mn = m ? (m->measureNumber() + 1) : -1;
-            report << " [tick=" << slowestTicks[i]
-                   << " m=" << mn
-                   << " " << slowestLatencies[i] << "ms]";
-        }
-        report << "\n";
-
-        // Coarse attribution for the single slowest tick IF it is egregious
-        // (>100 ms).  We cannot instrument inside
-        // analyzeNoteHarmonicContextRegionallyInWindow without touching
-        // production, so we reconstruct one expansion iteration: the cost of a
-        // single (analyzeHarmonicRhythm, analyzeSection) pair over the initial
-        // ±1-measure window.  The real query runs up to 9 such iterations with
-        // a growing window; this gives the Pass-0-vs-analyzeSection ratio of
-        // one representative iteration, not the full multiplier.
-        if (!idx.empty() && slowestLatencies[idx[0]] > kEgregiousMs) {
-            const int slowTick = slowestTicks[idx[0]];
-            Measure* cur = score->tick2measure(Fraction::fromTicks(slowTick));
-            if (cur) {
-                Measure* startM = cur->prevMeasure() ? cur->prevMeasure() : cur;
-                Measure* endM   = cur->nextMeasure() ? cur->nextMeasure() : cur;
-                const Fraction ws = startM->tick();
-                const Fraction we = endM->endTick();
-                const auto a0 = std::chrono::steady_clock::now();
-                const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-                    score, ws, we, /*excludeStaves=*/{},
-                    mu::notation::HarmonicRegionGranularity::Smoothed);
-                const auto a1 = std::chrono::steady_clock::now();
-                const auto section = mu::composing::analysis::analyzeSection(
-                    score, ws, we, /*excludeStaves=*/{}, rawRegions);
-                const auto a2 = std::chrono::steady_clock::now();
-                (void)section;
-                report << "  attribution(slowest tick, single ±1-measure iter): pass0Ms="
-                       << std::chrono::duration<double, std::milli>(a1 - a0).count()
-                       << " analyzeSectionMs="
-                       << std::chrono::duration<double, std::milli>(a2 - a1).count()
-                       << "\n";
-            }
-        } else {
-            report << "  attribution: no egregious (>100ms) query — skipped\n";
-        }
-
-        delete score;
-    }
-
-    report << "==== P3PERF END ====\n";
-    // Single emission to stdout (captured by the runner).  The machine-readable
-    // block between the BEGIN/END markers is what docs/perf_p3_baseline.md is
-    // lifted from.
-    std::cout << report.str() << std::endl;
-}
-
-// ── OI-203: the record-arm note-seam interactive-latency measurement (read-only) ──────────────────
+// ── OI-203: the note-seam interactive-latency measurement (read-only) ──────────────────
 //
-// THE SUBJECT. The notation switch (2026-07-27) put the joint record path on the DEFAULT in-app
-// notation analysis (useJointNotationRecord ON). Its note seam (analyzeHarmonicContextAtTick, flag ON)
-// runs produceNotationRecord — a WHOLE-SCORE decode — on every interactive query (the status bar fires
-// per note selection), BYPASSING the legacy bounded-window decode cache (see the record-arm branch in
-// analyzeHarmonicContextAtTick). OI-203 declared this latency at the note-seam build and DEFERRED the
-// record-cache design to a later, measured increment (#17: measure before build). THIS is that
-// measurement — measurement ONLY; the keyed-record-cache design returns to Cowork WITH these numbers.
-// No production code is touched (a DISABLED test-layer instrument, the P3PerfBaseline pattern).
+// THE SUBJECT. The note seam (analyzeHarmonicContextAtTick) reads the joint estimator's notation record,
+// a whole-score decode, on an interactive query (the status bar fires per note selection). The numbers
+// were taken before the record was held between queries. MEASUREMENT ONLY: no production code is touched
+// (a DISABLED test-layer instrument).
 //
 // Per perf-corpus score (the shared kPerfCorpus: small chorale -> mid piano -> contrapuntal prelude ->
-// sonata movement, spanning the snapshot corpus + a corpus-scale piece), at the record arm (flag ON):
+// sonata movement, spanning the snapshot corpus + a corpus-scale piece):
 //   (a) produce_cold_ms   — one whole-score produceNotationRecord (COLD; the producer has no cache, so
 //                           every call is cold). This is the cost the funnel pays PER query today.
-//   (b) funnel_per_query  — analyzeHarmonicContextAtTick per chord-bearing tick (flag ON): the cost a
+//   (b) funnel_per_query  — analyzeHarmonicContextAtTick per chord-bearing tick: the cost a
 //                           consumer experiences TODAY = a whole-score produce + the record lookup, per query.
 //   (c) memoized_per_query— the per-query cost WERE the record memoized: produce ONCE, then noteView(rec, tick)
 //                           per tick. This is the measured BOUND the record-cache design will be judged against.
@@ -1550,7 +1201,6 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
         mu::composing::IComposingAnalysisConfiguration>("composing");
     ASSERT_TRUE(analysisCfg) << "IComposingAnalysisConfiguration not registered";
     analysisCfg->setUseRegionalAccumulation(true);
-    analysisCfg->setUseJointNotationRecord(true);   // the record arm — the DEFAULT since the switch
 
     // one per-query latency vector -> its per-run aggregate
     auto statsOf = [](std::vector<double> v) {
@@ -1561,7 +1211,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
         st.totalMs  = std::accumulate(v.begin(), v.end(), 0.0);
         return st;
     };
-    // median-of-runs of one PerfRunStats field across the runs (the P3PerfBaseline reporting convention)
+    // median-of-runs of one PerfRunStats field across the runs
     auto medOfRuns = [](const std::vector<PerfRunStats>& runs, double PerfRunStats::* field) {
         std::vector<double> vals;
         for (const auto& r : runs) {
@@ -1634,7 +1284,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
             produceMs.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
         }
 
-        // (b) the note-seam funnel per query TODAY (flag ON = a whole-score produce + record lookup per
+        // (b) the note-seam funnel per query TODAY (a whole-score produce + record lookup per
         //     query), on the sampled ticks; (c) the per-query cost were the record memoized (produce ONCE,
         //     then noteView per tick), swept over EVERY tick (noteView is a cheap lookup).
         std::vector<PerfRunStats> funnelRuns, memoRuns;
@@ -1644,7 +1294,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
             for (int t : sampledTicks) {
                 const auto a0 = std::chrono::steady_clock::now();
                 NoteHarmonicContext ctx = mu::notation::analyzeHarmonicContextAtTick(
-                    score, Fraction::fromTicks(t), 0, exclude);
+                    score, Fraction::fromTicks(t), exclude);
                 const auto a1 = std::chrono::steady_clock::now();
                 funnel.push_back(std::chrono::duration<double, std::milli>(a1 - a0).count());
                 (void)ctx;
@@ -1720,7 +1370,7 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
         "Record-arm note-seam interactive latency — MEASUREMENT ONLY (the keyed-record-cache design "
         "returns to Cowork with these numbers). (a) produce_cold_ms: one whole-score produceNotationRecord "
         "(cold; the funnel pays this per query today). (b) funnel_per_query_ms: analyzeHarmonicContextAtTick "
-        "per query at the record arm (flag ON) = produce + record lookup. (c) memoized_per_query_ms: the "
+        "per query = produce + record lookup. (c) memoized_per_query_ms: the "
         "per-query cost were the record memoized (produce once, then noteView per tick) — the bound the "
         "cache design is judged against.");
     root["record_arm"] = true;
@@ -1740,15 +1390,13 @@ TEST(NoteSeamLatency, DISABLED_Sweep)
     ASSERT_EQ(out.write(bytes), static_cast<qint64>(bytes.size()));
     out.close();
     std::cout << "wrote " << outPath.toStdString() << std::endl;
-
-    analysisCfg->setUseJointNotationRecord(false);   // leave the shared flag as the suite expects it
 }
 
 // ══ OI-206 / OI-203 ANALYSIS-COST PROFILE (READ-ONLY measurement) ═════════════════════════════════
 //
 // Dispatch cc_instruction_analysis_cost_profile.md. WHERE the analysis time goes, HOW it scales, and
 // which analysis-extent candidates are viable. MEASUREMENT ONLY — a DISABLED test-layer sweep (the
-// NoteSeamLatency / P3PerfBaseline pattern); NO production code is instrumented or modified.
+// NoteSeamLatency pattern); NO production code is instrumented or modified.
 //
 // produceNotationRecord(score) is composed of FOUR separately-callable steps (jointnotationproducer.cpp):
 //   phase 1  buildAdapterFacts(score)                         — score reading / L1 fact extraction
@@ -2268,7 +1916,6 @@ TEST(LargeScoreCounts, DISABLED_Sweep)
         mu::composing::IComposingAnalysisConfiguration>("composing");
     if (analysisCfg) {
         analysisCfg->setUseRegionalAccumulation(true);
-        analysisCfg->setUseJointNotationRecord(true);
     }
 
     constexpr int kCountRuns = 3;
@@ -2336,7 +1983,6 @@ TEST(LargeScoreCounts, DISABLED_Sweep)
     ASSERT_EQ(out.write(bytes), static_cast<qint64>(bytes.size()));
     out.close();
     std::cout << "wrote " << outPath.toStdString() << std::endl;
-    if (analysisCfg) { analysisCfg->setUseJointNotationRecord(false); }
 }
 
 // LargeScoreDecodeProfile — the FULL phase profile: phases 1-4 + the isolated §3.3 posterior slice +
@@ -2350,7 +1996,6 @@ TEST(LargeScoreDecodeProfile, DISABLED_Sweep)
         mu::composing::IComposingAnalysisConfiguration>("composing");
     if (analysisCfg) {
         analysisCfg->setUseRegionalAccumulation(true);
-        analysisCfg->setUseJointNotationRecord(true);
     }
 
     long capEvents = 0;
@@ -2523,875 +2168,6 @@ TEST(LargeScoreDecodeProfile, DISABLED_Sweep)
     ASSERT_EQ(out.write(bytes), static_cast<qint64>(bytes.size()));
     out.close();
     std::cout << "wrote " << outPath.toStdString() << std::endl;
-    if (analysisCfg) { analysisCfg->setUseJointNotationRecord(false); }
-}
-
-// ── Stage 3.1b byte-identity A/B (uncached window vs cached window) ───────────
-//
-// After Q1 was re-decided to the bounded-window cache (it memoizes the per-window
-// section build inside the unchanged expanding-window path), this harness PROVES
-// byte-identity: for every chord-bearing tick it compares
-//   • UNCACHED = analyzeHarmonicContextAtTickUncachedForTesting (cache bypassed)
-//   • CACHED   = analyzeHarmonicContextAtTick                   (production, memoized)
-// and asserts ZERO differing ticks (root/quality/bass/key). Any diff is a hard
-// failure — the memoization is not pure. (The pre-revision whole-score answer-delta
-// — the large diff this used to measure — is preserved in
-// docs/p3_granularity_ab_3_1b.md.)
-std::string formatDouble(double v, int decimals);   // defined below (DivergenceC section)
-
-struct DisplayedIdentity {
-    bool empty = true;
-    int rootPc = -1;
-    int quality = -1;
-    int bassPc = -1;
-    int extensions = 0;
-    int keyFifths = 0;
-    int keyMode = -1;
-    bool wasRegional = true;
-};
-
-DisplayedIdentity displayedOf(const NoteHarmonicContext& ctx)
-{
-    DisplayedIdentity d;
-    d.keyFifths = ctx.keyFifths;
-    d.keyMode = static_cast<int>(ctx.keyMode);
-    d.wasRegional = ctx.wasRegional;
-    if (ctx.chordResults.empty()) {
-        return d;
-    }
-    const auto& id = ctx.chordResults.front().identity;
-    d.empty = false;
-    d.rootPc = id.rootPc;
-    d.quality = static_cast<int>(id.quality);
-    d.bassPc = id.bassPc;
-    d.extensions = id.extensions;
-    return d;
-}
-
-std::string symbolOf(const mu::engraving::Score* score, const NoteHarmonicContext& ctx)
-{
-    if (ctx.chordResults.empty()) {
-        return "<none>";
-    }
-    return mu::notation::formatChordResultForStatusBar(score, ctx.chordResults.front(), ctx.keyFifths).symbol;
-}
-
-TEST(Stage31bAnswerDelta, DISABLED_Sweep)
-{
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
-    std::ostringstream report;
-    report << "\n==== ANSWERDELTA BEGIN ====\n";
-
-    for (const PerfScore& ps : kPerfCorpus) {
-        const QString scorePath = perfCorpusPath(ps);
-        ASSERT_TRUE(QFileInfo::exists(scorePath))
-            << "Perf corpus score missing: " << scorePath.toStdString();
-
-        MasterScore* score = ScoreRW::readScore(muse::String::fromQString(scorePath),
-                                                 /*isAbsolutePath=*/true);
-        ASSERT_TRUE(score) << "Failed to load: " << scorePath.toStdString();
-
-        const std::vector<int> ticks = collectChordBearingTicks(score);
-
-        int rootDiff = 0, qualDiff = 0, bassDiff = 0, keyDiff = 0;
-        int oldEmpty = 0, newEmpty = 0;
-        int oldP4 = 0, newP4 = 0;
-        std::ostringstream rows;
-
-        mu::notation::clearHarmonicDecodeCacheForTesting();
-        for (int t : ticks) {
-            const Fraction frac = Fraction::fromTicks(t);
-            // UNCACHED reference (cache bypassed) vs CACHED production path.
-            const NoteHarmonicContext oldCtx = mu::notation::analyzeHarmonicContextAtTickUncachedForTesting(score, frac);
-            const NoteHarmonicContext newCtx = mu::notation::analyzeHarmonicContextAtTick(score, frac);
-
-            const DisplayedIdentity o = displayedOf(oldCtx);
-            const DisplayedIdentity n = displayedOf(newCtx);
-            if (o.empty) ++oldEmpty;
-            if (n.empty) ++newEmpty;
-            if (!o.wasRegional) ++oldP4;
-            if (!n.wasRegional) ++newP4;
-
-            const bool rDiff = (o.empty != n.empty) || (o.rootPc != n.rootPc);
-            const bool qDiff = (o.empty != n.empty) || (o.quality != n.quality) || (o.extensions != n.extensions);
-            const bool bDiff = (o.empty != n.empty) || (o.bassPc != n.bassPc);
-            const bool kDiff = (o.keyFifths != n.keyFifths) || (o.keyMode != n.keyMode);
-            if (rDiff) ++rootDiff;
-            if (qDiff) ++qualDiff;
-            if (bDiff) ++bassDiff;
-            if (kDiff) ++keyDiff;
-
-            if (rDiff) {
-                Measure* m = score->tick2measure(frac);
-                const int mn = m ? (m->measureNumber() + 1) : -1;
-                const int beatTicks = m ? (t - m->tick().ticks()) : 0;
-                const double beat = 1.0 + static_cast<double>(beatTicks) / static_cast<double>(Constants::DIVISION);
-                rows << "  ROOTDIFF tick=" << t << " m=" << mn << " beat=" << formatDouble(beat, 2)
-                     << " | old=\"" << symbolOf(score, oldCtx) << "\" (regional=" << (o.wasRegional ? 1 : 0) << ")"
-                     << " | new=\"" << symbolOf(score, newCtx) << "\" (regional=" << (n.wasRegional ? 1 : 0) << ")"
-                     << " | oldKeyF=" << o.keyFifths << " newKeyF=" << n.keyFifths
-                     << "\n";
-            }
-        }
-
-        report << "score=" << ps.id
-               << " ticks=" << ticks.size()
-               << " rootDiff=" << rootDiff
-               << " qualDiff=" << qualDiff
-               << " bassDiff=" << bassDiff
-               << " keyDiff=" << keyDiff
-               << " oldEmpty=" << oldEmpty
-               << " newEmpty=" << newEmpty
-               << " oldP4=" << oldP4
-               << " newP4=" << newP4
-               << "\n";
-        report << rows.str();
-
-        // Byte-identity gate: the memoization must change nothing.
-        EXPECT_EQ(rootDiff, 0) << ps.id << " root drift (cache not pure)";
-        EXPECT_EQ(qualDiff, 0) << ps.id << " quality drift";
-        EXPECT_EQ(bassDiff, 0) << ps.id << " bass drift";
-        EXPECT_EQ(keyDiff, 0)  << ps.id << " key drift";
-
-        delete score;
-    }
-
-    report << "==== ANSWERDELTA END ====\n";
-    std::cout << report.str() << std::endl;
-}
-
-// ── Stage 3.1b cold-vs-warm perf (bounded-window decode-once payoff) ──────────
-//
-// The bounded-window cache memoizes the per-window section build. Its warm win is
-// LOCAL: re-clicking a tick (or clicking within an already-touched measure) hits the
-// cached window sections; the cross-measure warm win of the shelved whole-score
-// variant is deliberately forfeited (the cost of byte-identity). This harness
-// reports, per score:
-//   • COLD per-click: clear cache, time a single first query (≈ today's baseline,
-//     no regression) — median over a spread of sample ticks.
-//   • WARM re-click: each tick queried once to populate, then immediately re-queried
-//     and timed — the realistic "click the same note again" / "click a neighbour"
-//     latency, served from the cache.
-TEST(Stage31bPerf, DISABLED_ColdWarm)
-{
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
-    std::ostringstream report;
-    report << "\n==== COLDWARM BEGIN ====\n";
-
-    for (const PerfScore& ps : kPerfCorpus) {
-        const QString scorePath = perfCorpusPath(ps);
-        ASSERT_TRUE(QFileInfo::exists(scorePath));
-        MasterScore* score = ScoreRW::readScore(muse::String::fromQString(scorePath),
-                                                 /*isAbsolutePath=*/true);
-        ASSERT_TRUE(score);
-
-        const std::vector<int> ticks = collectChordBearingTicks(score);
-        ASSERT_FALSE(ticks.empty());
-
-        // COLD per-click: clear the cache before each sample query so every timed
-        // click pays a fresh window build (≈ today's uncached cost). Sample ~30
-        // ticks spread across the score.
-        std::vector<double> coldLat;
-        const int stride = std::max<int>(1, static_cast<int>(ticks.size()) / 30);
-        for (size_t i = 0; i < ticks.size(); i += static_cast<size_t>(stride)) {
-            mu::notation::clearHarmonicDecodeCacheForTesting();
-            const auto c0 = std::chrono::steady_clock::now();
-            mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(ticks[i]));
-            const auto c1 = std::chrono::steady_clock::now();
-            coldLat.push_back(std::chrono::duration<double, std::milli>(c1 - c0).count());
-        }
-
-        // WARM re-click: populate then immediately re-query the SAME tick (its
-        // windows are at the MRU front → all hits).
-        std::vector<double> warmLat;
-        warmLat.reserve(ticks.size());
-        mu::notation::clearHarmonicDecodeCacheForTesting();
-        for (int t : ticks) {
-            mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(t)); // populate
-            const auto t0 = std::chrono::steady_clock::now();
-            mu::notation::analyzeHarmonicContextAtTick(score, Fraction::fromTicks(t)); // warm re-click
-            const auto t1 = std::chrono::steady_clock::now();
-            warmLat.push_back(std::chrono::duration<double, std::milli>(t1 - t0).count());
-        }
-
-        report << "score=" << ps.id
-               << " queries=" << ticks.size()
-               << " coldMedianMs=" << formatDouble(medianSorted(coldLat), 3)
-               << " coldP95Ms=" << formatDouble(percentileNearestRank(coldLat, 95.0), 3)
-               << " warmMedianMs=" << formatDouble(medianSorted(warmLat), 5)
-               << " warmP95Ms=" << formatDouble(percentileNearestRank(warmLat, 95.0), 5)
-               << " warmMaxMs=" << formatDouble(*std::max_element(warmLat.begin(), warmLat.end()), 5)
-               << "\n";
-
-        delete score;
-    }
-
-    report << "==== COLDWARM END ====\n";
-    std::cout << report.str() << std::endl;
-}
-
-// ── Divergence-C observation report (Phase 3b) ───────────────────────────────
-//
-// One-shot diagnostic gated by the env var PIPELINE_OBSERVE_DIVERGENCE_C=1.
-// Generates docs/divergence_c_observation.md by enumerating, per corpus
-// score, the regions shorter than 0.5 beats — exactly the regions the
-// implode and tick-regional paths surface but addHarmonicAnnotationsToSelection
-// silently drops via the minimumDisplayDurationBeats gate.
-//
-// Not part of the regular CI assertion set: this is a snapshot of corpus
-// state at a point in time, not a regression target.  See
-// docs/unified_analysis_pipeline.md §"Divergence resolution" for the
-// follow-up decision the report informs.
-
-bool shouldObserveDivergenceC()
-{
-    return qEnvironmentVariableIsSet("PIPELINE_OBSERVE_DIVERGENCE_C");
-}
-
-struct SubBeatRegionRow {
-    int measureNumber = 0;       // 1-based.
-    double beatPosition = 0.0;   // 1-based; e.g. "2.5" = halfway through beat 2.
-    double durationBeats = 0.0;
-    std::string symbolText;
-    std::string romanText;
-};
-
-// Same logic as emitHarmonicAnnotations (notationcomposingbridge.cpp): start
-// from formatChordResultForStatusBar, then refine the Roman numeral when the
-// chord came back Unknown but the key context yields a usable degree.
-void computeWouldBeAnnotationText(const mu::engraving::Score* score,
-                                   const mu::composing::analysis::AnalyzedRegion& region,
-                                   std::string& outSymbol,
-                                   std::string& outRoman)
-{
-    using namespace mu::composing::analysis;
-
-    const int keyFifths = region.keyModeResult.keySignatureFifths;
-    const auto& result = region.chordResult;
-    const auto fmt = mu::notation::formatChordResultForStatusBar(score, result, keyFifths);
-    outSymbol = fmt.symbol;
-    outRoman  = fmt.roman;
-
-    if (outRoman.empty()
-        && result.identity.quality == ChordQuality::Unknown
-        && result.function.degree >= 0
-        && result.function.degree <= 6) {
-        ChordAnalysisResult refined = result;
-        mu::notation::internal::forceChordTrackQualityFromKeyContext(
-            refined, region.keyModeResult.mode);
-        if (refined.identity.quality != ChordQuality::Unknown) {
-            outRoman = ChordSymbolFormatter::formatRomanNumeral(refined);
-        }
-    }
-}
-
-std::vector<SubBeatRegionRow> collectSubBeatRegions(MasterScore* score,
-                                                     const mu::composing::analysis::AnalyzedSection& section)
-{
-    std::vector<SubBeatRegionRow> rows;
-    constexpr int kHalfBeatTicks = Constants::DIVISION / 2;  // 0.5 beats
-    for (const auto& region : section.regions) {
-        const int durationTicks = region.endTick - region.startTick;
-        if (durationTicks <= 0 || durationTicks >= kHalfBeatTicks) {
-            continue;
-        }
-
-        const Fraction startFrac = Fraction::fromTicks(region.startTick);
-        Measure* m = score->tick2measure(startFrac);
-        if (!m) {
-            continue;
-        }
-        const int tickInMeasure = region.startTick - m->tick().ticks();
-
-        SubBeatRegionRow row;
-        row.measureNumber = m->measureNumber() + 1;  // measureNumber() is 0-based.
-        row.beatPosition  = 1.0 + static_cast<double>(tickInMeasure) / static_cast<double>(Constants::DIVISION);
-        row.durationBeats = static_cast<double>(durationTicks) / static_cast<double>(Constants::DIVISION);
-        computeWouldBeAnnotationText(score, region, row.symbolText, row.romanText);
-        rows.push_back(std::move(row));
-    }
-    return rows;
-}
-
-std::string formatDouble(double v, int decimals)
-{
-    std::ostringstream os;
-    os.setf(std::ios::fixed);
-    os.precision(decimals);
-    os << v;
-    return os.str();
-}
-
-TEST(PipelineDivergenceCObservation, GenerateReport)
-{
-    if (!shouldObserveDivergenceC()) {
-        GTEST_SKIP() << "Set PIPELINE_OBSERVE_DIVERGENCE_C=1 to regenerate "
-                        "docs/divergence_c_observation.md.";
-    }
-
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (analysisCfg) {
-        analysisCfg->setUseRegionalAccumulation(true);
-    }
-
-    struct PerScore {
-        const CorpusEntry* entry;
-        int totalRegions = 0;
-        std::vector<SubBeatRegionRow> rows;
-    };
-    std::vector<PerScore> perScore;
-    perScore.reserve(std::size(kCorpus));
-
-    for (const CorpusEntry& entry : kCorpus) {
-        const QString scorePath = corpusPath(entry);
-        ASSERT_TRUE(QFileInfo::exists(scorePath))
-            << "Corpus score missing on disk: " << scorePath.toStdString();
-
-        MasterScore* score = ScoreRW::readScore(muse::String::fromQString(scorePath),
-                                                 /*isAbsolutePath=*/true);
-        ASSERT_TRUE(score) << "Failed to load corpus score: " << scorePath.toStdString();
-
-        const Fraction cappedEnd = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-
-        const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-            score, Fraction(0, 1), cappedEnd, /*excludeStaves=*/{},
-            mu::notation::HarmonicRegionGranularity::Smoothed);
-        const auto section = mu::composing::analysis::analyzeSection(
-            score, Fraction(0, 1), cappedEnd, /*excludeStaves=*/{}, rawRegions);
-
-        PerScore p;
-        p.entry         = &entry;
-        p.totalRegions  = static_cast<int>(section.regions.size());
-        p.rows          = collectSubBeatRegions(score, section);
-        perScore.push_back(std::move(p));
-
-        delete score;
-    }
-
-    // Build the markdown report.
-    std::ostringstream md;
-    md << "# Divergence C \xE2\x80\x94 Observation Report\n\n"
-       << "Generated by `pipeline_snapshot_tests` "
-          "(`PIPELINE_OBSERVE_DIVERGENCE_C=1`).\n"
-       << "Per-score enumeration of sub-beat (< 0.5 beat) regions that "
-          "implode and tick-regional surface but annotation silently drops via "
-          "the `minimumDisplayDurationBeats` gate.\n\n"
-       << "Window: first " << kMaxAnalysisMeasures
-       << " measures of each corpus score (matches the snapshot harness).\n"
-       << "Beat position is 1-based within the containing measure; a value "
-          "of 2.5 means halfway through beat 2.\n\n"
-       << "## Summary\n\n"
-       << "| Score | Total regions | Sub-beat regions (delta set) |\n"
-       << "|---|---:|---:|\n";
-
-    int grandTotalDelta = 0;
-    for (const auto& p : perScore) {
-        md << "| " << p.entry->id
-           << " | " << p.totalRegions
-           << " | " << p.rows.size() << " |\n";
-        grandTotalDelta += static_cast<int>(p.rows.size());
-    }
-    md << "\nTotal delta-set regions across the corpus: **"
-       << grandTotalDelta << "**.\n\n";
-
-    md << "## Per-score detail\n\n";
-    for (const auto& p : perScore) {
-        md << "### " << p.entry->id << "\n\n";
-        md << "_" << p.entry->description << "_\n\n";
-        if (p.rows.empty()) {
-            md << "No sub-beat regions in the analysed window.\n\n";
-            continue;
-        }
-        md << "| Measure | Beat | Duration (beats) | Would-be symbol | Would-be Roman |\n";
-        md << "|---:|---:|---:|---|---|\n";
-        for (const auto& row : p.rows) {
-            md << "| " << row.measureNumber
-               << " | " << formatDouble(row.beatPosition, 3)
-               << " | " << formatDouble(row.durationBeats, 3)
-               << " | " << (row.symbolText.empty() ? "_(none)_" : row.symbolText)
-               << " | " << (row.romanText.empty()  ? "_(none)_" : row.romanText)
-               << " |\n";
-        }
-        md << "\n";
-    }
-
-    const QString docsDir = QStringLiteral(PIPELINE_SNAPSHOT_DOCS_DIR);
-    const QString outPath = docsDir + QStringLiteral("/divergence_c_observation.md");
-    QFile file(outPath);
-    ASSERT_TRUE(file.open(QIODevice::WriteOnly | QIODevice::Truncate))
-        << "Failed to open " << outPath.toStdString()
-        << ": " << file.errorString().toStdString();
-    const QByteArray bytes = QByteArray::fromStdString(md.str());
-    const qint64 written = file.write(bytes);
-    file.close();
-    ASSERT_EQ(written, bytes.size())
-        << "Short write to " << outPath.toStdString();
-}
-
-// ── Seams part 2, P6 — the DUAL-ARM classified-comparison CAPTURE ─────────────
-//
-// Emits tools/notation_seams/dualarm_capture.json — the two arms' FULL notation output surface over
-// the snapshot corpus, the input to the classified diff (tools/notation_seams/classify_dualarm.py) that
-// is the §8.4 switch-ratification evidence. For each corpus score, over the 16-measure golden window,
-// each of the FOUR audited output surfaces is captured TWICE — arm "legacy" (useJointNotationRecord OFF)
-// and arm "record" (ON):
-//   * annotation — the span-seam write (addHarmonicAnnotationsToSelection, sym+roman+nashville): the
-//     written Harmony elements (STANDARD display symbol / ROMAN numeral / key bracket / NASHVILLE) and
-//     the StaffText annotations (pedal "X ped.", any cadence label);
-//   * implode    — the chord-track write (populateChordTrack): the treble display symbols, the bass
-//     Roman/Nashville, the imploded voicing pitches, and the chord-staff key/cadence StaffText;
-//   * tuning     — applyRegionTuning under a fixed Just-Intonation tonic-anchored config: per-note
-//     tuning offsets (cents) — a downstream read of the committed rootPc+key;
-//   * noteSeam   — analyzeHarmonicContextAtTick at EVERY MEASURE DOWNBEAT (the declared, deterministic
-//     tick sample): the committed reading (rootPc/quality/key), its rendered symbol/roman/nashville
-//     (the shared status-bar formatter), and its §3.3 ranked alternatives.
-//
-// MEASUREMENT-ONLY and OPT-IN (DISABLED_ — the DISABLED_SeamsGapMeasurement precedent): it never runs
-// in the default sweep, so the golden comparison and byte-identity are untouched. It calls ONLY the
-// public production entry points the notation path already uses; no production code is instrumented.
-// The record arm re-decodes the whole score per surface (the OI-203 deferred latency; irrelevant to an
-// output comparison). DETERMINISTIC: each surface array is sorted by a stable key, and both arms are
-// deterministic decodes — two runs are byte-identical (proven by re-running and diffing the artifact).
-// The flag is restored OFF by RAII scope after every surface. Run with:
-//
-//   ./pipeline_snapshot_tests.exe \
-//       --gtest_also_run_disabled_tests \
-//       --gtest_filter='*DualArmClassifiedCapture*'
-
-// RAII: turn the record arm ON for one captured surface and restore it OFF on scope exit — so a throw
-// or early return cannot leak the flag into the next surface (which must be captured on the arm it names).
-struct ScopedJointRecordArm {
-    mu::composing::IComposingAnalysisConfiguration* cfg = nullptr;
-    explicit ScopedJointRecordArm(bool on)
-    {
-        auto shared = muse::modularity::globalIoc()->resolve<
-            mu::composing::IComposingAnalysisConfiguration>("composing");
-        cfg = shared.get();
-        if (cfg) {
-            cfg->setUseJointNotationRecord(on);
-        }
-    }
-    ~ScopedJointRecordArm()
-    {
-        if (cfg) {
-            cfg->setUseJointNotationRecord(false);
-        }
-    }
-};
-
-MasterScore* loadCorpusScore(const CorpusEntry& entry)
-{
-    const QString p = corpusPath(entry);
-    if (!QFileInfo::exists(p)) {
-        return nullptr;
-    }
-    return ScoreRW::readScore(muse::String::fromQString(p), /*isAbsolutePath=*/true);
-}
-
-// Deterministic tuning config for the tuning-surface capture: Just Intonation, tonic-anchored, NO
-// sustained-event splitting (so both arms keep the identical note structure and the offsets align by
-// (tick, staff, pitch) — a pure value comparison). Mirrors notationtuning_tests.cpp::configureTuning.
-void configureTuningForCapture()
-{
-    auto cfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    if (!cfg) {
-        return;
-    }
-    cfg->setTuningSystemKey("just");
-    cfg->setTonicAnchoredTuning(true);
-    cfg->setTuningMode(mu::composing::intonation::TuningMode::TonicAnchored);
-    cfg->setAllowSplitSlurOfSustainedEvents(false);
-    cfg->setMinimizeTuningDeviation(false);
-    cfg->setAnnotateTuningOffsets(false);
-    cfg->setAnnotateDriftAtBoundaries(false);
-    cfg->setUseRegionalAccumulation(true);
-}
-
-// A captured output item + its deterministic sort key. Sorting guarantees run-to-run byte-identity even
-// if a segment's annotation list order ever drifts.
-struct CapturedItem {
-    QString key;
-    QJsonObject obj;
-};
-QString itemKey(int tick, int staff, const QString& kind, const QString& text)
-{
-    return QStringLiteral("%1|%2|%3|%4")
-        .arg(tick, 8, 10, QLatin1Char('0')).arg(staff, 3, 10, QLatin1Char('0')).arg(kind, text);
-}
-QJsonArray sortedItems(std::vector<CapturedItem>& items)
-{
-    std::sort(items.begin(), items.end(),
-              [](const CapturedItem& a, const CapturedItem& b) { return a.key < b.key; });
-    QJsonArray arr;
-    for (const CapturedItem& it : items) {
-        arr.append(it.obj);
-    }
-    return arr;
-}
-
-// Classify a written Harmony by type (+ the ROMAN key-bracket "[...]" sub-case).
-QString harmonyKind(const Harmony* h, const QString& text)
-{
-    switch (h->harmonyType()) {
-    case HarmonyType::STANDARD:  return QStringLiteral("symbol");
-    case HarmonyType::ROMAN:     return (!text.isEmpty() && text.front() == QLatin1Char('['))
-                                        ? QStringLiteral("keyBracket") : QStringLiteral("roman");
-    case HarmonyType::NASHVILLE: return QStringLiteral("nashville");
-    default:                     return QStringLiteral("harmonyOther");
-    }
-}
-QString harmonyText(const Harmony* h)
-{
-    QString t = h->harmonyName().toQString();
-    if (t.isEmpty()) {
-        t = h->plainText().toQString();
-    }
-    return t;
-}
-
-std::vector<mu::engraving::EngravingItem*> collectStaffTexts(MasterScore* score, const Fraction& endTick)
-{
-    std::vector<mu::engraving::EngravingItem*> out;
-    for (Segment* seg = score->firstSegment(SegmentType::ChordRest); seg && seg->tick() < endTick;
-         seg = seg->next1(SegmentType::ChordRest)) {
-        for (mu::engraving::EngravingItem* ann : seg->annotations()) {
-            if (ann && ann->isStaffText()) {
-                out.push_back(ann);
-            }
-        }
-    }
-    return out;
-}
-
-// ── surface 1: the span-seam annotation write ────────────────────────────────
-QJsonArray captureAnnotationSurface(const CorpusEntry& entry, bool useRecord)
-{
-    std::vector<CapturedItem> items;
-    MasterScore* score = loadCorpusScore(entry);
-    if (!score) {
-        return QJsonArray();
-    }
-    const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-    Segment* startSeg = score->firstSegment(SegmentType::ChordRest);
-    if (!startSeg || score->nstaves() == 0) {
-        delete score;
-        return QJsonArray();
-    }
-
-    // pre-existing elements (the DCML source ships Roman numerals + staff texts) — captured by pointer
-    // identity so only OUR writes are recorded.
-    const auto beforeH = collectExistingHarmonies(score, endTick);
-    std::vector<Harmony*> preH;
-    for (const auto& e : beforeH) {
-        preH.push_back(e.harmony);
-    }
-    const auto beforeT = collectStaffTexts(score, endTick);
-
-    Segment* endSeg = segmentAtOrAfter(score, endTick);
-    score->selection().setRange(startSeg, endSeg, /*staffStart=*/0, /*staffEnd=*/score->nstaves());
-    if (!score->selection().isRange()) {
-        delete score;
-        return QJsonArray();
-    }
-    {
-        ScopedJointRecordArm arm(useRecord);
-        mu::notation::addHarmonicAnnotationsToSelection(score, /*sym=*/true, /*roman=*/true, /*nash=*/true);
-    }
-
-    for (const auto& e : collectExistingHarmonies(score, endTick)) {
-        if (std::find(preH.begin(), preH.end(), e.harmony) != preH.end()) {
-            continue;
-        }
-        const int tick = e.segment->tick().ticks();
-        const int staff = static_cast<int>(mu::engraving::track2staff(e.harmony->track()));
-        const QString text = harmonyText(e.harmony);
-        const QString kind = harmonyKind(e.harmony, text);
-        QJsonObject o;
-        o[QStringLiteral("tick")] = tick;
-        o[QStringLiteral("staff")] = staff;
-        o[QStringLiteral("kind")] = kind;
-        o[QStringLiteral("text")] = text;
-        items.push_back({ itemKey(tick, staff, kind, text), o });
-    }
-    for (mu::engraving::EngravingItem* ann : collectStaffTexts(score, endTick)) {
-        if (std::find(beforeT.begin(), beforeT.end(), ann) != beforeT.end()) {
-            continue;
-        }
-        const int tick = ann->tick().ticks();
-        const int staff = static_cast<int>(mu::engraving::track2staff(ann->track()));
-        const QString text = mu::engraving::toStaffText(ann)->plainText().toQString();
-        QJsonObject o;
-        o[QStringLiteral("tick")] = tick;
-        o[QStringLiteral("staff")] = staff;
-        o[QStringLiteral("kind")] = QStringLiteral("staffText");
-        o[QStringLiteral("text")] = text;
-        items.push_back({ itemKey(tick, staff, QStringLiteral("staffText"), text), o });
-    }
-    delete score;
-    return sortedItems(items);
-}
-
-// ── surface 2: the implode chord-track write ─────────────────────────────────
-QJsonArray captureImplodeSurface(const CorpusEntry& entry, bool useRecord)
-{
-    // comprehensive chord-staff config: symbols + Roman function + key annotations + cadence markers.
-    if (auto chordStaffCfg = muse::modularity::globalIoc()->resolve<
-            mu::composing::IComposingChordStaffConfiguration>("composing")) {
-        chordStaffCfg->setChordStaffWriteChordSymbols(true);
-        chordStaffCfg->setChordStaffFunctionNotation("roman");
-        chordStaffCfg->setChordStaffWriteKeyAnnotations(true);
-        chordStaffCfg->setChordStaffHighlightNonDiatonic(false);
-        chordStaffCfg->setChordStaffWriteCadenceMarkers(true);
-    }
-
-    std::vector<CapturedItem> items;
-    MasterScore* score = loadCorpusScore(entry);
-    if (!score) {
-        return QJsonArray();
-    }
-    const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-    if (score->nstaves() == 0) {
-        delete score;
-        return QJsonArray();
-    }
-
-    const staff_idx_t trebleStaffIdx = appendChordTrackStaffPair(score);
-    const track_idx_t trebleTrack = trebleStaffIdx * VOICES;
-    const track_idx_t bassTrack   = (trebleStaffIdx + 1) * VOICES;
-
-    bool ok = false;
-    {
-        ScopedJointRecordArm arm(useRecord);
-        score->startCmd(muse::TranslatableString::untranslatable("P6 dual-arm implode capture"));
-        ok = mu::notation::populateChordTrack(score, Fraction(0, 1), endTick, trebleStaffIdx);
-        score->endCmd();
-    }
-    if (!ok) {
-        delete score;
-        return QJsonArray();
-    }
-
-    for (Segment* seg = score->firstSegment(SegmentType::ChordRest); seg && seg->tick() < endTick;
-         seg = seg->next1(SegmentType::ChordRest)) {
-        const int tick = seg->tick().ticks();
-        // treble voicing pitches (the imploded chord's notes)
-        if (ChordRest* cr = seg->cr(trebleTrack) ? toChordRest(seg->cr(trebleTrack)) : nullptr) {
-            if (cr->isChord()) {
-                std::vector<int> pitches;
-                for (Note* n : toChord(cr)->notes()) {
-                    if (n) {
-                        pitches.push_back(n->pitch());
-                    }
-                }
-                std::sort(pitches.begin(), pitches.end());
-                if (!pitches.empty()) {
-                    QJsonArray parr;
-                    QString flat;
-                    for (int p : pitches) {
-                        parr.append(p);
-                        flat += QString::number(p) + QLatin1Char(',');
-                    }
-                    QJsonObject o;
-                    o[QStringLiteral("tick")] = tick;
-                    o[QStringLiteral("kind")] = QStringLiteral("voicing");
-                    o[QStringLiteral("pitches")] = parr;
-                    items.push_back({ itemKey(tick, 900, QStringLiteral("voicing"), flat), o });
-                }
-            }
-        }
-        // treble + bass harmonies + staff texts
-        for (mu::engraving::EngravingItem* ann : seg->annotations()) {
-            const track_idx_t t = ann ? ann->track() : 0;
-            if (!ann || (t != trebleTrack && t != bassTrack)) {
-                continue;
-            }
-            const QString role = (t == trebleTrack) ? QStringLiteral("treble") : QStringLiteral("bass");
-            if (ann->isHarmony()) {
-                const Harmony* h = toHarmony(ann);
-                const QString text = harmonyText(h);
-                const QString kind = role + QLatin1Char(':') + harmonyKind(h, text);
-                QJsonObject o;
-                o[QStringLiteral("tick")] = tick;
-                o[QStringLiteral("kind")] = kind;
-                o[QStringLiteral("text")] = text;
-                items.push_back({ itemKey(tick, (t == trebleTrack) ? 0 : 1, kind, text), o });
-            } else if (ann->isStaffText()) {
-                const QString text = mu::engraving::toStaffText(ann)->plainText().toQString();
-                const QString kind = role + QStringLiteral(":staffText");
-                QJsonObject o;
-                o[QStringLiteral("tick")] = tick;
-                o[QStringLiteral("kind")] = kind;
-                o[QStringLiteral("text")] = text;
-                items.push_back({ itemKey(tick, (t == trebleTrack) ? 0 : 1, kind, text), o });
-            }
-        }
-    }
-    delete score;
-    return sortedItems(items);
-}
-
-// ── surface 3: per-note tuning offsets ───────────────────────────────────────
-QJsonArray captureTuningSurface(const CorpusEntry& entry, bool useRecord)
-{
-    configureTuningForCapture();
-    std::vector<CapturedItem> items;
-    MasterScore* score = loadCorpusScore(entry);
-    if (!score) {
-        return QJsonArray();
-    }
-    const Fraction endTick = endTickForMeasureCap(score, kMaxAnalysisMeasures);
-    {
-        ScopedJointRecordArm arm(useRecord);
-        score->startCmd(muse::TranslatableString::untranslatable("P6 dual-arm tuning capture"));
-        mu::notation::applyRegionTuning(score, Fraction(0, 1), endTick);
-        score->endCmd();
-    }
-    for (Segment* seg = score->firstSegment(SegmentType::ChordRest); seg && seg->tick() < endTick;
-         seg = seg->next1(SegmentType::ChordRest)) {
-        const int tick = seg->tick().ticks();
-        for (track_idx_t t = 0; t < score->ntracks(); ++t) {
-            ChordRest* cr = seg->cr(t);
-            if (!cr || !cr->isChord()) {
-                continue;
-            }
-            const int staff = static_cast<int>(mu::engraving::track2staff(t));
-            for (Note* n : toChord(cr)->notes()) {
-                if (!n) {
-                    continue;
-                }
-                const double cents = std::round(n->tuning() * 1000.0) / 1000.0;
-                QJsonObject o;
-                o[QStringLiteral("tick")] = tick;
-                o[QStringLiteral("staff")] = staff;
-                o[QStringLiteral("pitch")] = n->pitch();
-                o[QStringLiteral("cents")] = cents;
-                items.push_back({ itemKey(tick, staff, QStringLiteral("t"), QString::number(n->pitch())), o });
-            }
-        }
-    }
-    delete score;
-    return sortedItems(items);
-}
-
-// ── surface 4: the note-seam answers at every measure downbeat ───────────────
-QJsonArray captureNoteSeamSurface(const CorpusEntry& entry, bool useRecord)
-{
-    QJsonArray arr;
-    MasterScore* score = loadCorpusScore(entry);
-    if (!score) {
-        return arr;
-    }
-    const auto samples = collectSampleTicks(score, kMaxAnalysisMeasures);
-    ScopedJointRecordArm arm(useRecord);   // ON for the whole read-only sweep; restored OFF on return
-    for (const SampleTick& s : samples) {
-        if (s.isMidMeasure) {
-            continue;   // the declared sample is every measure DOWNBEAT
-        }
-        const Fraction t = Fraction::fromTicks(s.tickValue);
-        const NoteHarmonicContext ctx = mu::notation::analyzeHarmonicContextAtTick(score, t);
-        QJsonObject o;
-        o[QStringLiteral("tick")] = s.tickValue;
-        o[QStringLiteral("measure")] = s.measureNumber;
-        if (ctx.chordResults.empty()) {
-            o[QStringLiteral("rootPc")] = -1;
-            o[QStringLiteral("quality")] = QStringLiteral("");
-            o[QStringLiteral("symbol")] = QStringLiteral("");
-            o[QStringLiteral("roman")] = QStringLiteral("");
-            o[QStringLiteral("nashville")] = QStringLiteral("");
-        } else {
-            const ChordAnalysisResult& r = ctx.chordResults.front();
-            const mu::notation::FormattedChordResult fmt =
-                mu::notation::formatChordResultForStatusBar(score, r, ctx.keyFifths);
-            o[QStringLiteral("rootPc")] = r.identity.rootPc;
-            o[QStringLiteral("quality")] = QString::fromStdString(qualityName(r.identity.quality));
-            o[QStringLiteral("symbol")] = QString::fromStdString(fmt.symbol);
-            o[QStringLiteral("roman")] = QString::fromStdString(fmt.roman);
-            o[QStringLiteral("nashville")] = QString::fromStdString(fmt.nashville);
-            QJsonArray alts;
-            for (size_t k = 1; k < ctx.chordResults.size(); ++k) {
-                const ChordAnalysisResult& a = ctx.chordResults[k];
-                QJsonObject ao;
-                ao[QStringLiteral("rootPc")] = a.identity.rootPc;
-                ao[QStringLiteral("quality")] = QString::fromStdString(qualityName(a.identity.quality));
-                ao[QStringLiteral("score")] = std::round(a.identity.score * 1000.0) / 1000.0;
-                alts.append(ao);
-            }
-            o[QStringLiteral("alternatives")] = alts;
-        }
-        o[QStringLiteral("keyFifths")] = ctx.keyFifths;
-        o[QStringLiteral("keyMode")] = QString::fromStdString(modeName(ctx.keyMode));
-        arr.append(o);
-    }
-    delete score;
-    return arr;
-}
-
-QJsonObject captureArm(const CorpusEntry& entry, bool useRecord)
-{
-    QJsonObject arm;
-    arm[QStringLiteral("annotation")] = captureAnnotationSurface(entry, useRecord);
-    arm[QStringLiteral("implode")] = captureImplodeSurface(entry, useRecord);
-    arm[QStringLiteral("tuning")] = captureTuningSurface(entry, useRecord);
-    arm[QStringLiteral("noteSeam")] = captureNoteSeamSurface(entry, useRecord);
-    return arm;
-}
-
-TEST(DualArmClassifiedCapture, DISABLED_EmitCapture)
-{
-    auto analysisCfg = muse::modularity::globalIoc()->resolve<
-        mu::composing::IComposingAnalysisConfiguration>("composing");
-    ASSERT_TRUE(analysisCfg) << "IComposingAnalysisConfiguration not registered";
-    analysisCfg->setUseRegionalAccumulation(true);
-    analysisCfg->setUseJointNotationRecord(false);
-
-    QJsonArray corpusArr;
-    for (const CorpusEntry& entry : kCorpus) {
-        int endTickVal = 0;
-        if (MasterScore* s = loadCorpusScore(entry)) {
-            endTickVal = endTickForMeasureCap(s, kMaxAnalysisMeasures).ticks();
-            delete s;
-        }
-        QJsonObject scoreObj;
-        scoreObj[QStringLiteral("id")] = QString::fromUtf8(entry.id);
-        scoreObj[QStringLiteral("analysisEndTick")] = endTickVal;
-        scoreObj[QStringLiteral("legacy")] = captureArm(entry, /*useRecord=*/false);
-        scoreObj[QStringLiteral("record")] = captureArm(entry, /*useRecord=*/true);
-        corpusArr.append(scoreObj);
-        std::cout << "[dual-arm capture] " << entry.id << " done" << std::endl;
-    }
-
-    QJsonObject root;
-    root[QStringLiteral("window")] =
-        QStringLiteral("[0, endTickForMeasureCap(kMaxAnalysisMeasures=16)) — the snapshot harness window");
-    root[QStringLiteral("arms")] =
-        QStringLiteral("legacy = useJointNotationRecord OFF; record = ON. Each surface captured on a fresh score.");
-    root[QStringLiteral("surfaces")] = QStringLiteral(
-        "annotation (span-seam write) | implode (chord track) | tuning (per-note cents) | noteSeam (downbeats)");
-    root[QStringLiteral("corpus")] = corpusArr;
-
-    const QString outPath = QStringLiteral(PIPELINE_SNAPSHOT_CORPUS_ROOT)
-                            + QStringLiteral("/tools/notation_seams/dualarm_capture.json");
-    QDir().mkpath(QFileInfo(outPath).absolutePath());
-    const QByteArray bytes = serializeSnapshot(root).toUtf8();
-    QFile out(outPath);
-    ASSERT_TRUE(out.open(QIODevice::WriteOnly | QIODevice::Truncate)) << out.errorString().toStdString();
-    ASSERT_EQ(out.write(bytes), static_cast<qint64>(bytes.size()));
-    out.close();
-
-    analysisCfg->setUseJointNotationRecord(false);   // explicit restore (the RAII already did per surface)
-    std::cout << "[dual-arm capture] wrote " << outPath.toStdString() << std::endl;
 }
 
 } // namespace
