@@ -22,32 +22,17 @@
 
 // ── pipeline_snapshot_tests ──────────────────────────────────────────────────
 //
-// Phase 1b safety net for the unified-pipeline refactor
-// (docs/unified_analysis_pipeline.md).  Captures current user-facing output of
-// the four analysis paths against a fixed 10-score corpus so behavior
-// preservation can be verified before, during, and after the refactor.
+// Pins the user-facing output of the notation analysis against a fixed corpus of
+// opening passages, so that a change of behavior shows as a difference.
 //
-// Paths captured per score:
-//   P1 Implode        — two complementary slices:
-//                         "implode" — the region list out of
-//                         prepareUserFacingHarmonicRegions (the input
-//                         populateChordTrack consumes).
-//                         "implodedChordTrack" — the actual chord-track
-//                         output (notes + chord-symbol annotations) read
-//                         back after running populateChordTrack on a fresh
-//                         score copy.  Added in Phase 3a to pin the
-//                         emitter side before the analyzeSection +
-//                         emitImplodedChordTrack split.
-//   P2 Annotation     — Harmony elements written by addHarmonicAnnotationsToSelection.
-//   P3 Tick-regional  — analyzeHarmonicContextAtTick at one-per-measure-downbeat
-//                       plus one-mid-measure ticks, with wasRegional flag.
-//   P4 Tick-local     — analyzeHarmonicContextLocallyAtTick (exposed in
-//                       Phase 2) at the same sample ticks as tickRegional.
-//                       Divergence A (Policy #2) is observable two ways:
-//                       tickRegional[].wasRegional=false marks a P3→P4
-//                       fallback, and tickLocal vs. tickRegional entries at
-//                       the same tick show how the two paths disagree when
-//                       both produce a result.
+// Captured per score:
+//   "implodedChordTrack" — the actual chord-track output (notes + chord-symbol
+//                          annotations) read back after running
+//                          populateChordTrack on a fresh copy of the score.
+//   "annotation"         — Harmony elements written by
+//                          addHarmonicAnnotationsToSelection.
+//   "tickRegional"       — analyzeHarmonicContextAtTick at one tick per measure
+//                          downbeat plus one mid-measure tick.
 //
 // Running:
 //   ./pipeline_snapshot_tests.exe --update-goldens   # write/refresh baselines
@@ -337,49 +322,7 @@ Fraction endTickForMeasureCap(MasterScore* score, int maxMeasures)
     return lastIncluded->endTick();
 }
 
-// ── Snapshot builders (one JSON array per path) ──────────────────────────────
-
-QJsonObject regionToImplodeEntry(const AnalyzedRegion& r)
-{
-    QJsonObject o;
-    o[QStringLiteral("tick")] = r.startTick;
-    o[QStringLiteral("durationTicks")] = r.endTick - r.startTick;
-    const int keyFifths = r.keyModeResult.keySignatureFifths;
-    o[QStringLiteral("root")]    = QString::fromStdString(rootName(r.chordResult.identity.rootPc, keyFifths));
-    o[QStringLiteral("quality")] = QString::fromStdString(qualityName(r.chordResult.identity.quality));
-    o[QStringLiteral("key")]     = QString::fromStdString(keyName(keyFifths, r.keyModeResult.mode));
-    o[QStringLiteral("mode")]    = QString::fromStdString(modeName(r.keyModeResult.mode));
-    return o;
-}
-
-// Find the region containing (or most recently preceding) a tick.
-const AnalyzedRegion* regionContaining(const std::vector<AnalyzedRegion>& regions, int tick)
-{
-    const AnalyzedRegion* best = nullptr;
-    for (const auto& r : regions) {
-        if (r.startTick <= tick && tick < r.endTick) {
-            return &r;
-        }
-        if (r.startTick <= tick) {
-            best = &r;
-        }
-    }
-    return best;
-}
-
-QJsonArray buildImplodeArray(MasterScore* score, const Fraction& endTick)
-{
-    const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-        score, Fraction(0, 1), endTick, /*excludeStaves=*/{},
-        mu::notation::HarmonicRegionGranularity::Smoothed);
-    const auto section = mu::composing::analysis::analyzeSection(
-        score, Fraction(0, 1), endTick, /*excludeStaves=*/{}, rawRegions);
-    QJsonArray arr;
-    for (const auto& r : section.regions) {
-        arr.append(regionToImplodeEntry(r));
-    }
-    return arr;
-}
+// ── Snapshot builders (one JSON array per captured output) ───────────────────
 
 // Collect (segment, Harmony*) pairs currently present inside [0, endTick).
 struct HarmonyAt {
@@ -420,8 +363,7 @@ Segment* segmentAtOrAfter(MasterScore* score, const Fraction& cappedEnd)
 }
 
 QJsonArray buildAnnotationArray(MasterScore* score,
-                                const Fraction& endTick,
-                                const std::vector<AnalyzedRegion>& regions)
+                                const Fraction& endTick)
 {
     // Snapshot our pipeline's written annotations specifically — not the
     // DCML-sourced Roman numerals that some corpus scores ship with.  The
@@ -475,13 +417,6 @@ QJsonArray buildAnnotationArray(MasterScore* score,
             text = entry.harmony->plainText().toQString();
         }
         o[QStringLiteral("text")] = text;
-        const AnalyzedRegion* reg = regionContaining(regions, entry.segment->tick().ticks());
-        if (reg) {
-            o[QStringLiteral("key")] = QString::fromStdString(
-                keyName(reg->keyModeResult.keySignatureFifths, reg->keyModeResult.mode));
-        } else {
-            o[QStringLiteral("key")] = QStringLiteral("");
-        }
         arr.append(o);
     }
 
@@ -541,43 +476,6 @@ QJsonArray buildTickRegionalArray(MasterScore* score,
         }
         o[QStringLiteral("alternatives")] = alts;
 
-        arr.append(o);
-    }
-    return arr;
-}
-
-QJsonArray buildTickLocalArray(MasterScore* score,
-                               const std::vector<SampleTick>& sampleTicks)
-{
-    // Phase 2 added a public analyzeHarmonicContextLocallyAtTick so the
-    // snapshot can pin P4 output directly.  The DCML corpus scores always
-    // have staff 0 eligible for analysis (no chord-track staves, no drumset);
-    // passing 0 as refStaff matches what resolveAnalysisReferenceStaff in
-    // notationcomposingbridge.cpp would pick anyway.
-    QJsonArray arr;
-    for (const SampleTick& s : sampleTicks) {
-        const Fraction t = Fraction::fromTicks(s.tickValue);
-        Segment* seg = score->tick2segment(t, /*first=*/true, SegmentType::ChordRest);
-        QJsonObject o;
-        o[QStringLiteral("tick")] = s.tickValue;
-        if (!seg) {
-            o[QStringLiteral("root")] = QStringLiteral("");
-            o[QStringLiteral("quality")] = QStringLiteral("");
-            o[QStringLiteral("key")] = QStringLiteral("");
-            arr.append(o);
-            continue;
-        }
-        NoteHarmonicContext ctx = mu::notation::analyzeHarmonicContextLocallyAtTick(
-            score, t, seg, /*refStaff=*/0, /*excludeStaves=*/{});
-        if (ctx.chordResults.empty()) {
-            o[QStringLiteral("root")] = QStringLiteral("");
-            o[QStringLiteral("quality")] = QStringLiteral("");
-        } else {
-            const auto& r = ctx.chordResults.front();
-            o[QStringLiteral("root")] = QString::fromStdString(rootName(r.identity.rootPc, ctx.keyFifths));
-            o[QStringLiteral("quality")] = QString::fromStdString(qualityName(r.identity.quality));
-        }
-        o[QStringLiteral("key")] = QString::fromStdString(keyName(ctx.keyFifths, ctx.keyMode));
         arr.append(o);
     }
     return arr;
@@ -745,55 +643,25 @@ QJsonArray buildImplodedChordTrackArray(const QString& corpusAbsPath, int capped
 
 // ── Snapshot assembly ────────────────────────────────────────────────────────
 
-constexpr int kSchemaVersion = 3;  // Phase 5a: keyAreas array added
-
-QJsonArray buildKeyAreasArray(const AnalyzedSection& section)
-{
-    using mu::composing::analysis::KeyArea;
-    QJsonArray arr;
-    for (const KeyArea& ka : section.keyAreas) {
-        QJsonObject o;
-        o[QStringLiteral("startTick")]  = ka.startTick;
-        o[QStringLiteral("endTick")]    = ka.endTick;
-        o[QStringLiteral("keyFifths")]  = ka.keyFifths;
-        o[QStringLiteral("mode")]       = QString::fromStdString(modeName(ka.mode));
-        o[QStringLiteral("confidence")] = std::round(ka.confidence * 1000.0) / 1000.0;
-        arr.append(o);
-    }
-    return arr;
-}
+constexpr int kSchemaVersion = 3;
 
 QJsonObject buildSnapshot(const CorpusEntry& entry, MasterScore* score)
 {
     const Fraction cappedEnd = endTickForMeasureCap(score, kMaxAnalysisMeasures);
     const auto samples = collectSampleTicks(score, kMaxAnalysisMeasures);
 
-    const auto rawRegions = mu::notation::analyzeHarmonicRhythm(
-        score, Fraction(0, 1), cappedEnd, /*excludeStaves=*/{},
-        mu::notation::HarmonicRegionGranularity::Smoothed);
-    const auto section = mu::composing::analysis::analyzeSection(
-        score, Fraction(0, 1), cappedEnd, /*excludeStaves=*/{}, rawRegions);
-
     QJsonObject snap;
     snap[QStringLiteral("score")] = QString::fromLatin1(entry.relativePath);
     snap[QStringLiteral("schemaVersion")] = kSchemaVersion;
-
-    QJsonArray implodeArr;
-    for (const auto& r : section.regions) {
-        implodeArr.append(regionToImplodeEntry(r));
-    }
-    snap[QStringLiteral("implode")] = implodeArr;
-    snap[QStringLiteral("keyAreas")] = buildKeyAreasArray(section);
 
     // Tick-sampled paths run before the annotation emitter writes Harmony
     // elements so annotation writes do not affect the regional context match
     // (analysis reads only notes, not symbols — but this ordering keeps the
     // snapshot deterministic even if future code drifts on that invariant).
     snap[QStringLiteral("tickRegional")] = buildTickRegionalArray(score, samples);
-    snap[QStringLiteral("tickLocal")] = buildTickLocalArray(score, samples);
 
     // Annotation runs last because it mutates the score with Harmony elements.
-    snap[QStringLiteral("annotation")] = buildAnnotationArray(score, cappedEnd, section.regions);
+    snap[QStringLiteral("annotation")] = buildAnnotationArray(score, cappedEnd);
 
     // implodedChordTrack reads back what populateChordTrack writes to a
     // freshly-loaded copy of the score (chord-track staves alter the original

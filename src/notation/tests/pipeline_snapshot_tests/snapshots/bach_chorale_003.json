@@ -1,830 +1,471 @@
 {
     "annotation": [
         {
-            "key": "A",
             "text": "Am",
             "tick": 0
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 0
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 0
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 0
         },
         {
-            "key": "A",
             "text": "E/B",
             "tick": 1920
         },
         {
-            "key": "A",
             "text": "V6/4",
             "tick": 1920
         },
         {
-            "key": "A",
             "text": "E/B",
             "tick": 1920
         },
         {
-            "key": "A",
             "text": "V6/4",
             "tick": 1920
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 2880
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 2880
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 2880
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 2880
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 3360
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 3360
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 3360
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 3360
         },
         {
-            "key": "A",
             "text": "G#dim/B",
             "tick": 3840
         },
         {
-            "key": "A",
             "text": "viio6",
             "tick": 3840
         },
         {
-            "key": "A",
             "text": "G#dim/B",
             "tick": 3840
         },
         {
-            "key": "A",
             "text": "viio6",
             "tick": 3840
         },
         {
-            "key": "A",
             "text": "Am/C",
             "tick": 4320
         },
         {
-            "key": "A",
             "text": "i6",
             "tick": 4320
         },
         {
-            "key": "A",
             "text": "Am/C",
             "tick": 4320
         },
         {
-            "key": "A",
             "text": "i6",
             "tick": 4320
         },
         {
-            "key": "A",
             "text": "F",
             "tick": 5280
         },
         {
-            "key": "A",
             "text": "VI",
             "tick": 5280
         },
         {
-            "key": "A",
             "text": "F",
             "tick": 5280
         },
         {
-            "key": "A",
             "text": "VI",
             "tick": 5280
         },
         {
-            "key": "A",
             "text": "Bdim/E",
             "tick": 5760
         },
         {
-            "key": "A",
             "text": "iio",
             "tick": 5760
         },
         {
-            "key": "A",
             "text": "Bdim/E",
             "tick": 5760
         },
         {
-            "key": "A",
             "text": "iio",
             "tick": 5760
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 6240
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 6240
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 6240
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 6240
         },
         {
-            "key": "A",
             "text": "Am/G#",
             "tick": 6960
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 6960
         },
         {
-            "key": "A",
             "text": "Am/G#",
             "tick": 6960
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 6960
         },
         {
-            "key": "E",
             "text": "D/F#",
             "tick": 7680
         },
         {
-            "key": "E",
             "text": "V6",
             "tick": 7680
         },
         {
-            "key": "E",
             "text": "D/F#",
             "tick": 7680
         },
         {
-            "key": "E",
             "text": "V6",
             "tick": 7680
         },
         {
-            "key": "E",
             "text": "G",
             "tick": 8160
         },
         {
-            "key": "E",
             "text": "I",
             "tick": 8160
         },
         {
-            "key": "E",
             "text": "G",
             "tick": 8160
         },
         {
-            "key": "E",
             "text": "I",
             "tick": 8160
         },
         {
-            "key": "E",
             "text": "Ebdim/F#",
             "tick": 8400
         },
         {
-            "key": "E",
             "text": "viio6",
             "tick": 8400
         },
         {
-            "key": "E",
             "text": "Ebdim/F#",
             "tick": 8400
         },
         {
-            "key": "E",
             "text": "viio6",
             "tick": 8400
         },
         {
-            "key": "E",
             "text": "Em",
             "tick": 8640
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 8640
         },
         {
-            "key": "E",
             "text": "Em",
             "tick": 8640
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 8640
         },
         {
-            "key": "E",
             "text": "B",
             "tick": 9120
         },
         {
-            "key": "E",
             "text": "V",
             "tick": 9120
         },
         {
-            "key": "E",
             "text": "B",
             "tick": 9120
         },
         {
-            "key": "E",
             "text": "V",
             "tick": 9120
         },
         {
-            "key": "E",
             "text": "[e:]",
             "tick": 9600
         },
         {
-            "key": "E",
             "text": "Em/G",
             "tick": 9600
         },
         {
-            "key": "E",
             "text": "i6",
             "tick": 9600
         },
         {
-            "key": "E",
             "text": "Em/G",
             "tick": 9600
         },
         {
-            "key": "E",
             "text": "i6",
             "tick": 9600
         },
         {
-            "key": "E",
             "text": "F#dim/C",
             "tick": 10560
         },
         {
-            "key": "E",
             "text": "iio6/4",
             "tick": 10560
         },
         {
-            "key": "E",
             "text": "F#dim/C",
             "tick": 10560
         },
         {
-            "key": "E",
             "text": "iio6/4",
             "tick": 10560
         },
         {
-            "key": "E",
             "text": "B",
             "tick": 11040
         },
         {
-            "key": "E",
             "text": "V",
             "tick": 11040
         },
         {
-            "key": "E",
             "text": "B",
             "tick": 11040
         },
         {
-            "key": "E",
             "text": "V",
             "tick": 11040
         },
         {
-            "key": "E",
             "text": "Em",
             "tick": 11520
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 11520
         },
         {
-            "key": "E",
             "text": "Em",
             "tick": 11520
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 11520
         },
         {
-            "key": "E",
             "text": "F/D",
             "tick": 11760
         },
         {
-            "key": "E",
             "text": "VI",
             "tick": 11760
         },
         {
-            "key": "E",
             "text": "F/D",
             "tick": 11760
         },
         {
-            "key": "E",
             "text": "VI",
             "tick": 11760
         },
         {
-            "key": "E",
             "text": "Am/D",
             "tick": 12240
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 12240
         },
         {
-            "key": "E",
             "text": "Am/D",
             "tick": 12240
         },
         {
-            "key": "E",
             "text": "i",
             "tick": 12240
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 12960
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 12960
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 12960
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 12960
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 13440
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 13440
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 13440
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 13440
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 14400
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 14400
         },
         {
-            "key": "A",
             "text": "E",
             "tick": 14400
         },
         {
-            "key": "A",
             "text": "V",
             "tick": 14400
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 14880
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 14880
         },
         {
-            "key": "A",
             "text": "Am",
             "tick": 14880
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 14880
         },
         {
-            "key": "A",
             "text": "Dm/G",
             "tick": 16560
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 16560
         },
         {
-            "key": "A",
             "text": "Dm/G",
             "tick": 16560
         },
         {
-            "key": "A",
             "text": "i",
             "tick": 16560
         },
         {
-            "key": "A",
             "text": "D/E",
             "tick": 17040
         },
         {
-            "key": "A",
             "text": "I",
             "tick": 17040
         },
         {
-            "key": "A",
             "text": "D/E",
             "tick": 17040
         },
         {
-            "key": "A",
             "text": "I",
             "tick": 17040
         },
         {
-            "key": "A",
             "text": "D#dim7/E",
             "tick": 18000
         },
         {
-            "key": "A",
             "text": "viio",
             "tick": 18000
         },
         {
-            "key": "A",
             "text": "D#dim7/E",
             "tick": 18000
         },
         {
-            "key": "A",
             "text": "viio",
             "tick": 18000
         },
         {
-            "key": "E",
             "text": "E",
             "tick": 18720
         },
         {
-            "key": "E",
             "text": "I",
             "tick": 18720
         },
         {
-            "key": "E",
             "text": "E",
             "tick": 18720
         },
         {
-            "key": "E",
             "text": "I",
-            "tick": 18720
-        }
-    ],
-    "implode": [
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "major",
-            "root": "E",
-            "tick": 0
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "minor",
-            "root": "A",
-            "tick": 480
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "halfDiminished",
-            "root": "G#",
-            "tick": 960
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "minor",
-            "root": "A",
-            "tick": 1440
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "major",
-            "root": "E",
-            "tick": 1920
-        },
-        {
-            "durationTicks": 1440,
-            "key": "A",
-            "mode": "harm",
-            "quality": "major",
-            "root": "E",
-            "tick": 2400
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "diminished",
-            "root": "B",
-            "tick": 3840
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "harm",
-            "quality": "minor",
-            "root": "A",
-            "tick": 4320
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "E",
-            "tick": 4800
-        },
-        {
-            "durationTicks": 960,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "F",
-            "tick": 5280
-        },
-        {
-            "durationTicks": 960,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "F",
-            "tick": 6240
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "minor",
-            "root": "A",
-            "tick": 7200
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "major",
-            "root": "D",
-            "tick": 7680
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "major",
-            "root": "D",
-            "tick": 8160
-        },
-        {
-            "durationTicks": 1440,
-            "key": "E",
-            "mode": "min",
-            "quality": "minor",
-            "root": "E",
-            "tick": 8640
-        },
-        {
-            "durationTicks": 960,
-            "key": "E",
-            "mode": "min",
-            "quality": "minor",
-            "root": "E",
-            "tick": 10080
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "major",
-            "root": "B",
-            "tick": 11040
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "minor",
-            "root": "E",
-            "tick": 11520
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "minor",
-            "root": "E",
-            "tick": 12000
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "A",
-            "tick": 12480
-        },
-        {
-            "durationTicks": 960,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "E",
-            "tick": 12960
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "A",
-            "tick": 13920
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "E",
-            "tick": 14400
-        },
-        {
-            "durationTicks": 960,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "A",
-            "tick": 14880
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "major",
-            "root": "E",
-            "tick": 15840
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "A",
-            "tick": 16320
-        },
-        {
-            "durationTicks": 960,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "D",
-            "tick": 16800
-        },
-        {
-            "durationTicks": 480,
-            "key": "A",
-            "mode": "min",
-            "quality": "minor",
-            "root": "D",
-            "tick": 17760
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "major",
-            "root": "D",
-            "tick": 18240
-        },
-        {
-            "durationTicks": 480,
-            "key": "E",
-            "mode": "min",
-            "quality": "major",
-            "root": "E",
             "tick": 18720
         }
     ],
@@ -1164,163 +805,8 @@
             "tick": 18720
         }
     ],
-    "keyAreas": [
-        {
-            "confidence": 0.32,
-            "endTick": 19200,
-            "keyFifths": 0,
-            "mode": "harm",
-            "startTick": 0
-        }
-    ],
     "schemaVersion": 3,
     "score": "tools/dcml/bach_chorales/MS3/003 Ach Gott, vom Himmel sieh darein.mscx",
-    "tickLocal": [
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "E",
-            "tick": 0
-        },
-        {
-            "key": "",
-            "quality": "",
-            "root": "",
-            "tick": 240
-        },
-        {
-            "key": "A",
-            "quality": "minor",
-            "root": "A",
-            "tick": 480
-        },
-        {
-            "key": "A",
-            "quality": "minor",
-            "root": "A",
-            "tick": 1440
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "E",
-            "tick": 2400
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "E",
-            "tick": 3360
-        },
-        {
-            "key": "A",
-            "quality": "minor",
-            "root": "A",
-            "tick": 4320
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "F",
-            "tick": 5280
-        },
-        {
-            "key": "A",
-            "quality": "augmented",
-            "root": "E",
-            "tick": 6240
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "E",
-            "tick": 6960
-        },
-        {
-            "key": "E",
-            "quality": "major",
-            "root": "D",
-            "tick": 7680
-        },
-        {
-            "key": "",
-            "quality": "",
-            "root": "",
-            "tick": 7920
-        },
-        {
-            "key": "G",
-            "quality": "major",
-            "root": "G",
-            "tick": 8160
-        },
-        {
-            "key": "G",
-            "quality": "major",
-            "root": "B",
-            "tick": 9120
-        },
-        {
-            "key": "E",
-            "quality": "minor",
-            "root": "E",
-            "tick": 10080
-        },
-        {
-            "key": "G",
-            "quality": "major",
-            "root": "B",
-            "tick": 11040
-        },
-        {
-            "key": "E",
-            "quality": "major",
-            "root": "F",
-            "tick": 12000
-        },
-        {
-            "key": "E",
-            "quality": "major",
-            "root": "E",
-            "tick": 12960
-        },
-        {
-            "key": "E",
-            "quality": "minor",
-            "root": "A",
-            "tick": 13920
-        },
-        {
-            "key": "E",
-            "quality": "minor",
-            "root": "A",
-            "tick": 14880
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "E",
-            "tick": 15840
-        },
-        {
-            "key": "A",
-            "quality": "minor",
-            "root": "D",
-            "tick": 16800
-        },
-        {
-            "key": "A",
-            "quality": "major",
-            "root": "D",
-            "tick": 17760
-        },
-        {
-            "key": "",
-            "quality": "",
-            "root": "",
-            "tick": 18480
-        }
-    ],
     "tickRegional": [
         {
             "alternatives": [

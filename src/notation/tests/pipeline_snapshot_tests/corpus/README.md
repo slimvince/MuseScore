@@ -2,8 +2,10 @@
 
 Phase 1b of the unified-pipeline refactor
 (`docs/unified_analysis_pipeline.md`). This harness pins the current
-user-facing output of paths P1 (Implode), P2 (Annotation), P3 (Tick-regional),
-and P4 (Tick-local) before Phase 2+ starts moving analysis code around.
+user-facing output: what the chord track gets (`implodedChordTrack`), what
+"add harmonic annotations" writes (`annotation`), and the note seam's reading
+at sample ticks (`tickRegional`; one per measure downbeat plus one mid-measure
+tick).
 
 All scores are linked by path into the DCML corpora that already live in
 `tools/dcml/`. Nothing is copied; if the DCML directories are ever moved, the
@@ -48,25 +50,13 @@ Brahms, Haydn, and the WTC fugues/inventions are absent from the DCML corpus
 as shipped; they would need separate fixture copies. That work is deferred —
 the substitutions above cover the same stylistic neighborhoods.
 
-## P1 Implode is captured by two complementary keys
+## The `implodedChordTrack` key
 
-The Phase 1b `implode` array records the output of
-`prepareUserFacingHarmonicRegions` — the region list that
-`populateChordTrack` consumes as input. It pins the analysis side of the
-implode path: if the shared region pipeline drifts, every chord-track-using
-piece notices.
-
-Phase 3a added a second key, `implodedChordTrack`, that records what
-`populateChordTrack` actually writes to the chord-track staves: per-segment
-`{tick, durationTicks, pitches[], harmonyText}` entries read back after the
-emitter runs on a freshly-loaded copy of the score. This pins the emitter
-side: voicing choices, harmony-name formatting, and chord-track segment
-placement all show up here.
-
-The two keys together let the Phase 3a refactor (split into `analyzeSection`
-+ `emitImplodedChordTrack`) prove byte-exact behavior preservation: the
-pre-refactor `implode` and `implodedChordTrack` arrays are the baseline that
-the post-refactor wrapper must reproduce.
+`implodedChordTrack` records what `populateChordTrack` actually writes to the
+chord-track staves: per-segment `{tick, durationTicks, pitches[], harmonyText}`
+entries read back after the emitter runs on a freshly-loaded copy of the score.
+Voicing choices, harmony-name formatting, and chord-track segment placement all
+show up here.
 
 The `implodedChordTrack` pass loads its own score copy. The implode emitter
 mutates the score (appends two staves, writes notes and Harmony elements);
@@ -74,23 +64,6 @@ running it on the same `MasterScore` as `addHarmonicAnnotationsToSelection`
 would also flip on the chord-track-priority rule and change the `annotation`
 array. Loading fresh is the simple way to keep the snapshot keys
 independent.
-
-## The `tickLocal` slot
-
-Phase 2 exposes `analyzeHarmonicContextLocallyAtTick` via
-`notationcomposingbridge.h`, and the harness now populates `tickLocal` at the
-same sample tick set as `tickRegional`. Divergence A (Policy #2) can be
-read two ways in the same snapshot:
-
-- `tickRegional[].wasRegional == false` at a tick marks a P3→P4 fallback
-  (the regional path returned no result and the bridge fell through).
-- For ticks where both `tickRegional` and `tickLocal` entries exist, the
-  two arrays encode what each path independently reports — any difference
-  between them is divergence A showing up at a tick both paths covered.
-
-Sample ticks for `tickLocal` are the same as for `tickRegional` (one per
-measure downbeat plus one mid-measure tick), so the two arrays align
-index-for-index.
 
 ## Updating the baselines
 
