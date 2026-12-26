@@ -64,7 +64,7 @@
 //     invented (no eligible note bounds it).
 //   * DETERMINISTIC + O(n log n). Same input model -> same slices, every run.
 //
-// Not wired into the analysis: its callers are the phrase-boundary view and batch_analyze's
+// Its callers are notemodel/notatedmarks (the change points) and batch_analyze's
 // --validate-slices. See cowork_layer2_slicing_design.md + cc_layer2_audit_dossier.md.
 
 #include <vector>

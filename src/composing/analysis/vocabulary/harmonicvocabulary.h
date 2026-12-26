@@ -265,8 +265,8 @@ struct Entry {
 //
 // "A span ... a contiguous run of one or more committed chords, each chord with its
 // decided function and key — the form the analysis tool produces" (spec §4). Each SpanChord
-// maps from a Layer-5 FunctionLayerOutput unit (committedIdentity → root/bass/quality/
-// extensions) + its region key (localTonicPc / localMinorMode); hand-constructible in tests.
+// holds a committed chord's root/bass/quality/extensions + its key (localTonicPc /
+// localMinorMode); hand-constructible in tests.
 struct SpanChord {
     int rootPc = -1;                                ///< committed root pitch class (0–11)
     int bassPc = -1;                                ///< committed bass pitch class (0–11); for bass-line matching

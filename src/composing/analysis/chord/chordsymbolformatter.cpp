@@ -421,7 +421,7 @@ std::string csfQualitySuffix(ChordQuality quality, bool hasMin7, bool hasMaj7, b
 
     // For Suspended4, #5 is already appended inline above (before #11/b13 to match catalog
     // ordering).  Use contains-check to avoid double-appending for all other qualities.
-    // b5 is suppressed when hasSharpFifth is true (mutually exclusive via detectExtensions).
+    // b5 is suppressed when hasSharpFifth is true (mutually exclusive).
     // Diminished/HalfDiminished are excluded: their suffix already asserts a diminished
     // fifth ("dim", "m7b5"), so appending "#5" would yield a self-contradictory symbol
     // (e.g. "m7b5#5") — mirrors the HalfDiminished guard on the b5 block below.
@@ -528,8 +528,8 @@ std::string csfDiatonicRoman(const ChordAnalysisResult& r)
     }
 
     // ── Determine 7th presence and extension level ──
-    // HalfDiminished structurally includes a minor 7th (suppressed in the flag
-    // by detectExtensions), so treat it as having a 7th for level purposes.
+    // HalfDiminished structurally includes a minor 7th (suppressed in the
+    // flag), so treat it as having a 7th for level purposes.
     const bool hasAnySeventh = hasExtension(r.identity.extensions, Extension::MinorSeventh) || hasExtension(r.identity.extensions, Extension::MajorSeventh)
                                || (hasExtension(r.identity.extensions, Extension::DiminishedSeventh) && quality == ChordQuality::Diminished)
                                || quality == ChordQuality::HalfDiminished;

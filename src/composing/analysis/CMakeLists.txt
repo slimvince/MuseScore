@@ -91,18 +91,12 @@ target_sources(composing_analysis PRIVATE
     # engravingbridge/ — the staff rule and the one pedal-tail rule
     ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/regiontonecollector.h
     ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/regiontonecollector.cpp
-    # phraseboundaryview — the single owned phrase-boundary primitive (Layer 1.5).
-    # Reads, from the notated surface alone (key-/chord-/function-agnostic), where a
-    # phrase ends: the graded surface-cue + marker model (design §4). No consumer.
-    # See cowork_phrase_boundary_design.md.
-    ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/phraseboundaryview.h
-    ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/phraseboundaryview.cpp
 
     # slicing/ — LAYER 2: the deterministic CHANGE-POINT SLICER. Enumerates the
     # constant-tonal-sonority slices over the layer-1 note model as a covering,
     # lossless, zero-interpretation FACT (boundaries at every eligible onset AND
     # release; all-rest interior spans are explicit empty slices). Read by
-    # phraseboundaryview and batch_analyze --validate-slices only. See
+    # notemodel/notatedmarks (its change points) and batch_analyze --validate-slices. See
     # cowork_layer2_slicing_design.md + cc_layer2_audit_dossier.md.
     ${CMAKE_CURRENT_LIST_DIR}/slicing/slicer.h
     ${CMAKE_CURRENT_LIST_DIR}/slicing/slicer.cpp

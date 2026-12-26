@@ -21,7 +21,7 @@
 set(MODULE_TEST composing_tests)
 
 set(MODULE_TEST_SRC
-    # Stage 1c — score-driven tests (regionanalysis_tests.cpp) need the engraving +
+    # Score-driven tests need the engraving +
     # draw modules initialised and a key/instrument/config environment, so the
     # composing test binary supplies its own SuiteEnvironment (environment.cpp)
     # plus the engraving ScoreRW utility and config mock. Mirrors engraving_tests.
@@ -64,7 +64,6 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/note_model_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/notated_marks_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/note_notated_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/phraseboundaryview_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/record_tones_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/section_record_adapter_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slicer_tests.cpp

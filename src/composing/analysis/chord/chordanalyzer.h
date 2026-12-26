@@ -97,13 +97,11 @@ struct ChordIdentity {
     /// from German +6 (has P5). Both carry SharpThirteenth when TPC data is present.
     bool naturalFifthPresent = false;
     ChordQuality quality = ChordQuality::Unknown;
-    int tiePriority = -1;     ///< Template index (E2c: used by applyHarmonicFunction
-                              ///< to match snapshot cells back to result candidates).
     uint32_t extensions = 0;  ///< Extension/alteration bitmask (see Extension enum)
 
     /// True when the bass note is a structural pedal point: it is not a chord
     /// tone of the upper-voice harmony and the upper voices produce a confident
-    /// independent chord (confidence ≥ pedalConfidenceThreshold).  When true,
+    /// independent chord.  When true,
     /// the chord label describes the upper-voice harmony, not the full sonority,
     /// and pedalBassPc identifies the sustained pedal note.
     bool isPedalPoint = false;

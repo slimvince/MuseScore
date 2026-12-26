@@ -50,9 +50,8 @@
 // never a mutation of the view; the choice rides the consumer's output provenance.
 //
 // PROFILE ELIGIBILITY (declared): a note is eligible for a PROFILE query iff it
-// passes the standard analysis-view line filter `plays && visible && staffEligible`
-// (the verified filter of the per-(staff,voice) line collapse in phraseboundaryview.cpp,
-// the Layer-1.5 per-voice-line precedent). The LOSSLESS view itself keeps EVERYTHING
+// passes the standard analysis-view line filter `plays && visible && staffEligible`.
+// The LOSSLESS view itself keeps EVERYTHING
 // (grace / non-playing / invisible / staff-ineligible notes are retained + flagged);
 // the filter is applied only at profile-query time (VL-B), never to the view.
 //

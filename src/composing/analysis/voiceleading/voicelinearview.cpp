@@ -32,8 +32,7 @@ using notemodel::NoteModel;
 
 bool isProfileEligible(const VoiceNote& n)
 {
-    // The standard analysis-view line filter (spec §5.1) — the verified filter of the
-    // per-(staff,voice) line collapse in phraseboundaryview.cpp.
+    // The standard analysis-view line filter (spec §5.1).
     return n.plays && n.visible && n.staffEligible;
 }
 
@@ -57,10 +56,9 @@ VoiceLinearView buildVoiceLinearView(const std::vector<NoteEvent>& notes)
 {
     // Bucket by (staff, voice) into lines (std::map keeps them (staff,voice)-sorted),
     // preserving the L1 build order within each line; then group runs of equal onset
-    // into one chordal event. This mirrors phraseboundaryview::collectVoiceLines
-    // (the L1 note set is onset-sorted, so each bucket is onset-ascending and same-
-    // onset members are contiguous) — but LOSSLESS: it keeps every member note, never
-    // collapsing to a single pitch.
+    // into one chordal event (the L1 note set is onset-sorted, so each bucket is
+    // onset-ascending and same-onset members are contiguous). LOSSLESS: it keeps every
+    // member note, never collapsing to a single pitch.
     std::map<std::pair<int, int>, VoiceLine> byLine;
     for (const NoteEvent& n : notes) {
         VoiceLine& line = byLine[{ n.staff, n.voice }];

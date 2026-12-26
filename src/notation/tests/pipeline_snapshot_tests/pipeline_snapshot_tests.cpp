@@ -1462,8 +1462,8 @@ static qint64 fileSizeBytes(const QString& absPath)
     return fi.exists() ? fi.size() : -1;
 }
 
-// ── Task 4b: structural-boundary evidence per score, read straight from the engraving DOM (the same
-// cues phraseboundaryview.cpp reads: fermatas, structural barlines, rehearsal marks, all-part rests).
+// ── Task 4b: structural-boundary evidence per score, read straight from the engraving DOM:
+// fermatas, structural barlines, rehearsal marks, all-part rests.
 // Returns the SORTED UNION of boundary ticks + a per-source count. All-part-rest spans are the maximal
 // gaps in the union of every note's [onset, onset+dur) interval that are >= restThresholdTicks. ──
 struct BoundaryEvidence {
