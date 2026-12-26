@@ -85,7 +85,6 @@ extern "C" __declspec(dllimport) int __stdcall TerminateProcess(void* hProcess, 
 // ── Analysis ───────────────────────────────────────────────────────────────
 #include "composing/analysis/voiceleading/voicelinearview.h"       // axis 2 VL-A --dump-vl (dormant voice-linear view)
 #include "composing/analysis/voiceleading/voiceleadingprofiles.h"  // axis 2 VL-B --dump-vl (dormant motion/interval profiles)
-#include "composing/analysis/voiceleading/textureclassifier.h"     // axis 2 VL-C --dump-vl (dormant texture classification)
 #include "composing/analysis/notemodel/note_model.h"        // Layer 2 validation: --validate-slices
 #include "composing/analysis/slicing/slicer.h"              // Layer 2 validation: --validate-slices
 #include "composing/analysis/engravingbridge/regiontonecollector.h" // staffIsEligible
@@ -398,7 +397,7 @@ static void printHelp(const std::string& prog)
         << "  --dump-vl\n"
         << "            (axis 2 / voice leading, read-only DIAGNOSTIC) Build the dormant VL-A\n"
         << "            voice-linear view, the VL-B motion & interval profiles (+ the per-sample\n"
-        << "            motion-event series), and the VL-C texture classification, and write a\n"
+        << "            motion-event series), and write a\n"
         << "            per-stem JSON side file; no analysis runs. The reducedLines block is\n"
         << "            the study-parity input (tools/compare_vl_parity.py). NO\n"
         << "            production consumer. Default OFF.\n"
@@ -729,11 +728,11 @@ static std::string runSliceValidation(const Score* score, const std::string& ste
 }
 
 // ══════════════════════════════════════════════════════════════════════════
-// AXIS 2 (VOICE LEADING) — the dormant VL-A/B/C dump (--dump-vl)
+// AXIS 2 (VOICE LEADING) — the dormant VL-A/B dump (--dump-vl)
 //
 // DIAGNOSTIC ONLY (default OFF): builds the L1 note model, the VL-A
-// voice-linear view, the VL-B motion & interval profiles (+ the per-sample motion-
-// event series), and the VL-C texture classification, and writes a per-stem JSON side
+// voice-linear view and the VL-B motion & interval profiles (+ the per-sample motion-
+// event series), and writes a per-stem JSON side
 // file; main() returns immediately after. The `reducedLines` block is the View-A/B input the C++ built (top-
 // note per eligible event) — the study-parity harness (tools/compare_vl_parity.py)
 // feeds it through voiceleading.py `vl_profile` / voiceleading2.py `vl_profile_B` and
@@ -763,8 +762,6 @@ static std::string runVlDump(const Score* score, const std::string& stem,
     const vl::MotionProfile motion = vl::computeMotionProfile(view, &motionEvents);
     const vl::IntervalProfile interval = vl::computeIntervalProfileAggregate(view);
     const std::vector<vl::ReducedLine> reduced = vl::reducedOnsetSeries(view);
-    const vl::VoiceLeadingSpan span =
-        vl::classifyTexture(motion, interval, model.loadedStart(), model.loadedEnd());
 
     auto motionTypeName = [](vl::MotionType t) -> const char* {
         switch (t) {
@@ -772,25 +769,6 @@ static std::string runVlDump(const Score* score, const std::string& stem,
         case vl::MotionType::Similar:  return "similar";
         case vl::MotionType::Contrary: return "contrary";
         case vl::MotionType::Oblique:  return "oblique";
-        }
-        return "?";
-    };
-    auto classNameOf = [](vl::TextureClass c) -> const char* {
-        switch (c) {
-        case vl::TextureClass::Contrapuntal:        return "Contrapuntal";
-        case vl::TextureClass::HomophonicClassical: return "HomophonicClassical";
-        case vl::TextureClass::HomophonicPianistic: return "HomophonicPianistic";
-        case vl::TextureClass::ModerateMixed:       return "ModerateMixed";
-        }
-        return "?";
-    };
-    auto reasonName = [](vl::AbstentionReason r) -> const char* {
-        switch (r) {
-        case vl::AbstentionReason::None:          return "none";
-        case vl::AbstentionReason::NoPair:        return "no-pair";
-        case vl::AbstentionReason::TooFewSamples: return "too-few-samples";
-        case vl::AbstentionReason::LowMargin:     return "low-margin";
-        case vl::AbstentionReason::LowFit:        return "low-fit";
         }
         return "?";
     };
@@ -842,23 +820,8 @@ static std::string runVlDump(const Score* score, const std::string& stem,
            << "\", \"before\": " << me.harmonicIntervalBefore
            << ", \"after\": " << me.harmonicIntervalAfter << " }";
     }
-    os << (motionEvents.empty() ? "],\n" : "\n  ],\n");
+    os << (motionEvents.empty() ? "]\n" : "\n  ]\n");
 
-    os << "  \"textureClass\": { \"committed\": \"" << classNameOf(span.committed)
-       << "\", \"confidence\": " << span.confidence
-       << ", \"abstained\": " << (span.abstained ? "true" : "false")
-       << ", \"reason\": \"" << reasonName(span.reason) << "\""
-       << ", \"motionSampleCount\": " << span.motionSampleCount
-       << ", \"clippedBySelectionEdge\": " << (span.clippedBySelectionEdge ? "true" : "false")
-       << ", \"cueDenied\": " << (span.cueDenied ? "true" : "false")
-       << ", \"ranked\": [";
-    for (size_t i = 0; i < span.ranked.size(); ++i) {
-        const vl::ClassFit& cf = span.ranked[i];
-        os << (i == 0 ? "" : ", ") << "{ \"cls\": \"" << classNameOf(cf.cls)
-           << "\", \"distance\": " << cf.distance << ", \"fit\": " << cf.fit
-           << ", \"weight\": " << cf.weight << " }";
-    }
-    os << "] }\n";
     os << "}\n";
     return os.str();
 }
@@ -3440,8 +3403,8 @@ int main(int argc, char* argv[])
         return written ? (ok ? 0 : 2) : 1;
     }
 
-    // ── Axis 2 (voice leading) — the VL-A/B/C dump (--dump-vl) ──
-    // DIAGNOSTIC ONLY: builds the note model + VL-A/B/C and writes a per-stem JSON side file; no
+    // ── Axis 2 (voice leading) — the VL-A/B dump (--dump-vl) ──
+    // DIAGNOSTIC ONLY: builds the note model + VL-A/B and writes a per-stem JSON side file; no
     // analysis runs. See runVlDump().
     if (dumpVl) {
         std::set<size_t> excludeStaves;

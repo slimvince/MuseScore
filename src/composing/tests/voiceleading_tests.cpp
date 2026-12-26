@@ -28,32 +28,22 @@
 //   VL-B §5.2/§0 — the four motion types + both-static drop + holds + chordal
 //     reduction (hand fixtures, oracle by construction) + the §15-2 SEMITONE-EXACT
 //     parallel convention; interval histogram bins + repeat/step/leap rates.
-//   VL-C §5.3 — buildFeature order; at-centroid / margin-floor / fit-floor / no-pair /
-//     too-few abstention; ranked-list completeness + ordering + weights; squash [0,1];
-//     determinism.
-//   VL-C requester §8 — whole-score inertness, must-fire, must-not-fire (cue cleared),
-//     hard-bound denial provenance, termination, determinism.
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
-#include <array>
-#include <cmath>
 #include <vector>
 
 #include "engraving/dom/masterscore.h"
-#include "engraving/types/fraction.h"
 #include "engraving/tests/utils/scorerw.h"
 
 #include "composing/analysis/notemodel/note_model.h"
 #include "composing/analysis/voiceleading/voicelinearview.h"
 #include "composing/analysis/voiceleading/voiceleadingprofiles.h"
-#include "composing/analysis/voiceleading/textureclassifier.h"
 
 using namespace mu::composing::analysis::voiceleading;
 using mu::composing::analysis::notemodel::NoteEvent;
 using mu::composing::analysis::notemodel::NoteModel;
-using mu::engraving::Fraction;
 using mu::engraving::MasterScore;
 using mu::engraving::ScoreRW;
 
@@ -357,193 +347,9 @@ TEST(VoiceLeadingProfilesB, IntervalProfileDefinedThreshold)
     EXPECT_DOUBLE_EQ(ip.step, 1.0);
 }
 
-// ════════════════════════════════ VL-C ════════════════════════════════════════
-
-namespace {
-
-// The 20-d feature whose z-score equals class k's reference centroid (an at-centroid
-// sample): feat = mean + std * centroidZ[k].
-std::array<double, kVlFeatureDim> featForClass(int k)
-{
-    std::array<double, kVlFeatureDim> f{};
-    for (std::size_t d = 0; d < kVlFeatureDim; ++d) {
-        f[d] = kVlRefMean[d] + kVlRefStd[d] * kVlRefCentroidZ[static_cast<std::size_t>(k)][d];
-    }
-    return f;
-}
-
-// Split a raw 20-d feature into a (defined) motion + interval profile pair.
-void featToProfiles(const std::array<double, kVlFeatureDim>& f, MotionProfile& m, IntervalProfile& iv,
-                    int samples = 100)
-{
-    for (int k = 0; k < 13; ++k) { iv.hist[static_cast<std::size_t>(k)] = f[static_cast<std::size_t>(k)]; }
-    iv.repeat = f[13]; iv.step = f[14]; iv.leap = f[15];
-    iv.intervalCount = samples; iv.defined = true;
-    m.parallel = f[16]; m.similar = f[17]; m.contrary = f[18]; m.oblique = f[19];
-    m.sampleCount = samples; m.eligibleVoiceCount = 2; m.voicePairCount = 1; m.defined = true;
-}
-
-} // namespace
-
-// §5.3 — the 20-d feature is interval(16) then motion(4), in the reference order.
-TEST(VoiceLeadingClassifierC, BuildFeatureOrder)
-{
-    MotionProfile m; IntervalProfile iv;
-    for (int k = 0; k < 13; ++k) { iv.hist[static_cast<std::size_t>(k)] = 0.1 * k; }
-    iv.repeat = 1.0; iv.step = 2.0; iv.leap = 3.0;
-    m.parallel = 4.0; m.similar = 5.0; m.contrary = 6.0; m.oblique = 7.0;
-    const std::array<double, kVlFeatureDim> f = buildFeature(m, iv);
-    EXPECT_DOUBLE_EQ(f[0], 0.0); EXPECT_DOUBLE_EQ(f[12], 1.2);
-    EXPECT_DOUBLE_EQ(f[13], 1.0); EXPECT_DOUBLE_EQ(f[14], 2.0); EXPECT_DOUBLE_EQ(f[15], 3.0);
-    EXPECT_DOUBLE_EQ(f[16], 4.0); EXPECT_DOUBLE_EQ(f[17], 5.0);
-    EXPECT_DOUBLE_EQ(f[18], 6.0); EXPECT_DOUBLE_EQ(f[19], 7.0);
-}
-
-// §5.3 — an at-centroid feature commits to that class with a healthy margin; the full
-// ranked list of ALL four classes is carried, fit-descending, weights summing to 1.
-TEST(VoiceLeadingClassifierC, AtCentroidCommitsAndRanksAll)
-{
-    for (int k = 0; k < kVlTextureClassCount; ++k) {
-        MotionProfile m; IntervalProfile iv;
-        featToProfiles(featForClass(k), m, iv);
-        const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-        EXPECT_FALSE(s.abstained) << "class " << k;
-        EXPECT_EQ(static_cast<int>(s.committed), k);
-        EXPECT_EQ(s.reason, AbstentionReason::None);
-        ASSERT_EQ(s.ranked.size(), 4u);
-        EXPECT_EQ(static_cast<int>(s.ranked.front().cls), k);
-        EXPECT_NEAR(s.ranked.front().fit, 1.0, 1e-6);           // distance ~0 -> fit ~1
-        // fit-descending
-        for (std::size_t i = 1; i < s.ranked.size(); ++i) {
-            EXPECT_GE(s.ranked[i - 1].fit, s.ranked[i].fit);
-        }
-        // weights sum to 1
-        double wsum = 0.0;
-        for (const ClassFit& cf : s.ranked) { wsum += cf.weight; }
-        EXPECT_NEAR(wsum, 1.0, 1e-9);
-        // confidence in [0,1]
-        EXPECT_GE(s.confidence, 0.0);
-        EXPECT_LE(s.confidence, 1.0);
-        EXPECT_GT(s.confidence, kVlMarginFloorDefault);
-    }
-}
-
-// §5.3 — the MARGIN FLOOR: a near-tie (the midpoint of the two nearest centroids)
-// abstains LowMargin while STILL carrying the full ranked list.
-TEST(VoiceLeadingClassifierC, MarginFloorAbstainsNearTie)
-{
-    // midpoint of HomophonicClassical(1) and HomophonicPianistic(2) — the closest pair.
-    std::array<double, kVlFeatureDim> f{};
-    for (std::size_t d = 0; d < kVlFeatureDim; ++d) {
-        const double zmid = 0.5 * (kVlRefCentroidZ[1][d] + kVlRefCentroidZ[2][d]);
-        f[d] = kVlRefMean[d] + kVlRefStd[d] * zmid;
-    }
-    MotionProfile m; IntervalProfile iv;
-    featToProfiles(f, m, iv);
-    const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-    EXPECT_TRUE(s.abstained);
-    EXPECT_EQ(s.reason, AbstentionReason::LowMargin);
-    ASSERT_EQ(s.ranked.size(), 4u);                            // zero information loss
-    EXPECT_LT(s.confidence, kVlMarginFloorDefault);
-    EXPECT_GE(s.ranked.front().fit, kVlFitFloorDefault);       // not a fit-floor case
-}
-
-// §5.3 — the FIT FLOOR: a feature far from ALL reference centroids abstains LowFit
-// (resembles no class) rather than being forced to its nearest.
-TEST(VoiceLeadingClassifierC, FitFloorAbstainsFarFromAll)
-{
-    std::array<double, kVlFeatureDim> f{};
-    for (std::size_t d = 0; d < kVlFeatureDim; ++d) {
-        f[d] = kVlRefMean[d] + kVlRefStd[d] * 100.0;           // z ~ 100 in every dim
-    }
-    MotionProfile m; IntervalProfile iv;
-    featToProfiles(f, m, iv);
-    const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-    EXPECT_TRUE(s.abstained);
-    EXPECT_EQ(s.reason, AbstentionReason::LowFit);
-    ASSERT_EQ(s.ranked.size(), 4u);
-    EXPECT_LT(s.ranked.front().fit, kVlFitFloorDefault);
-}
-
-// §5.3 — a single-voice selection has no voice pairs -> NO-PAIR abstention (never
-// interval-only classification, v1). No ranked list is produced.
-TEST(VoiceLeadingClassifierC, NoPairAbstains)
-{
-    MotionProfile m; m.eligibleVoiceCount = 1;                 // < 2 voices
-    IntervalProfile iv; iv.defined = true; iv.intervalCount = 20;
-    const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-    EXPECT_TRUE(s.abstained);
-    EXPECT_EQ(s.reason, AbstentionReason::NoPair);
-    EXPECT_TRUE(s.ranked.empty());
-}
-
-// §5.3 — the EVIDENTIAL FLOOR / undefined interval profile -> TooFewSamples.
-TEST(VoiceLeadingClassifierC, TooFewSamplesAbstains)
-{
-    {   // motion below the evidential floor
-        MotionProfile m; m.eligibleVoiceCount = 2; m.sampleCount = 3; m.defined = false;
-        IntervalProfile iv; iv.defined = true; iv.intervalCount = 20;
-        const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-        EXPECT_TRUE(s.abstained);
-        EXPECT_EQ(s.reason, AbstentionReason::TooFewSamples);
-    }
-    {   // interval half undefined
-        MotionProfile m; m.eligibleVoiceCount = 2; m.sampleCount = 100; m.defined = true;
-        IntervalProfile iv; iv.defined = false; iv.intervalCount = 3;
-        const VoiceLeadingSpan s = classifyTexture(m, iv, 0, 1920);
-        EXPECT_TRUE(s.abstained);
-        EXPECT_EQ(s.reason, AbstentionReason::TooFewSamples);
-    }
-}
-
-// Determinism: identical input -> byte-identical output, twice.
-TEST(VoiceLeadingClassifierC, Deterministic)
-{
-    MotionProfile m; IntervalProfile iv;
-    featToProfiles(featForClass(0), m, iv);
-    const VoiceLeadingSpan a = classifyTexture(m, iv, 0, 1920);
-    const VoiceLeadingSpan b = classifyTexture(m, iv, 0, 1920);
-    EXPECT_EQ(a.committed, b.committed);
-    EXPECT_DOUBLE_EQ(a.confidence, b.confidence);
-    ASSERT_EQ(a.ranked.size(), b.ranked.size());
-    for (std::size_t i = 0; i < a.ranked.size(); ++i) {
-        EXPECT_DOUBLE_EQ(a.ranked[i].fit, b.ranked[i].fit);
-        EXPECT_EQ(a.ranked[i].cls, b.ranked[i].cls);
-    }
-}
-
-// ═══════════════════════════ VL-C requester (§8) ══════════════════════════════
-
-// §8 — WHOLE-SCORE INERTNESS: selection == score -> no cue can fire (loaded edges ARE
-// the score bounds); the extending classify equals the direct classify, no truncation.
-TEST(VoiceLeadingRequester, WholeScoreInert)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/pb_chorale.mscx");
-    ASSERT_NE(score, nullptr);
-    const NoteModel whole = NoteModel::build(score);
-
-    VlExtensionParams ext; ext.enableExtension = true;
-    const VoiceLeadingSpan s = classifySelectionExtending(
-        whole, whole.scoreStart(), whole.scoreEnd(), {}, ext);
-
-    const VoiceLinearView v = buildVoiceLinearView(whole);
-    const MotionProfile m = computeMotionProfile(v, nullptr);
-    const IntervalProfile iv = computeIntervalProfileAggregate(v);
-    const VoiceLeadingSpan direct = classifyTexture(m, iv, whole.scoreStart(), whole.scoreEnd());
-
-    EXPECT_EQ(s.committed, direct.committed);
-    EXPECT_EQ(s.abstained, direct.abstained);
-    EXPECT_DOUBLE_EQ(s.confidence, direct.confidence);
-    EXPECT_FALSE(s.clippedBySelectionEdge);
-    EXPECT_FALSE(s.cueDenied);
-    EXPECT_EQ(s.evidenceStartTick, whole.scoreStart());
-    EXPECT_EQ(s.evidenceEndTick, whole.scoreEnd());
-    delete score;
-}
-
-// A realistic chorale end-to-end: a 4-voice chorale classifies with >= 2 eligible
-// voices and a defined motion profile (the axis runs on notated voices, §4).
-TEST(VoiceLeadingRequester, ChoraleEndToEnd)
+// A realistic chorale end-to-end: a 4-voice chorale gives >= 2 eligible voices and
+// a defined motion profile (the axis runs on notated voices, §4).
+TEST(VoiceLeadingProfilesB, ChoraleEndToEnd)
 {
     MasterScore* score = ScoreRW::readScore(u"data/pb_chorale.mscx");
     ASSERT_NE(score, nullptr);
@@ -552,104 +358,5 @@ TEST(VoiceLeadingRequester, ChoraleEndToEnd)
     const MotionProfile m = computeMotionProfile(v, nullptr);
     EXPECT_GE(m.eligibleVoiceCount, 2);
     EXPECT_GT(m.sampleCount, 0);
-    delete score;
-}
-
-// §8 — MUST-FIRE: a short mid-piece selection forced below the evidential floor drives
-// the requester to grow the loaded (evidence) span beyond the selection. Output range
-// stays the SELECTION (§2 invariant).
-TEST(VoiceLeadingRequester, MustFireGrowsEvidence)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/reachback_anchor.mscx");
-    ASSERT_NE(score, nullptr);
-    const int selStart = 5760, selEnd = 7680;                 // bars 4-5 (Division 480, 4/4)
-    const NoteModel model = NoteModel::build(score, selStart, selEnd);
-
-    TextureClassifierParams p; p.evidentialFloor = 1000000;   // force perpetual starvation
-    VlExtensionParams ext; ext.enableExtension = true; ext.maxSteps = 8;
-    ext.incrementBars = 2; ext.ticksPerBar = 1920;
-    const VoiceLeadingSpan s = classifySelectionExtending(model, selStart, selEnd, p, ext);
-
-    EXPECT_TRUE(s.evidenceEndTick > selEnd || s.evidenceStartTick < selStart);   // grew
-    EXPECT_EQ(s.startTick, selStart);                          // output = selection
-    EXPECT_EQ(s.endTick, selEnd);
-    delete score;
-}
-
-// §8 — MUST-NOT-FIRE: when the cue cannot fire (evidential floor 0), no extension
-// happens — the evidence span equals the selection and nothing is denied.
-TEST(VoiceLeadingRequester, MustNotFireWhenCueCleared)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/reachback_anchor.mscx");
-    ASSERT_NE(score, nullptr);
-    const int selStart = 5760, selEnd = 7680;
-    const NoteModel model = NoteModel::build(score, selStart, selEnd);
-
-    TextureClassifierParams p; p.evidentialFloor = 0;         // sampleCount < 0 never -> cue clears
-    VlExtensionParams ext; ext.enableExtension = true; ext.maxSteps = 8;
-    const VoiceLeadingSpan s = classifySelectionExtending(model, selStart, selEnd, p, ext);
-
-    EXPECT_EQ(s.evidenceStartTick, selStart);
-    EXPECT_EQ(s.evidenceEndTick, selEnd);
-    EXPECT_FALSE(s.cueDenied);
-    delete score;
-}
-
-// §8 — HARD-BOUND DENIAL: perpetual starvation + a tiny step cap -> the loop stops at
-// the hard bound with the cue still active and unloaded context remaining, so the
-// output carries cue-denied + clipped provenance (honest truncation).
-TEST(VoiceLeadingRequester, HardBoundDenialProvenance)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/reachback_anchor.mscx");
-    ASSERT_NE(score, nullptr);
-    const int selStart = 5760, selEnd = 7680;
-    const NoteModel model = NoteModel::build(score, selStart, selEnd);
-
-    TextureClassifierParams p; p.evidentialFloor = 1000000;   // never satisfiable
-    VlExtensionParams ext; ext.enableExtension = true; ext.maxSteps = 1;
-    ext.incrementBars = 1; ext.ticksPerBar = 1920;            // one small step, far from bounds
-    const VoiceLeadingSpan s = classifySelectionExtending(model, selStart, selEnd, p, ext);
-
-    EXPECT_TRUE(s.cueDenied);
-    EXPECT_TRUE(s.clippedBySelectionEdge);
-    EXPECT_TRUE(s.evidenceEndTick > selEnd || s.evidenceStartTick < selStart);   // one step happened
-    delete score;
-}
-
-// §8 — DORMANT default (extension OFF): the requester never calls extend(); a starved
-// mid-piece selection carries clipped provenance but no growth and no denial.
-TEST(VoiceLeadingRequester, ExtensionOffNoGrowth)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/reachback_anchor.mscx");
-    ASSERT_NE(score, nullptr);
-    const int selStart = 5760, selEnd = 7680;
-    const NoteModel model = NoteModel::build(score, selStart, selEnd);
-
-    TextureClassifierParams p; p.evidentialFloor = 1000000;
-    VlExtensionParams ext;                                     // enableExtension defaults OFF
-    const VoiceLeadingSpan s = classifySelectionExtending(model, selStart, selEnd, p, ext);
-
-    EXPECT_EQ(s.evidenceStartTick, selStart);
-    EXPECT_EQ(s.evidenceEndTick, selEnd);
-    EXPECT_FALSE(s.cueDenied);                                 // no request was made
-    delete score;
-}
-
-// Determinism of the requester: identical inputs -> identical result (byte-same fields).
-TEST(VoiceLeadingRequester, Deterministic)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/reachback_anchor.mscx");
-    ASSERT_NE(score, nullptr);
-    const int selStart = 5760, selEnd = 7680;
-    const NoteModel model = NoteModel::build(score, selStart, selEnd);
-    TextureClassifierParams p; p.evidentialFloor = 1000000;
-    VlExtensionParams ext; ext.enableExtension = true; ext.maxSteps = 3;
-    const VoiceLeadingSpan a = classifySelectionExtending(model, selStart, selEnd, p, ext);
-    const VoiceLeadingSpan b = classifySelectionExtending(model, selStart, selEnd, p, ext);
-    EXPECT_EQ(a.committed, b.committed);
-    EXPECT_EQ(a.abstained, b.abstained);
-    EXPECT_EQ(a.evidenceStartTick, b.evidenceStartTick);
-    EXPECT_EQ(a.evidenceEndTick, b.evidenceEndTick);
-    EXPECT_EQ(a.cueDenied, b.cueDenied);
     delete score;
 }

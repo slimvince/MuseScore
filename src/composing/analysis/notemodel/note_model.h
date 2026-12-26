@@ -314,35 +314,20 @@ private:
 //
 // Construct with build(): either over the whole score (the degenerate, batch
 // path — byte-identical to before this API existed) or over a SELECTION span,
-// which retains only the notes that sound within the loaded span. The loaded
-// span can then be grown by extend() (the bounded-context supplier API — see
-// cowork_bounded_context_design.md / cowork_layer1_extend_design.md).
-//
-// Three spans (cowork_bounded_context_design.md §2):
-//   * selection span  — what was asked for; the OUTPUT span (fixed at build).
-//   * loaded span      — what is currently held; starts == selection, GROWS by
-//     extend() (append-only). selection ⊆ loaded ⊆ score.
-//   * score            — the whole piece; the hard outer bound extend() clamps at.
+// which retains only the notes that sound within that span, the loaded span.
 //
 // Notes are stored in build order: ascending onset tick, then staff, then voice,
 // then chord-note order. The model retains a borrowed pointer to its source Score
-// (the derived views need it for beat weights / pedal windows / measure lookups,
-// and the interim extend() re-walks it); the Score must outlive the model.
+// (the consumers need it for beat weights / pedal windows / measure lookups);
+// the Score must outlive the model.
 //
-// THE WALK IS THE LOADED SPAN'S: build() and extend() read the measures the loaded
+// THE WALK IS THE LOADED SPAN'S: build() reads the measures the loaded
 // span touches and no others. A note sounding into the span from an earlier measure
 // can only be the start of a tied chain, since a written note ends inside its own
-// measure; it is reached from its continuation inside the walk, by the tie. extend()
-// walks its new loaded span afresh and rebuilds the static index (an incremental one
-// is not built): the result is that of a fresh build over the enlarged span. Its one
-// caller is textureclassifier.cpp, which no production path reaches.
+// measure; it is reached from its continuation inside the walk, by the tie.
 class NoteModel
 {
 public:
-    /// Direction of an extend() — earlier (toward the score start) or later
-    /// (toward the score end) in time.
-    enum class Direction { Earlier, Later };
-
     /// Read the WHOLE score ONCE into the lossless note model (the degenerate
     /// selection = score). Walks every staff, voice, and segment (and grace
     /// notes), resolving tied groups into single spans and annotating each note.
@@ -355,18 +340,8 @@ public:
     /// touches and retains the notes whose span OVERLAPS the loaded span
     /// (`onset < loadedEnd && release > loadedStart` — this captures notes that
     /// started before loadedStart and sustain into the span). Records the loaded
-    /// span and the selection span (== the same range at build time). Ticks.
+    /// span. Ticks.
     static NoteModel build(const mu::engraving::Score* sc, int loadedStart, int loadedEnd);
-
-    /// Grow the LOADED span by `amountTicks` in direction `dir`, clamped at the
-    /// score start/end, then re-derive the retained notes (a fresh walk of the
-    /// new loaded span) and rebuild the index. Exactly ONE step — does not loop and
-    /// never evaluates any stop/convergence condition (the caller's job).
-    /// Append-only (never shrinks the loaded span or drops a retained note).
-    /// A non-positive amount, or a request for an already-covered span, is a
-    /// no-op. Sets boundaryReached() to whether the clamp at the score boundary
-    /// was hit this step. Ticks (Architectural Layer 1 is unit-blind).
-    void extend(Direction dir, int amountTicks);
 
     const mu::engraving::Score* score() const { return m_score; }
     const std::vector<NoteEvent>& notes() const { return m_notes; }
@@ -379,16 +354,6 @@ public:
 
     int  loadedStart() const { return m_loadedStart; }
     int  loadedEnd() const { return m_loadedEnd; }
-    int  selectionStart() const { return m_selectionStart; }
-    int  selectionEnd() const { return m_selectionEnd; }
-    /// Structural score bounds — the hard clamps extend() can never pass. A loaded edge
-    /// equal to these IS the score boundary (nothing more to load in that direction); a
-    /// loaded edge strictly inside them is a selection edge with unloaded context beyond it
-    /// (cowork_bounded_context_design.md §2/§3 — "not loaded" vs "score starts/ends here").
-    int  scoreStart() const { return m_scoreStart; }
-    int  scoreEnd() const { return m_scoreEnd; }
-    /// Whether the most recent extend() clamped at the score start/end.
-    bool boundaryReached() const { return m_boundaryReached; }
 
     /// All notes whose span overlaps the half-open range [t0, t1):
     /// `onset < t1 && release > t0`. No horizon. Result preserves build order
@@ -401,22 +366,18 @@ public:
 
 private:
     /// Walk the measures of the current loaded span [m_loadedStart, m_loadedEnd),
-    /// retain the notes whose span overlaps it, and (re-)build the index. Used by both
-    /// build(sc,lo,hi) and extend() — one walk path, no duplication.
-    void rebuildForLoadedSpan();
+    /// retain the notes whose span overlaps it, and build the index. Called by build(sc,lo,hi).
+    void buildForLoadedSpan();
 
     const mu::engraving::Score* m_score = nullptr;
     std::vector<NoteEvent> m_notes;  ///< Sorted by onset (ascending, stable build order).
     std::vector<NotatedNote> m_notated;  ///< The additive tie-UNRESOLVED notated notes (same build order).
     NoteQueryIndex m_index;          ///< Onset/overlap query index over m_notes (built in build()).
 
-    int  m_loadedStart = 0;          ///< Current loaded-span start tick (grows down via extend Earlier).
-    int  m_loadedEnd = 0;            ///< Current loaded-span end tick (grows up via extend Later).
-    int  m_selectionStart = 0;       ///< Selection-span start tick (the OUTPUT span; fixed at build).
-    int  m_selectionEnd = 0;         ///< Selection-span end tick (fixed at build).
-    int  m_scoreStart = 0;           ///< Score start tick — the hard lower clamp for extend().
-    int  m_scoreEnd = 0;             ///< Score end tick — the hard upper clamp for extend().
-    bool m_boundaryReached = false;  ///< Whether the most recent extend() hit a score boundary.
+    int  m_loadedStart = 0;          ///< Loaded-span start tick.
+    int  m_loadedEnd = 0;            ///< Loaded-span end tick.
+    int  m_scoreStart = 0;           ///< Score start tick.
+    int  m_scoreEnd = 0;             ///< Score end tick.
 };
 
 } // namespace mu::composing::analysis::notemodel

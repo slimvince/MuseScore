@@ -527,11 +527,8 @@ TEST(Composing_NoteModelTests, IDX4_EmptyModel_QueriesReturnEmpty)
     EXPECT_TRUE(model.onsetIn(100, 0).empty());
 }
 
-// ── Layer-1 / Phase 1a — build-over-a-selection + extend (the bounded-context
-// supplier API). Designs: cowork_layer1_extend_design.md /
-// cowork_bounded_context_design.md. These guard the §3 invariants: degenerate
-// byte-identity, build-then-extend equivalence, append-only, onset-sort,
-// idempotent extend, boundary clamp + report, sustained-in capture, index≡scan.
+// ── Layer-1 — build over a selection. These guard: degenerate byte-identity,
+// onset-sort, sustained-in capture, index≡scan.
 
 namespace {
 
@@ -544,9 +541,7 @@ bool eventsEqual(const NEvent& a, const NEvent& b)
            && a.staffEligible == b.staffEligible;
 }
 
-// Two models hold the SAME notes (count, order, every field). Selection span is
-// deliberately NOT compared — by design it is fixed at build and differs between
-// "build(X)" and "build(A) then extend to X" (§2 selection ⊆ loaded).
+// Two models hold the SAME notes (count, order, every field).
 void expectSameNotes(const NoteModel& a, const NoteModel& b)
 {
     ASSERT_EQ(a.notes().size(), b.notes().size()) << "note count differs";
@@ -572,7 +567,7 @@ void expectSameQueries(const NoteModel& a, const NoteModel& b, int t0, int t1)
     }
 }
 
-// Onset-sorted ascending (the build-order invariant; must survive every extend).
+// Onset-sorted ascending (the build-order invariant).
 bool onsetSorted(const NoteModel& m)
 {
     for (std::size_t i = 1; i < m.notes().size(); ++i) {
@@ -604,9 +599,7 @@ TEST(Composing_NoteModelTests, EXT1_DegenerateBuild_RetainsAllNotes)
         expectSameNotes(full, everything);
         EXPECT_FALSE(full.notes().empty()) << "fixture has no notes";
         EXPECT_TRUE(onsetSorted(full));
-        // Loaded span == selection span == the structural score span.
-        EXPECT_EQ(full.loadedStart(), full.selectionStart());
-        EXPECT_EQ(full.loadedEnd(), full.selectionEnd());
+        // Loaded span == the structural score span.
         EXPECT_LE(full.loadedStart(), full.notes().front().onset);
         EXPECT_GT(full.loadedEnd(), full.notes().back().onset);
 
@@ -622,185 +615,6 @@ TEST(Composing_NoteModelTests, EXT1_DegenerateBuild_RetainsAllNotes)
         }
         delete score;
     }
-}
-
-// EXT2 — build-then-extend equivalence to the whole score + determinism in the
-// step granularity. A sub-selection extended (both directions) until it reaches
-// the score boundary yields a model IDENTICAL (notes, order, loaded span, query
-// answers) to the whole-score build — and reaching it in one big step or many
-// small steps gives the same model (§3 invariant 2; §8 determinism).
-TEST(Composing_NoteModelTests, EXT2_BuildThenExtendToFull_EqualsWholeScore)
-{
-    std::mt19937 rng(0xB10C5u);
-    for (const char16_t* path : kAllNmFixtures) {
-        MasterScore* score = ScoreRW::readScore(path);
-        ASSERT_TRUE(score) << "missing fixture";
-
-        const NoteModel full = NoteModel::build(score);
-        const int s = full.loadedStart();
-        const int e = full.loadedEnd();
-        const int span = e - s;
-        ASSERT_GT(span, 0);
-        if (span < 8) { delete score; continue; }  // too short to sub-select; not seen in practice
-        // An interior sub-selection (well inside the score).
-        const int a0 = s + span / 4;
-        const int a1 = e - span / 4;
-        ASSERT_LT(a0, a1) << "fixture too short to sub-select";
-
-        // (a) one big step each direction → clamps at both boundaries.
-        {
-            NoteModel sel = NoteModel::build(score, a0, a1);
-            sel.extend(NoteModel::Direction::Earlier, span * 4);
-            EXPECT_TRUE(sel.boundaryReached());
-            sel.extend(NoteModel::Direction::Later, span * 4);
-            EXPECT_TRUE(sel.boundaryReached());
-            EXPECT_EQ(sel.loadedStart(), s);
-            EXPECT_EQ(sel.loadedEnd(), e);
-            EXPECT_TRUE(onsetSorted(sel));
-            expectSameNotes(sel, full);
-            // selection span is the original (a0,a1) — evidence vs output (§2).
-            EXPECT_EQ(sel.selectionStart(), a0);
-            EXPECT_EQ(sel.selectionEnd(), a1);
-
-            int maxRel = INT_MIN;
-            for (const NEvent& ev : full.notes()) {
-                maxRel = std::max(maxRel, ev.release);
-            }
-            std::uniform_int_distribution<int> dist(s - 480, maxRel + 480);
-            for (int k = 0; k < 100; ++k) {
-                const int x = dist(rng), y = dist(rng);
-                expectSameQueries(sel, full, std::min(x, y), std::max(x, y));
-            }
-        }
-        // (b) many small steps each direction → identical final model.
-        {
-            NoteModel sel = NoteModel::build(score, a0, a1);
-            const int step = std::max(1, span / 7);
-            std::size_t prevCount = sel.notes().size();
-            for (int guard = 0; guard < 10000 && !sel.boundaryReached(); ++guard) {
-                sel.extend(NoteModel::Direction::Earlier, step);
-                EXPECT_GE(sel.notes().size(), prevCount) << "append-only violated (earlier)";
-                prevCount = sel.notes().size();
-            }
-            for (int guard = 0; guard < 10000; ++guard) {
-                const bool wasAtEnd = (sel.loadedEnd() == e);
-                sel.extend(NoteModel::Direction::Later, step);
-                EXPECT_GE(sel.notes().size(), prevCount) << "append-only violated (later)";
-                prevCount = sel.notes().size();
-                if (wasAtEnd || sel.loadedEnd() == e) {
-                    break;
-                }
-            }
-            EXPECT_EQ(sel.loadedStart(), s);
-            EXPECT_EQ(sel.loadedEnd(), e);
-            EXPECT_TRUE(onsetSorted(sel));
-            expectSameNotes(sel, full);
-        }
-        delete score;
-    }
-}
-
-// EXT3 — interior build-then-extend equivalence. build(A0,A1) extended to an
-// INTERIOR span [X0,X1) (X0<A0, X1>A1, both inside the score) equals build(X0,X1)
-// directly — notes, order, loaded span, query answers. (Selection span differs by
-// design and is not compared.)
-TEST(Composing_NoteModelTests, EXT3_BuildThenExtendInterior_EqualsDirectBuild)
-{
-    std::mt19937 rng(0x1273A7u);
-    for (const char16_t* path : kAllNmFixtures) {
-        MasterScore* score = ScoreRW::readScore(path);
-        ASSERT_TRUE(score) << "missing fixture";
-
-        const NoteModel full = NoteModel::build(score);
-        const int s = full.loadedStart();
-        const int e = full.loadedEnd();
-        const int span = e - s;
-        ASSERT_GT(span, 0);
-        if (span <= 8) { delete score; continue; }  // too short for interior nesting; not seen in practice
-
-        const int x0 = s + span / 8;
-        const int a0 = s + span * 3 / 8;
-        const int a1 = e - span * 3 / 8;
-        const int x1 = e - span / 8;
-        ASSERT_LT(a0, a1);
-        ASSERT_LT(x0, a0);
-        ASSERT_LT(a1, x1);
-
-        const NoteModel direct = NoteModel::build(score, x0, x1);
-
-        NoteModel sel = NoteModel::build(score, a0, a1);
-        sel.extend(NoteModel::Direction::Earlier, a0 - x0);
-        EXPECT_FALSE(sel.boundaryReached()) << "interior earlier target must not clamp";
-        sel.extend(NoteModel::Direction::Later, x1 - a1);
-        EXPECT_FALSE(sel.boundaryReached()) << "interior later target must not clamp";
-
-        EXPECT_EQ(sel.loadedStart(), x0);
-        EXPECT_EQ(sel.loadedEnd(), x1);
-        EXPECT_TRUE(onsetSorted(sel));
-        expectSameNotes(sel, direct);
-
-        std::uniform_int_distribution<int> dist(s - 480, e + 480);
-        for (int k = 0; k < 200; ++k) {
-            const int p = dist(rng), q = dist(rng);
-            expectSameQueries(sel, direct, std::min(p, q), std::max(p, q));
-        }
-        delete score;
-    }
-}
-
-// EXT4 — extend unit semantics: append-only, idempotent re-request, boundary
-// clamp + boundaryReached, on a fixture with a known long span.
-TEST(Composing_NoteModelTests, EXT4_Extend_AppendOnlyIdempotentClamp)
-{
-    MasterScore* score = ScoreRW::readScore(u"data/nm_long_sustain.mscx");  // C4 [0,9600)
-    ASSERT_TRUE(score);
-    const NoteModel full = NoteModel::build(score);
-    const int scoreStart = full.loadedStart();   // 0
-    const int scoreEnd   = full.loadedEnd();      // == score endTick
-
-    NoteModel m = NoteModel::build(score, 4000, 5000);
-    EXPECT_EQ(m.loadedStart(), 4000);
-    EXPECT_EQ(m.loadedEnd(), 5000);
-    EXPECT_EQ(m.selectionStart(), 4000);
-    EXPECT_EQ(m.selectionEnd(), 5000);
-    EXPECT_FALSE(m.boundaryReached());
-
-    // Non-positive amount is a pure no-op (state untouched).
-    const int beforeStart = m.loadedStart();
-    m.extend(NoteModel::Direction::Earlier, 0);
-    EXPECT_EQ(m.loadedStart(), beforeStart);
-    m.extend(NoteModel::Direction::Earlier, -100);
-    EXPECT_EQ(m.loadedStart(), beforeStart);
-
-    // Earlier within bounds: grows down, no clamp.
-    m.extend(NoteModel::Direction::Earlier, 1000);
-    EXPECT_EQ(m.loadedStart(), 3000);
-    EXPECT_FALSE(m.boundaryReached());
-
-    // Earlier past the start: clamps to scoreStart, boundaryReached.
-    m.extend(NoteModel::Direction::Earlier, 100000);
-    EXPECT_EQ(m.loadedStart(), scoreStart);
-    EXPECT_TRUE(m.boundaryReached());
-    const std::size_t countAtStart = m.notes().size();
-
-    // Re-request at the boundary: idempotent no-op, still flagged boundaryReached.
-    m.extend(NoteModel::Direction::Earlier, 5000);
-    EXPECT_EQ(m.loadedStart(), scoreStart);
-    EXPECT_TRUE(m.boundaryReached());
-    EXPECT_EQ(m.notes().size(), countAtStart) << "no-op extend must not change notes";
-
-    // Later past the end: clamps to scoreEnd, boundaryReached; append-only.
-    m.extend(NoteModel::Direction::Later, 100000);
-    EXPECT_EQ(m.loadedEnd(), scoreEnd);
-    EXPECT_TRUE(m.boundaryReached());
-    EXPECT_GE(m.notes().size(), countAtStart) << "append-only (later) violated";
-
-    // Now fully spans the score → identical notes to the whole-score build.
-    EXPECT_EQ(m.loadedStart(), scoreStart);
-    EXPECT_EQ(m.loadedEnd(), scoreEnd);
-    expectSameNotes(m, full);
-
-    delete score;
 }
 
 // EXT5 — sustained-in capture: a note that ONSETS before the loaded span but
@@ -824,10 +638,9 @@ TEST(Composing_NoteModelTests, EXT5_SustainedInNoteRetained)
     delete score;
 }
 
-// EXT6 — index ≡ linear scan over a post-EXTENSION model: the existing IDX linear
-// oracle must still match after the loaded span has grown (the index is rebuilt
-// on each extend). Extends the IDX1 property to the extended model.
-TEST(Composing_NoteModelTests, EXT6_IndexedEqualsLinear_AfterExtend)
+// EXT6 — index ≡ linear scan over a model of a part of the score: the IDX linear
+// oracle must match on a model whose loaded span is not the whole score.
+TEST(Composing_NoteModelTests, EXT6_IndexedEqualsLinear_PartOfTheScore)
 {
     std::mt19937 rng(0xF00D5u);
     for (const char16_t* path : kAllNmFixtures) {
@@ -840,9 +653,7 @@ TEST(Composing_NoteModelTests, EXT6_IndexedEqualsLinear_AfterExtend)
         const int span = e - s;
         ASSERT_GT(span, 0);
 
-        NoteModel m = NoteModel::build(score, s + span / 3, e - span / 3);
-        m.extend(NoteModel::Direction::Earlier, span / 6);
-        m.extend(NoteModel::Direction::Later, span / 6);
+        const NoteModel m = NoteModel::build(score, s + span / 6, e - span / 6);
 
         int maxRelease = INT_MIN, minOnset = INT_MAX;
         for (const NEvent& ev : m.notes()) {
@@ -858,60 +669,6 @@ TEST(Composing_NoteModelTests, EXT6_IndexedEqualsLinear_AfterExtend)
             const int a = dist(rng), b = dist(rng);
             expectQueriesMatch(m, a, b);
             expectQueriesMatch(m, b, a);
-        }
-        delete score;
-    }
-}
-
-// EXT7 — extend on a no-score / empty model is a safe no-op (the scoreSpan guard).
-TEST(Composing_NoteModelTests, EXT7_ExtendOnEmptyModelIsNoOp)
-{
-    NoteModel m = NoteModel::build(nullptr);
-    ASSERT_TRUE(m.notes().empty());
-    m.extend(NoteModel::Direction::Earlier, 1000);  // scoreStart==scoreEnd==0 → clamp no-op
-    m.extend(NoteModel::Direction::Later, 1000);
-    EXPECT_TRUE(m.notes().empty());
-    EXPECT_TRUE(m.overlapping(0, 100).empty());
-}
-
-// EXT8 — the GENERAL per-step extend-equivalence invariant (design §4). EXT3 proves the
-// FINAL-state interior equivalence for one nesting; EXT8 proves the STRONGER form the
-// design states: after ANY extend step, in ANY direction, by ANY amount (including a
-// clamp), the model is byte-identical to a FRESH build over the CURRENT loaded span. This
-// is what "outlives the interim whole-score rebuild": the invariant is the design, not the
-// implementation. A randomized mixed-direction/amount sequence is checked after EACH step.
-TEST(Composing_NoteModelTests, EXT8_ExtendEquivalence_HoldsAfterEveryStep)
-{
-    std::mt19937 rng(0x5EA11u);
-    for (const char16_t* path : kAllNmFixtures) {
-        MasterScore* score = ScoreRW::readScore(path);
-        ASSERT_TRUE(score) << "missing fixture";
-
-        const NoteModel full = NoteModel::build(score);
-        const int s = full.loadedStart();
-        const int e = full.loadedEnd();
-        const int span = e - s;
-        ASSERT_GT(span, 0);
-        if (span < 8) { delete score; continue; }  // too short to sub-select; not seen in practice
-
-        // Start from an interior sub-selection, then extend in a random walk. Amounts are
-        // sized so some steps land interior (no clamp) and some overshoot (clamp at a
-        // boundary) — both must preserve the invariant.
-        NoteModel m = NoteModel::build(score, s + span / 3, e - span / 3);
-        std::uniform_int_distribution<int> dirDist(0, 1);
-        std::uniform_int_distribution<int> amtDist(1, std::max(2, span));  // 1 .. span ticks
-
-        for (int step = 0; step < 24; ++step) {
-            const NoteModel::Direction dir =
-                dirDist(rng) ? NoteModel::Direction::Earlier : NoteModel::Direction::Later;
-            m.extend(dir, amtDist(rng));
-
-            // The invariant: model ≡ a fresh build over the *current* loaded span.
-            const NoteModel fresh = NoteModel::build(score, m.loadedStart(), m.loadedEnd());
-            ASSERT_TRUE(onsetSorted(m)) << path << " step " << step;
-            expectSameNotes(m, fresh);
-            expectSameQueries(m, fresh, m.loadedStart(), m.loadedEnd());
-            expectSameQueries(m, fresh, s - 480, e + 480);   // a span straddling both boundaries
         }
         delete score;
     }

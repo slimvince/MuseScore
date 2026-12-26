@@ -336,8 +336,7 @@ NotatedNote makeNotatedNote(const mu::engraving::Note* n, int onsetTick, int sta
 
 } // namespace
 
-// Structural score bounds (the hard clamps for extend, and the full-score span
-// the degenerate build delegates over). [firstMeasure tick, score endTick).
+// Structural score bounds (the full-score span the degenerate build delegates over). [firstMeasure tick, score endTick).
 // Returns [0, 0) when there is no score / no measures.
 namespace {
 std::pair<int, int> scoreSpan(const mu::engraving::Score* sc)
@@ -373,17 +372,14 @@ NoteModel NoteModel::build(const mu::engraving::Score* sc, int loadedStart, int 
     model.m_scoreStart = scoreStart;
     model.m_scoreEnd   = scoreEnd;
 
-    model.m_loadedStart    = loadedStart;
-    model.m_loadedEnd      = loadedEnd;
-    model.m_selectionStart = loadedStart;  // selection == the build-time loaded span
-    model.m_selectionEnd   = loadedEnd;
-    model.m_boundaryReached = false;
+    model.m_loadedStart = loadedStart;
+    model.m_loadedEnd   = loadedEnd;
 
-    model.rebuildForLoadedSpan();
+    model.buildForLoadedSpan();
     return model;
 }
 
-void NoteModel::rebuildForLoadedSpan()
+void NoteModel::buildForLoadedSpan()
 {
     using namespace mu::engraving;
     namespace ebr = mu::composing::analysis::engravingbridge;
@@ -565,41 +561,6 @@ void NoteModel::rebuildForLoadedSpan()
     }
 
     m_index.build(m_notes);
-}
-
-void NoteModel::extend(Direction dir, int amountTicks)
-{
-    if (amountTicks <= 0) {
-        return;  // nothing requested — pure no-op (state untouched).
-    }
-
-    if (dir == Direction::Earlier) {
-        int target = m_loadedStart - amountTicks;
-        if (target <= m_scoreStart) {
-            target = m_scoreStart;
-            m_boundaryReached = true;
-        } else {
-            m_boundaryReached = false;
-        }
-        if (target == m_loadedStart) {
-            return;  // already at the start / nothing new to load — idempotent no-op.
-        }
-        m_loadedStart = target;
-    } else {
-        int target = m_loadedEnd + amountTicks;
-        if (target >= m_scoreEnd) {
-            target = m_scoreEnd;
-            m_boundaryReached = true;
-        } else {
-            m_boundaryReached = false;
-        }
-        if (target == m_loadedEnd) {
-            return;  // already at the end / nothing new to load — idempotent no-op.
-        }
-        m_loadedEnd = target;
-    }
-
-    rebuildForLoadedSpan();
 }
 
 // ── NoteQueryIndex ───────────────────────────────────────────────────────────

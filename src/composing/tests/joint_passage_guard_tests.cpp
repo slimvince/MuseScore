@@ -259,12 +259,12 @@ TEST(JointPassageGuardTests, TheNoteModelReadsItsLoadedSpanOnly)
     const Fixture f;
     ASSERT_TRUE(f.score);
     nm::ReadRecorder recorder;
-    nm::NoteModel model = nm::NoteModel::build(f.score, f.start(11), f.start(12));
-    expectInside(f, recorder.take(), 11, 11, "build");
-    model.extend(nm::NoteModel::Direction::Later, 4 * kBeat);
-    expectInside(f, recorder.take(), 11, 12, "extend later");
-    model.extend(nm::NoteModel::Direction::Earlier, 4 * kBeat);
-    expectInside(f, recorder.take(), 10, 12, "extend earlier");
+    nm::NoteModel::build(f.score, f.start(11), f.start(12));
+    expectInside(f, recorder.take(), 11, 11, "one bar");
+    nm::NoteModel::build(f.score, f.start(11), f.start(13));
+    expectInside(f, recorder.take(), 11, 12, "one bar more, later");
+    nm::NoteModel::build(f.score, f.start(10), f.start(13));
+    expectInside(f, recorder.take(), 10, 12, "one bar more, earlier");
 }
 
 TEST(JointPassageGuardTests, AChainSoundingInIsReachedByItsTies)

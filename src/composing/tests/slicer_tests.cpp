@@ -410,7 +410,7 @@ TEST(Composing_SlicerTests, S8c_StaffIneligible_NoBoundary)
 }
 
 // ── Phase 2 — slicing under bounded context: clip the slicing span to the LOADED
-// span, and re-slice on extend. Design: cowork_layer2_reslice_design.md (§2 clip,
+// span, and slice again over a larger one. Design: cowork_layer2_reslice_design.md (§2 clip,
 // §3 seam-aware stability, §6 invariants). These assert the REAL invariants per §3
 // of the impl instruction — NOT the naive "all old slices byte-identical."
 
@@ -583,13 +583,13 @@ TEST(Composing_SlicerTests, CP4_PartialSpan_ClipsEdge_PreservesInterior)
     delete score;
 }
 
-// ── CP5 (seam-aware stability on extend — ARTIFICIAL seam grows) — the §3
+// ── CP5 (seam-aware stability over a larger span — ARTIFICIAL seam grows) — the §3
 // property. The clip boundary at loadedStart=600 is ARTIFICIAL (D sounds on both
-// sides of it). Extending earlier dissolves it: the edge slice GROWS outward
+// sides of it). A span that starts earlier dissolves it: the edge slice GROWS outward
 // (it is NOT byte-identical — the naive "all old slices identical" assertion is
 // wrong, §3), while the interior real change-point (960) and the content over the
 // original span are unchanged.
-TEST(Composing_SlicerTests, CP5_Extend_ArtificialSeam_EdgeSliceGrows)
+TEST(Composing_SlicerTests, CP5_LargerSpan_ArtificialSeam_EdgeSliceGrows)
 {
     MasterScore* score = ScoreRW::readScore(u"data/nm_slice_passing.mscx");
     ASSERT_TRUE(score);
@@ -598,13 +598,13 @@ TEST(Composing_SlicerTests, CP5_Extend_ArtificialSeam_EdgeSliceGrows)
     const auto before = changePointSlices(model);
     EXPECT_EQ(spans(before),
               (std::vector<std::pair<int, int>>{ { 600, 960 }, { 960, 1440 } }));
-    // Capture the content over the original span BEFORE extending.
+    // The content over the original span, in the smaller model.
     const auto edgeBefore   = eligiblePitches(model, 600, 960);
     const auto interiorBefore = eligiblePitches(model, 960, 1440);
     const auto coverBefore  = sliceCovering(before, 600);  // {600,960}
 
-    // Extend earlier to the score start (loadedStart 600 -> 0) and re-slice.
-    model.extend(NoteModel::Direction::Earlier, 600);
+    // The same score from its start (loadedStart 600 -> 0), sliced again.
+    model = NoteModel::build(score, 0, 1440);
     ASSERT_EQ(model.loadedStart(), 0);
     const auto after = changePointSlices(model);
     EXPECT_EQ(spans(after),
@@ -614,7 +614,7 @@ TEST(Composing_SlicerTests, CP5_Extend_ArtificialSeam_EdgeSliceGrows)
     //     it did (480 < 600) — it is NOT byte-identical (the seam-aware property).
     const auto coverAfter = sliceCovering(after, 600);  // {480,960}
     EXPECT_LT(coverAfter.first, coverBefore.first)
-        << "the artificial-seam edge slice must extend outward, not stay byte-identical";
+        << "the artificial-seam edge slice must grow outward, not stay byte-identical";
     EXPECT_EQ(coverAfter.second, coverBefore.second) << "the edge slice's far end is unchanged";
 
     // (b) Interior real change-point at 960 identical before/after.
@@ -622,21 +622,21 @@ TEST(Composing_SlicerTests, CP5_Extend_ArtificialSeam_EdgeSliceGrows)
     EXPECT_TRUE(isBoundary(after, 960));
 
     // (c) Content over the ORIGINAL span [600,1440) unchanged (re-inference sees the
-    //     same notes there; extend only adds context to the leading edge).
+    //     same notes there; the larger span only adds context to the leading edge).
     EXPECT_EQ(eligiblePitches(model, 600, 960), edgeBefore);
     EXPECT_EQ(eligiblePitches(model, 960, 1440), interiorBefore);
 
     delete score;
 }
 
-// ── CP6 (extend — REAL seam is additive) — the complementary case. nm_dense_start:
+// ── CP6 (a larger span — REAL seam is additive) — the complementary case. nm_dense_start:
 // C-E-G [0,480), D [480,960), F [960,1440), A [1440,1920). Select [960,1920): the
 // clip boundary at 960 coincides with a REAL change-point (F's onset / the prior
-// release), so it is NOT artificial. Extending earlier PREPENDS a new slice and
+// release), so it is NOT artificial. A span that starts earlier PREPENDS a new slice and
 // leaves the old slices byte-identical — additive, not edge-growth. (This is the
 // special case where old slices ARE preserved; CP5 is the general one where they
 // are not — do not conflate them.)
-TEST(Composing_SlicerTests, CP6_Extend_RealSeam_AdditivePrepend)
+TEST(Composing_SlicerTests, CP6_LargerSpan_RealSeam_AdditivePrepend)
 {
     MasterScore* score = ScoreRW::readScore(u"data/nm_dense_start.mscx");
     ASSERT_TRUE(score);
@@ -646,7 +646,7 @@ TEST(Composing_SlicerTests, CP6_Extend_RealSeam_AdditivePrepend)
     EXPECT_EQ(spans(before),
               (std::vector<std::pair<int, int>>{ { 960, 1440 }, { 1440, 1920 } }));
 
-    model.extend(NoteModel::Direction::Earlier, 480);  // loadedStart 960 -> 480
+    model = NoteModel::build(score, 480, 1920);  // loadedStart 960 -> 480
     ASSERT_EQ(model.loadedStart(), 480);
     const auto after = changePointSlices(model);
     EXPECT_EQ(spans(after),
@@ -659,45 +659,4 @@ TEST(Composing_SlicerTests, CP6_Extend_RealSeam_AdditivePrepend)
     EXPECT_EQ(after[2].end, before[1].end);
 
     delete score;
-}
-
-// ── CP7 (re-slice equivalence — the correctness-critical invariant, §3/§6.3) —
-// re-slicing after an extend equals slicing a model built directly over the
-// enlarged span. For each fixture, an interior selection extended to [x0,x1) gives
-// the SAME slices as build(score, x0, x1). Holds by construction (the slicer is a
-// pure function of (notes, loaded span), and EXT3 proves both agree on those), so
-// this is a genuine regression guard on that purity, swept over every shape.
-TEST(Composing_SlicerTests, CP7_ReSliceEquivalence_ExtendEqualsDirectBuild)
-{
-    for (const char16_t* path : kSlicerFixtures) {
-        MasterScore* score = ScoreRW::readScore(path);
-        ASSERT_TRUE(score) << "missing fixture";
-
-        const NoteModel full = NoteModel::build(score);
-        const int s = full.loadedStart();
-        const int e = full.loadedEnd();
-        const int span = e - s;
-        if (span <= 8) { delete score; continue; }  // too short to nest an interior span
-
-        const int x0 = s + span / 8;
-        const int a0 = s + span * 3 / 8;
-        const int a1 = e - span * 3 / 8;
-        const int x1 = e - span / 8;
-        ASSERT_LT(a0, a1);
-        ASSERT_LT(x0, a0);
-        ASSERT_LT(a1, x1);
-
-        const NoteModel direct = NoteModel::build(score, x0, x1);
-
-        NoteModel sel = NoteModel::build(score, a0, a1);
-        sel.extend(NoteModel::Direction::Earlier, a0 - x0);
-        sel.extend(NoteModel::Direction::Later, x1 - a1);
-        ASSERT_EQ(sel.loadedStart(), x0);
-        ASSERT_EQ(sel.loadedEnd(), x1);
-
-        EXPECT_EQ(spans(changePointSlices(sel)), spans(changePointSlices(direct)))
-            << "re-slice after extend != slice over the directly-built enlarged span: " << path;
-
-        delete score;
-    }
 }

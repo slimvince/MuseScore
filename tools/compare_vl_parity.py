@@ -118,11 +118,8 @@ def main():
                 n_fail += 1
                 continue
             worstA = max(worstA, dA); worstB = max(worstB, dB)
-            tex = data["textureClass"]
             status = "ok  " if ok else "FAIL"
-            print("  %s %-52s A=%.2e B=%.2e  texture=%s%s"
-                  % (status, os.path.basename(sc)[:52], dA, dB, tex["committed"],
-                     "" if not tex["abstained"] else "(abstained:%s)" % tex["reason"]))
+            print("  %s %-52s A=%.2e B=%.2e" % (status, os.path.basename(sc)[:52], dA, dB))
             n_ok += 1 if ok else 0
             n_fail += 0 if ok else 1
 
