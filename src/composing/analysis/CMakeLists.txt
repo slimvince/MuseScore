@@ -50,16 +50,6 @@ target_sources(composing_analysis PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/chord/chorddiagnose.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chord/chordpostpasses.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chord/postscoringgates.cpp
-    # LAYER 4 (Increment A) — the per-slice CHORD-SYMBOL decoder: runs the existing
-    # chord scorer over each Layer-2 slice's window and reads the complete candidate
-    # cube it surfaces (the L3 pattern), producing one chord + ranked alternatives +
-    # confidence + uncertain per slice. ISOLATED this increment: built + unit-tested
-    # + graded against the held-out chord GT, NOT wired into the live pipeline —
-    # production output byte-identical; it runs only under batch_analyze
-    # --decode-chords. Membership / spelling-pin / new types are later increments.
-    # See cowork_layer4_chordsymbol_design.md + cc_layer4_audit_dossier.md.
-    ${CMAKE_CURRENT_LIST_DIR}/chord/chordslicedecoder.h
-    ${CMAKE_CURRENT_LIST_DIR}/chord/chordslicedecoder.cpp
 
     # function/ — Phase E harmonic function layer (post-analysis pass between
     # analyzeChord() output and the final chord label). E1 is a pass-through
@@ -68,103 +58,15 @@ target_sources(composing_analysis PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/function/harmonicfunctionlayer.h
     ${CMAKE_CURRENT_LIST_DIR}/function/harmonicfunctionlayer.cpp
 
-    # tonicizationlabeler — the functional layer's narrow first slice (Stage
-    # 6-tonic-i; docs/stage6_functional_layer_design.md §3): a secondary-dominant
-    # / applied-leading-tone labeling pass over the decoded chord+key path,
-    # distinct from harmonicfunctionlayer (the chord-competition layer). Built +
-    # MEASURED only; it PRODUCES a label and does NOT mutate chord/key or feed the
-    # production RN output (wiring is 6-tonic-ii).
-    ${CMAKE_CURRENT_LIST_DIR}/function/tonicizationlabeler.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/tonicizationlabeler.cpp
-
-    # functionprogression + functionromannumeral — Architectural Layer 5 (FUNCTION),
-    # Phase 5c Step 1: the progression model (the licensed-progression test +
-    # prevailing-harmony / established-next-function queries over a region's
-    # committed-chord stream, §5.0) and the base Roman-numeral derivation (wraps
-    # diatonicDegreeForRootPc + ChordSymbolFormatter::formatRomanNumeral, §5.1).
-    # DORMANT — no production consumer (exercised only by their unit tests), so
-    # byte-identical on production by construction. Distinct from harmonicfunctionlayer
-    # (the misnamed chord-COMPETITION pipeline). Spec: cowork_layer5_function_design.md.
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionprogression.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionprogression.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionromannumeral.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionromannumeral.cpp
-
-    # functioncadence — Architectural Layer 5 (FUNCTION), Phase 5c Step 2: the
-    # KEY-AGNOSTIC, EVENT-PAIR, feature-scored cadence detector (§5.2). Rebuilt on the
-    # cadencekeyanchor key-agnostic frame + the Step-1 progression predicates, but with
-    # the CORRECTED leading-tone RESOLUTION event (replacing the broken LT-presence
-    # test that false-positives on I→IV) + the genuine-dominant gate + the inversion-
-    # anchored typology + the cadential-6/4 collapse + the chorale phrase gate. DORMANT
-    # — no production consumer (exercised only by its unit tests); the circular
-    # production detectCadences() (section/sectioncadencedetection.cpp) is untouched
-    # (its retirement is Phase 5d). Spec: cowork_layer5_function_design.md §5.2.
-    ${CMAKE_CURRENT_LIST_DIR}/function/functioncadence.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functioncadence.cpp
-
-    # forwardoverride + functionresolver — Architectural Layer 5 (FUNCTION), Phase 5c
-    # Step 3: the §8 confidence-weighted forward-override MECHANISM (the threshold +
-    # the one-pass closure + the localized forward recompute — reusable; Step-4's
-    # modulation recompute is its other instance) and the §5.5 RESOLVER (selects among
-    # the L4-carried readings per ambiguity kind + the §5.7 bass-degree prior) + the
-    # §5.5 case-4 FINE-GRAIN OVERRIDE (corrects a contradicted confident commit by
-    # SELECTION, firing through forwardoverride). DORMANT — no production consumer
-    # (exercised only by their unit tests). Spec: cowork_layer5_function_design.md
-    # §5.5/§5.7/§8.
-    ${CMAKE_CURRENT_LIST_DIR}/function/forwardoverride.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/forwardoverride.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionresolver.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionresolver.cpp
-
-    # functionmodulation — Architectural Layer 5 (FUNCTION), Phase 5c Step 4: the
-    # §5.3 TONICIZATION vs MODULATION arbiter (default-tonicize + the cadence-
-    # confirmation gate + the persistence change-cost / hysteresis over duration +
-    # accumulated cadential weight + the function-gated notated-spelling signal) and
-    # the §5.4 CADENCE-CONFIRMED MODULATION RECOMPUTE (the §8 case-4 channel #1).
-    # REUSES localmodulationdetector (the established + cadence-confirmed span
-    # substrate), functioncadence (the §5.2 votes), and forwardoverride (the §8
-    # mechanism — second instance). DORMANT — no production consumer (exercised only
-    # by its unit tests). Spec: cowork_layer5_function_design.md §5.3/§5.4/§8.
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionmodulation.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionmodulation.cpp
-
-    # functionrelationallabel — Architectural Layer 5 (FUNCTION), Phase 5c Step 5: the
-    # §5.6 RELATIONAL LABELS (applied/secondary, Neapolitan, augmented sixth, modal
-    # mixture) in the fixed precedence (aug6 → Neapolitan → applied → mixture, first
-    # match wins; mixture is the residual), spelling-aware ONLY for the Ger6↔V7
-    # distinction (engravingbridge::lineOfFifths), + the §3 UNIFIED tonicization emitter
-    # (emitAppliedLabel — the ONE owned applied path subsuming the dormant
-    # tonicizationlabeler [its chromatic-LT guard kept] and the inline formatRomanNumeral
-    # applied path). REUSES formatRomanNumeral for the RN string (no second formatter).
-    # DORMANT — no production consumer (exercised only by its unit tests); the existing
-    # two paths are untouched until the joint engage (Phase 5d). Spec:
-    # cowork_layer5_function_design.md §5.6/§8.
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionrelationallabel.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionrelationallabel.cpp
-
-    # functionoutput — Architectural Layer 5 (FUNCTION), Phase 5c Step 6: the §7 OUTPUT
-    # ASSEMBLY. Marshals the per-unit Step-1..5 products into the L5->L6 contract: the
-    # full DCML Roman numeral (base RN + relational label, no simplification) + the
-    # function confidence (its three fixed components — §5.2 cadence-vote weight / §5.0
-    # licensed-progression fit / §5.5 margin — combined at default weights, the firewall)
-    # + the open mark where unresolved; per region the local key (possibly modulated) +
-    # the §5.2 cadence markers. ADDITIVE over Layer 4 (carries the committed identity, does
-    # not replace it). The T/S/D read-out is NOT built (§9-D1, deferred). DORMANT — no
-    # production consumer (exercised only by its unit tests). Spec:
-    # cowork_layer5_function_design.md §7/§3/§9-D1.
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionoutput.h
-    ${CMAKE_CURRENT_LIST_DIR}/function/functionoutput.cpp
-
     # vocabulary/ — THE HARMONIC VOCABULARY (v1): the curated reference catalog of harmonic
     # conventions (named chord PROGRESSIONS + chord SUBSTITUTIONS), queried by the analysis
     # tool (recognise/disambiguate) and a future composition tool (suggest). Holds the §5
     # in-code catalog and answers the four §4 queries — browse / recognise / suggest /
     # expand — each a ranked list of candidates carrying a structural match score; it
     # DECIDES nothing (the firewall — threshold/weighting/decision are the consumer's).
-    # REUSES ChordQuality + Extension (no second quality vocabulary) and the licensed-
-    # progression content (the multi-chord extension of functionprogression). DORMANT — no
-    # production consumer (exercised only by its unit tests); the recognition consumer (the
-    # L5 prior + L6 annotation) is a LATER step. Byte-identical on production by construction.
+    # REUSES ChordQuality + Extension (no second quality vocabulary). DORMANT — no
+    # production consumer (exercised only by its unit tests); the recognition consumer is a
+    # LATER step (step 9 of the fix plan).
     # Spec: cowork_progression_schema_dictionary.md; design: cowork_progression_schema_design.md.
     ${CMAKE_CURRENT_LIST_DIR}/vocabulary/harmonicvocabulary.h
     ${CMAKE_CURRENT_LIST_DIR}/vocabulary/harmonicvocabulary.cpp
@@ -293,16 +195,6 @@ target_sources(composing_analysis PRIVATE
     # Declarations stay in the unchanged regiontonecollector.h. See
     # cc_module_layering_assessment_dossier.md §5.
     ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/regiontoneprimitives.cpp
-    # spellingview — the single shared tpc → line-of-fifths/sharp-flat spelling
-    # primitive (Phase 4, the maximal-information capability). Interprets the
-    # notated spelling Layer 1 carries (NoteEvent.tpc) into per-note line-of-fifths
-    # + sharp/flat sense (the Layer-4 spelling-pin's input) and a signature-agnostic
-    # span centroid/distribution (the Layer-3 key-spelling term's input, Phase B).
-    # CAPABILITY ONLY — no production consumer yet, so output is byte-identical;
-    # unit-tested as a pure function (spellingview_tests.cpp). See
-    # cowork_tpc_capability_design.md + cc_tpc_capability_build_report.md.
-    ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/spellingview.h
-    ${CMAKE_CURRENT_LIST_DIR}/engravingbridge/spellingview.cpp
     # phraseboundaryview — the single owned phrase-boundary primitive (Layer 1.5).
     # Reads, from the notated surface alone (key-/chord-/function-agnostic), where a
     # phrase ends. STEP A: the de-duplication of the two hand-synced fermata scans
@@ -322,37 +214,6 @@ target_sources(composing_analysis PRIVATE
     # cowork_layer2_slicing_design.md + cc_layer2_audit_dossier.md.
     ${CMAKE_CURRENT_LIST_DIR}/slicing/slicer.h
     ${CMAKE_CURRENT_LIST_DIR}/slicing/slicer.cpp
-
-    # grouping/ — ARCHITECTURAL LAYER 6 (GROUPING). The forward-only rebuild that
-    # ASSEMBLES the upstream products (L1.5 boundaries, L5 cadences/RNs, L3 local
-    # keys) into the flat grouping structure the ground truth annotates —
-    # punctuation-spans, key-areas, cadence-to-span alignment (§5.1–§5.5). Detects
-    # nothing (§6 proportionality bound). DORMANT: no production consumer; exercised
-    # only by grouping_tests.cpp, byte-identical on production by construction. The
-    # scattered live grouping paths it retires at engagement (detectCadences/
-    # detectPivotChords in section/sectioncadencedetection.cpp, the KeyArea grouping
-    # in analyzeSection/analyzed_section.h) are NAMED, touched nowhere. See
-    # cowork_layer6_grouping_design.md (SIGNED) + cc_l6_build_report.md.
-    ${CMAKE_CURRENT_LIST_DIR}/grouping/groupinglayer.h
-    ${CMAKE_CURRENT_LIST_DIR}/grouping/groupinglayer.cpp
-
-    # progression/ — THE PROGRESSION-RECOGNITION CONSUMER (the Layer-5/6 consumer of
-    # the Harmonic Vocabulary). Recognises NAMED progressions (incl. substitutions) in
-    # Layer 5's committed progression via HarmonicVocabulary::recognise (it owns no
-    # second matcher), running the §4.5 three-phase idiom-mixture weighting, and emits:
-    # the §4.4 progression-schema-spans (the L6 annotation), the §4.3 evidence
-    # contributions (the §5.5 abstained feature + the §8/frame-F-B committed-override
-    # contribution, both SELECTION-only), and the §4.6 harmonic sequences (always
-    # emitted; the §5.3 key-channel CONSUMPTION is F-C-gated, NOT wired). NOT the
-    # grammar owner (functionprogression, L5) nor the catalog owner (harmonicvocabulary)
-    # — the D5 dependency map is cross-commented at both. DORMANT: no production consumer
-    # (recognizeProgressions is called only by its tests + the default-OFF diagnostic
-    # tools/batch_analyze --dump-progressions), byte-identical on production by
-    # construction. Every numeric value is a declared precision-phase default (the
-    # firewall — no θ, no tuning). Spec: cowork_progression_schema_design.md §3/§4;
-    # component consumed: cowork_progression_schema_dictionary.md.
-    ${CMAKE_CURRENT_LIST_DIR}/progression/progressionrecognizer.h
-    ${CMAKE_CURRENT_LIST_DIR}/progression/progressionrecognizer.cpp
 
     # joint/ — THE JOINT KEY/MODE/CHORD ESTIMATOR (the OI-180 sanctioned dual path). The
     # C++ re-expression of the ratified factorization (cowork_joint_estimator_factorization.md),

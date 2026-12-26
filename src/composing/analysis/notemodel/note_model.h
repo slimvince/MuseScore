@@ -341,7 +341,6 @@ private:
 // extend() is the L1 capability the layers above are written against. It is dormant in
 // SUBSTANCE, not unused: callers exist but are gated off on the production path
 // (regionanalyzer.cpp:702 behind ReachBackOptions::enabled=false;
-// chordslicedecoder.cpp:1387/1393 behind the decoder's enableEdgeExtension;
 // textureclassifier.cpp:183/187), so extend() fires 0 times on production — the
 // Phase 3 reach-back that turns them on is deferred.
 class NoteModel

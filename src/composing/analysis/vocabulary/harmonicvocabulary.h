@@ -50,17 +50,16 @@
 //   • CHORD QUALITY — the existing analysis::ChordQuality enum (the triad quality) +
 //     analysis::Extension bitmask (the seventh type), composed by SeventhRequirement below.
 //     No second quality vocabulary.
-//   • PAIRWISE MOTION — the licensed-progression content (descending-fifth / descending-
-//     third / ascending-second / applied resolution) is functionprogression's predicate
-//     domain; the catalog's named progressions are the MULTI-CHORD extension of it.
+//   • PAIRWISE MOTION — the which root motions between two neighboring chords are allowed is stated in
+//     tests/harmonicvocabulary_tests.cpp, not here; the catalog's named progressions are the
+//     MULTI-CHORD extension of it.
 //   • DEGREE — the skeleton's scale-degree is the CHROMATIC SEMITONE OFFSET from the local
 //     tonic, (rootPc − tonicPc) mod 12 ∈ [0,11] — the pitch-class realization of the
 //     Roman-numeral degree. This is the SAME root-relative-to-tonic notion
 //     region::diatonicDegreeForRootPc computes, kept CHROMATIC (mod 12) rather than folded
 //     to a diatonic 0..6, because the catalog needs chromatic degrees (♭II Neapolitan,
 //     ♭VI/♭VII modal interchange, subV) that the diatonic-only fold returns −1 for and
-//     cannot express. It is plain pitch-class arithmetic (the same primitive
-//     functionprogression uses), NOT a second degree enum. (Declared build-decision.)
+//     cannot express. It is plain pitch-class arithmetic, NOT a second degree enum. (Declared build-decision.)
 //
 // NO CONSTANTS (build §4): v1 matching is EXACT, key-relative, structural — no weight,
 // threshold, or margin. The match score is a structural-completeness value (1.0 for an
@@ -68,38 +67,31 @@
 // sensitive scoring is precision-phase, DEFERRED to the consumer (spec §4 / design §4.1) —
 // it is NOT built here.
 //
-// ── D5 DEPENDENCY MAP — the CATALOG owner (mirror at functionprogression.h) ────
+// ── D5 DEPENDENCY MAP — the CATALOG owner ───────────────────────────────────
 //
-// TWO places in the system know about chord successions, and they have ONE owner
-// each (the D5 one-owner ruling, cowork_progression_schema_design.md §6-D5, user-
-// ratified 2026-07-02 with the make-it-explicit rider). THIS component — the Harmonic
-// Vocabulary — owns the NAMED progressions and substitutions (the catalog). The
-// pairwise LICENSING GRAMMAR (function/functionprogression isLicensedProgression) owns
-// "which root motions are licensed at all".
+// The D5 one-owner ruling (cowork_progression_schema_design.md §6-D5, user-ratified 2026-07-02
+// with the make-it-explicit rider): THIS component — the Harmonic Vocabulary — owns the NAMED
+// progressions and substitutions (the catalog).
 //   • Changing the CATALOG (add/edit a named progression or substitution) → change
-//     THIS component ONLY. The grammar never needs an edit — but a new entry must
-//     PASS the consistency test (every adjacent chord pair licensed); a failure means
-//     the entry is mis-encoded OR a genuine grammar gap was found (escalate, do NOT
-//     tag around it).
-//   • Changing the GRAMMAR (the licensed root motions) → change functionprogression
-//     ONLY. The catalog never needs an edit for a grammar change — but the consistency
-//     test re-runs, and a catalog entry that now fails it is flagged.
-//   • The two are NOT derived from each other (the grammar licenses MORE than
+//     THIS component ONLY. A new entry must PASS the consistency test (every pair of
+//     neighboring chords moves by an allowed root motion); a failure means
+//     the entry is mis-encoded OR a genuine gap in the list of allowed motions was found
+//     (escalate, do NOT tag around it).
+//   • Changing the allowed root motions → change the list in
+//     tests/harmonicvocabulary_tests.cpp ONLY. The catalog never needs an edit for it — but
+//     the consistency test re-runs, and a catalog entry that now fails it is flagged.
+//   • The two are NOT derived from each other (the list allows MORE than
 //     convention names; the catalog is enumerative and grows from evidence). The
-//     ONLY coupling is the CONSISTENCY TEST, and it runs ONE WAY (catalog → grammar):
-//     tests/progressionrecognizer_tests.cpp asserts every adjacent chord pair of
-//     every catalog entry passes isLicensedProgression.
-//   • RULED KNOWN GAPS (2026-07-02) — ★ CLOSED by the §15-12 grammar completion
-//     (RATIFIED 2026-07-03). The consistency test had found 6 catalog entries / 11
-//     motions the pre-amendment grammar did NOT license — Plagal (IV→I), Axis (I→V),
-//     Pachelbel (I→V, vi→iii, IV→I), Romanesca (I→V, vi→iii), Andalusian (i→♭VII,
-//     ♭VII→♭VI, ♭VI→V), Circle-of-fifths-full (IV→viio). Each entry is musically
-//     correct, so ruled GRAMMAR GAPS (not mis-encodings — the data was NOT re-encoded
-//     to fit the code). The ratified §15-12 amendment (L5 spec) extended
-//     functionprogression to license exactly those three root-motion classes
-//     (ascending fifth, descending second, diatonic diminished fifth); the consistency
-//     test then EMPTIED its known-gap list. No catalog edit was needed. Historical note
-//     retained.
+//     ONLY coupling is the consistency test, and it runs ONE WAY: tests/harmonicvocabulary_tests.cpp
+//     asserts that every pair of neighboring chords of every catalog entry moves by an allowed
+//     root motion; the list of allowed motions is in that test.
+//   • RULED KNOWN GAPS (2026-07-02) — CLOSED by the §15-12 completion (RATIFIED 2026-07-03). The
+//     consistency test had found 6 catalog entries / 11 motions the list before the amendment did NOT
+//     allow — Plagal (IV→I), Axis (I→V), Pachelbel (I→V, vi→iii, IV→I), Romanesca (I→V, vi→iii),
+//     Andalusian (i→♭VII, ♭VII→♭VI, ♭VI→V), Circle-of-fifths-full (IV→viio). Each entry is musically
+//     correct, so they were ruled gaps in the list (not mis-encodings — the data was NOT re-encoded to
+//     fit it). The ratified §15-12 amendment (L5 spec) added exactly those three root-motion classes
+//     (ascending fifth, descending second, diatonic diminished fifth). No catalog edit was needed.
 
 #include <cstdint>
 #include <string>

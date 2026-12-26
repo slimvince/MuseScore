@@ -25,7 +25,7 @@
 //
 // Architectural Layer 1.5 (the notation-derived views): the SINGLE place that
 // reads, from the notated surface alone, where a musical phrase ends. It lives
-// beside the other Layer-1.5 views (spellingview / soundingAt / weightedPcView /
+// beside the other Layer-1.5 views (soundingAt / weightedPcView /
 // pitchContextOverSpan), so every consumer of the per-region "ends a phrase"
 // signal reads one owned primitive — never a per-site copy (the unification
 // rule). Notation-only: key-, chord-, and function-agnostic by construction (the

@@ -43,22 +43,12 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/chordsymbolformatter_branch_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/chordvoicing_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/comparison_utils_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/decode_chord_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/decode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/decode_keymode_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/diagnose_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/engravingbridge_branch_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/forwardoverride_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functioncadence_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/functionlayer_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionmodulation_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionoutput_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionprogression_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionrelationallabel_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionresolver_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/functionromannumeral_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/gater_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/grouping_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/harmonicvocabulary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/inference_presentation_boundary_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/joint_adapter_tests.cpp
@@ -93,15 +83,12 @@ set(MODULE_TEST_SRC
     ${CMAKE_CURRENT_LIST_DIR}/paramoverride_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/phraseboundaryview_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/postscoringgates_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/progressionrecognizer_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/reachback_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/record_tones_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/regionanalysis_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/section_record_adapter_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/slicer_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/spellingview_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/synthetic_tests.cpp
-    ${CMAKE_CURRENT_LIST_DIR}/tonicizationlabeler_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/tuning_tests.cpp
     ${CMAKE_CURRENT_LIST_DIR}/voiceleading_tests.cpp
 )

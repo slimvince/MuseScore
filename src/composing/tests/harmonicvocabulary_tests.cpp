@@ -410,14 +410,13 @@ TEST(HarmonicVocabulary, RecogniseRanksTheLongerMatchFirst)
 
 // ── every pair of neighboring chords in the catalogue moves by a root motion the grammar allows ─────
 //
-// The check harmonicvocabulary.h promises (its D5 dependency map: catalogue to grammar, one way). It stood in
-// progressionrecognizer_tests.cpp and read the rule from functionprogression, which belongs to the old analysis; the
-// rule is written out here (fix plan run 14, piece M). A failure means the entry is encoded wrongly or the list of
+// The check harmonicvocabulary.h promises (its D5 dependency map: catalogue to the list of allowed motions, one way).
+// The list is written out here, its one home. A failure means the entry is encoded wrongly or the list of
 // allowed motions has a real gap: find out which, and do not exempt the entry.
 
 namespace {
-// The root motions of isLicensedProgression (functionprogression.cpp), in semitones up from one root to the next. Its
-// clause for an applied dominant resolving (5 or 1 up) allows nothing more.
+// The allowed root motions, in semitones up from one root to the next. They include the resolution of an applied
+// dominant (5 or 1 up).
 bool rootMotionAllowed(int fromPc, const ChordDegreeStep& to)
 {
     switch (((to.degreeOffset - fromPc) % 12 + 12) % 12) {
